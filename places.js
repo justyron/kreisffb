@@ -1,6 +1,66 @@
-// Coordinates are deliberately null until independently checked; these entries remain in the directory.
+// FFBMap places database
 window.PLACES = [
- {id:'lra',category:'government',name:'Landratsamt Fürstenfeldbruck',address:'Münchner Straße 32, 82256 Fürstenfeldbruck, Deutschland',lat:null,lon:null,website:'https://www.lra-ffb.de/amt-service/amt-und-oeffnungszeiten/kontakt',description:{uk:'Адміністрація округу. Загальні адміністративні послуги та інформація про відповідальні відділи.',de:'Kreisverwaltung. Allgemeine Verwaltungsleistungen und Auskunft zu zuständigen Stellen.',en:'District administration. General administrative services and information about responsible departments.'}},
- {id:'jobcenter',category:'government',name:'Jobcenter Fürstenfeldbruck',address:'Oskar-von-Miller-Straße 4f, 82256 Fürstenfeldbruck, Deutschland',lat:null,lon:null,website:'https://www.arbeitsagentur.de/vor-ort/jobcenter/jobcenter-fuerstenfeldbruck-fuerstenfeldbruck.html',description:{uk:'Підтримка у пошуку роботи та соціальні виплати за умови відповідності вимогам.',de:'Unterstützung bei der Arbeitssuche und Leistungen bei erfüllten Voraussetzungen.',en:'Job search assistance and benefits for eligible applicants.'}},
- {id:'caritas',category:'social',name:'Caritas-Zentrum Fürstenfeldbruck',address:'Hauptstraße 5, 82256 Fürstenfeldbruck, Deutschland',lat:null,lon:null,website:'https://www.caritas-fuerstenfeldbruck.de/de/kontakt',description:{uk:'Соціальні консультації та допомога. Уточнюйте конкретну послугу й умови на сайті.',de:'Soziale Beratung und Hilfe. Konkrete Angebote und Voraussetzungen bitte auf der Website prüfen.',en:'Social counselling and support. Check the website for specific services and eligibility.'}}
+  {
+    "id": "lra",
+    "type": "landratsamt",
+    "name": "Landratsamt Fürstenfeldbruck",
+    "block": "",
+    "lat": 48.17614,
+    "lon": 11.26007,
+    "address": "Münchner Straße 32, 82256 Fürstenfeldbruck, Deutschland",
+    "website": "https://www.lra-ffb.de/amt-service/amt-und-oeffnungszeiten/kontakt",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "jobcenter",
+    "type": "jobcenter",
+    "name": "Jobcenter Fürstenfeldbruck",
+    "block": "",
+    "lat": 48.17296576,
+    "lon": 11.25950312,
+    "address": "Oskar-von-Miller-Straße 4f, 82256 Fürstenfeldbruck, Deutschland",
+    "website": "https://www.arbeitsagentur.de/vor-ort/jobcenter/jobcenter-fuerstenfeldbruck-fuerstenfeldbruck.html",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "caritas",
+    "type": "caritas",
+    "name": "Caritas-Zentrum Fürstenfeldbruck",
+    "block": "",
+    "lat": 48.17752778,
+    "lon": 11.25498611,
+    "address": "Hauptstraße 5, 82256 Fürstenfeldbruck, Deutschland",
+    "website": "https://www.caritas-fuerstenfeldbruck.de/de/kontakt",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    }
+  }
 ];
