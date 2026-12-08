@@ -1,7 +1,7 @@
 'use strict';
 const F=window.FFB,Z=window.FFBZones,$=F.$,key='ffb-zones-draft-v013';
 const {map,boundary}=F.makeMap(),savedLayer=L.layerGroup().addTo(map),editLayer=L.layerGroup().addTo(map);
-map.setView(Z.start.center,Z.start.zoom);const refreshLabels=Z.declutter(map,savedLayer);
+Z.openView(map);const refreshLabels=Z.declutter(map,savedLayer);
 let data=Z.empty(),published=null,active=null,vertices=[],drawing=false,dirty=false,shape=null,ready=false;
 const status=s=>$('#status').textContent=s;
 function store(){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{status('Чернетка не збереглася у браузері. Експортуй GeoJSON.');return false}}
