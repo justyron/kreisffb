@@ -1,1 +1,31 @@
-const CACHE='ffbmap-shell-v0151';const FILES=['./','./index.html','./style.css','./zones-v015.css','./common.js','./app.js','./places.js','./zones-common.js','./zones.geojson','./zones-editor.html','./zones-editor.js','./editor.html','./editor.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./install.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ffbmap-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{})}return r}).catch(()=>caches.match(e.request).then(r=>r||Response.error())))});
+'use strict';
+const CACHE = 'ffbmap-shell-v016';
+const FILES = ['index.html', 'style.css', 'common.js', 'app.js', 'places.js', 'zones-common.js', 'zones.geojson', 'zones-editor.html', 'zones-editor.js', 'editor.html', 'editor.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'install.js', 'ffb-arrows.js', 'arrows.geojson'].map(f => './' + f);
+FILES.unshift('./');
+self.addEventListener('install', event => event.waitUntil((async () => { const cache = await caches.open(CACHE); await cache.addAll(FILES.map(f => new Request(new URL(f, self.registration.scope), { cache: 'reload' }))); await self.skipWaiting(); })()));
+self.addEventListener('activate', event => event.waitUntil((async () => { for (const key of await caches.keys())
+    if (key.startsWith('ffbmap-shell-') && key !== CACHE)
+        await caches.delete(key); await self.clients.claim(); })()));
+self.addEventListener('fetch', event => {
+    const url = new URL(event.request.url), scope = new URL(self.registration.scope);
+    if (event.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname))
+        return;
+    event.respondWith((async () => { const cache = await caches.open(CACHE); try {
+        const response = await fetch(event.request, { cache: 'no-cache' });
+        if (response.ok) {
+            try {
+                await cache.put(event.request, response.clone());
+            }
+            catch { }
+        }
+        if (response.status >= 500) {
+            const cached = await cache.match(event.request);
+            if (cached)
+                return cached;
+        }
+        return response;
+    }
+    catch {
+        return (await cache.match(event.request)) || Response.error();
+    } })());
+});

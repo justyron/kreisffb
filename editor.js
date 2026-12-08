@@ -1,6 +1,127 @@
-'use strict';const F=window.FFB,$=F.$,key='ffb-editor-draft-v011',published=(window.PLACES||[]).map(F.normalize).filter(F.valid);let points=published.map(p=>structuredClone(p)),chosen=null,selected=null;try{const s=JSON.parse(localStorage.getItem(key));if(Array.isArray(s))points=s.map(F.normalize).filter(F.valid)}catch{}const {map,boundary}=F.makeMap(),layer=L.layerGroup().addTo(map);function status(s){$('#status').textContent=s}function save(){try{localStorage.setItem(key,JSON.stringify(points));return true}catch{status('Не вдалося зберегти в браузері. Експортуй базу зараз.');return false}}function point(){return points.find(p=>p.id===selected)}function setChosen(type){chosen=type;$('#maparea').classList.toggle('placing',!!type);document.querySelectorAll('.type-button').forEach(b=>b.classList.toggle('active',b.dataset.type===type));status(type?'Натисни на карту: '+F.label(type):'')}
-for(const type of Object.keys(F.types)){const b=F.el('button',null,'type-button');b.dataset.type=type;b.innerHTML=F.plaque(type);b.append(F.el('span',F.label(type)));b.onclick=()=>{if(!commit())return;selected=null;$('#form').hidden=true;setChosen(type);draw()};$('#types').append(b)}function fill(){const p=point();$('#form').hidden=!p;if(!p)return;$('#editing').textContent=F.label(p.type);$('#blockField').hidden=p.type!=='block';for(const k of ['name','block','lat','lon','address','website','phone'])$('#'+k).value=p[k]??'';for(const l of F.langs)$('#'+l).value=p.article[l]||''}
-function commit(){const p=point();if(!p)return true;if(!$('#form').reportValidity())return false;const candidate={...p};for(const k of ['name','block','address','website','phone'])candidate[k]=$('#'+k).value.trim();for(const k of ['lat','lon'])candidate[k]=Number($('#'+k).value);for(const l of F.langs)candidate.article={...candidate.article,[l]:$('#'+l).value};if(!F.valid(candidate)){status('Перевір назву та координати.');return false}Object.assign(p,candidate);save();return true}function select(id){if(!commit())return;selected=id;setChosen(null);fill();draw()}
-function draw(){layer.clearLayers();$('#list').replaceChildren();$('#count').textContent=points.length+' точок';const q=$('#search').value.toLowerCase();for(const p of points){const m=L.marker([p.lat,p.lon],{icon:F.markerIcon(p),title:p.name,alt:p.name,draggable:p.id===selected}).addTo(layer);m.bindTooltip(F.el('span',p.name));if(p.id===selected)m.getElement()?.classList.add('selected');m.on('click',()=>{select(p.id)});m.on('dragend',()=>{const a=m.getLatLng();$('#lat').value=a.lat.toFixed(7);$('#lon').value=a.lng.toFixed(7);commit();draw()});if(![p.name,p.address,F.label(p.type)].join(' ').toLowerCase().includes(q))continue;const b=F.el('button',null,'result'+(p.id===selected?' active':''));b.innerHTML=F.plaque(p.type,p.block);b.append(F.el('span',p.name));b.onclick=()=>{select(p.id);if(selected===p.id)map.setView([p.lat,p.lon],Math.max(16,map.getZoom()))};$('#list').append(b)}}
-map.on('click',e=>{if(!chosen)return;const type=chosen;const p=F.normalize({id:globalThis.crypto?.randomUUID?.()||`p-${Date.now()}-${Math.random().toString(36).slice(2)}`,type,name:type==='block'?'Block J':F.label(type),block:type==='block'?'J':'',lat:Number(e.latlng.lat.toFixed(7)),lon:Number(e.latlng.lng.toFixed(7))});points.push(p);selected=p.id;setChosen(null);fill();save();draw();status('Точку додано. Можна перетягнути значок та доповнити опис.')});$('#cancel').onclick=()=>setChosen(null);$('#form').onsubmit=e=>{e.preventDefault();if(commit()){fill();draw();status('Точку збережено.')}};$('#delete').onclick=()=>{if(!point()||!confirm('Видалити цю точку?'))return;points=points.filter(p=>p.id!==selected);selected=null;save();fill();draw()};$('#search').oninput=()=>{if(commit())draw()};$('#reset').onclick=()=>map.fitBounds(F.bounds);$('#boundary').onclick=()=>{const on=map.hasLayer(boundary);if(on)map.removeLayer(boundary);else boundary.addTo(map);$('#boundary').setAttribute('aria-pressed',String(!on))};
-$('#export').onclick=()=>{if(!commit())return;const text='// FFBMap places database\nwindow.PLACES = '+JSON.stringify(points,null,2)+';\n';const url=URL.createObjectURL(new Blob([text],{type:'text/javascript;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='places.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status('Файл експортовано. Завантаж його в корінь репозиторію GitHub.')};$('#import').onclick=()=>$('#file').click();$('#file').onchange=async()=>{try{const file=$('#file').files[0];if(!file)return;const s=(await file.text()).trim().replace(/^\uFEFF/,'').replace(/^(?:\s*\/\/[^\n]*\n)*/, '').replace(/^window\.PLACES\s*=\s*/,'').replace(/;\s*$/,'');const raw=JSON.parse(s);if(!Array.isArray(raw))throw Error();const next=raw.map(F.normalize);if(next.some(p=>!F.valid(p))||new Set(next.map(p=>p.id)).size!==next.length)throw Error();if(!confirm('Замінити чернетку імпортованою базою?'))return;points=next;selected=null;setChosen(null);save();fill();draw();status('Базу імпортовано.')}catch{status('Помилка імпорту: потрібен JSON або places.js, експортований редактором.')}finally{$('#file').value=''}};$('#reload').onclick=()=>{if(!confirm('Замінити локальну чернетку базою, завантаженою зі сторінкою?'))return;points=published.map(p=>structuredClone(p));selected=null;setChosen(null);save();fill();draw();status('Опубліковану базу відновлено.')};draw();
+'use strict';
+const F = window.FFB, $ = F.$, key = 'ffb-editor-draft-v011', published = (window.PLACES || []).map(F.normalize).filter(F.valid);
+let points = published.map(p => structuredClone(p)), chosen = null, selected = null, formDirty = false, storageFailed = false;
+try {
+    const s = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(s))
+        points = s.map(F.normalize).filter(F.valid);
+}
+catch { }
+const { map, boundary } = F.makeMap(), layer = L.layerGroup().addTo(map);
+function status(s) { $('#status').textContent = s; }
+function save() { try {
+    localStorage.setItem(key, JSON.stringify(points));
+    storageFailed = false;
+    return true;
+}
+catch {
+    storageFailed = true;
+    status('Не вдалося зберегти в браузері. Експортуй базу зараз.');
+    return false;
+} }
+function point() { return points.find(p => p.id === selected); }
+function setChosen(type) { chosen = type; $('#maparea').classList.toggle('placing', !!type); document.querySelectorAll('.type-button').forEach(b => b.classList.toggle('active', b.dataset.type === type)); status(type ? 'Натисни на карту: ' + F.label(type) : ''); }
+for (const type of Object.keys(F.types)) {
+    const option = F.el('option', F.label(type));
+    option.value = type;
+    $('#pointType').append(option);
+    const b = F.el('button', null, 'type-button');
+    b.dataset.type = type;
+    b.innerHTML = F.plaque(type);
+    b.append(F.el('span', F.label(type)));
+    b.onclick = () => { if (!commit())
+        return; selected = null; $('#form').hidden = true; setChosen(type); draw(); };
+    $('#types').append(b);
+}
+function fill() { formDirty = false; const p = point(); $('#form').hidden = !p; if (!p)
+    return; $('#editing').textContent = F.label(p.type); $('#pointType').value = p.type; $('#blockField').hidden = p.type !== 'block'; for (const k of ['name', 'block', 'lat', 'lon', 'address', 'website', 'phone'])
+    $('#' + k).value = p[k] ?? ''; for (const l of F.langs) {
+    $('#' + l).value = p.article[l] || '';
+    $('#hours-' + l).value = p.hours[l] || '';
+} }
+function commit() { const p = point(); if (!p || $('#form').hidden)
+    return true; if (!$('#form').reportValidity())
+    return false; const candidate = { ...p, type: $('#pointType').value }; for (const k of ['name', 'block', 'address', 'website', 'phone'])
+    candidate[k] = $('#' + k).value.trim(); for (const k of ['lat', 'lon'])
+    candidate[k] = F.coordinate($('#' + k).value); for (const l of F.langs) {
+    candidate.article = { ...candidate.article, [l]: $('#' + l).value };
+    candidate.hours = { ...candidate.hours, [l]: $('#hours-' + l).value };
+} if (candidate.type !== 'block')
+    candidate.block = ''; if (!F.valid(candidate)) {
+    status('Перевір назву та координати.');
+    return false;
+} Object.assign(p, candidate); formDirty = false; save(); return true; }
+function select(id) { if (!commit())
+    return; selected = id; setChosen(null); fill(); draw(); }
+function draw() { layer.clearLayers(); $('#list').replaceChildren(); $('#count').textContent = points.length + ' точок'; const q = $('#search').value.toLowerCase(); for (const p of points) {
+    const m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: p.name, alt: p.name, draggable: p.id === selected }).addTo(layer);
+    m.bindTooltip(F.el('span', p.name));
+    if (p.id === selected)
+        m.getElement()?.classList.add('selected');
+    m.on('click', () => { select(p.id); });
+    m.on('dragend', () => { const a = m.getLatLng(); $('#lat').value = a.lat.toFixed(7); $('#lon').value = a.lng.toFixed(7); commit(); draw(); });
+    if (![p.name, p.address, F.label(p.type)].join(' ').toLowerCase().includes(q))
+        continue;
+    const b = F.el('button', null, 'result' + (p.id === selected ? ' active' : ''));
+    b.innerHTML = F.plaque(p.type, p.block);
+    b.append(F.el('span', p.name));
+    b.onclick = () => { select(p.id); if (selected === p.id)
+        map.setView([p.lat, p.lon], Math.max(16, map.getZoom())); };
+    $('#list').append(b);
+} }
+map.on('click', e => { if (!chosen)
+    return; const type = chosen; const p = F.normalize({ id: globalThis.crypto?.randomUUID?.() || `p-${Date.now()}-${Math.random().toString(36).slice(2)}`, type, name: type === 'block' ? 'Block J' : F.label(type), block: type === 'block' ? 'J' : '', lat: Number(e.latlng.lat.toFixed(7)), lon: Number(e.latlng.lng.toFixed(7)) }); points.push(p); selected = p.id; setChosen(null); fill(); save(); draw(); status('Точку додано. Можна перетягнути значок та доповнити опис.'); });
+$('#cancel').onclick = () => setChosen(null);
+$('#form').addEventListener('input', () => { formDirty = true; });
+$('#pointType').onchange = () => { $('#blockField').hidden = $('#pointType').value !== 'block'; $('#editing').textContent = F.label($('#pointType').value); formDirty = true; };
+$('#form').onsubmit = e => { e.preventDefault(); if (commit()) {
+    fill();
+    draw();
+    if (!storageFailed)
+        status('Точку збережено.');
+} };
+$('#delete').onclick = () => { if (!point() || !confirm('Видалити цю точку?'))
+    return; points = points.filter(p => p.id !== selected); selected = null; save(); fill(); draw(); };
+$('#search').oninput = () => { if (commit())
+    draw(); };
+$('#reset').onclick = () => window.FFBZones.openView(map);
+F.bindBoundary(map, boundary);
+$('#export').onclick = () => { if (!commit())
+    return; const text = '// FFBMap places database\nwindow.PLACES = ' + JSON.stringify(points, null, 2) + ';\n'; F.download('places.js', text, 'text/javascript;charset=utf-8'); storageFailed = false; status('Файл експортовано. Завантаж його в корінь репозиторію GitHub.'); };
+$('#import').onclick = () => $('#file').click();
+$('#file').onchange = async () => { try {
+    const file = $('#file').files[0];
+    if (!file)
+        return;
+    const s = (await file.text()).trim().replace(/^\uFEFF/, '').replace(/^(?:\s*\/\/[^\n]*\n)*/, '').replace(/^window\.PLACES\s*=\s*/, '').replace(/;\s*$/, '');
+    const raw = JSON.parse(s);
+    if (!Array.isArray(raw))
+        throw Error();
+    const next = raw.map(F.normalize);
+    if (next.some(p => !F.valid(p)) || new Set(next.map(p => p.id)).size !== next.length)
+        throw Error();
+    if (!confirm('Замінити чернетку імпортованою базою?'))
+        return;
+    points = next;
+    selected = null;
+    setChosen(null);
+    save();
+    fill();
+    draw();
+    status('Базу імпортовано.');
+}
+catch {
+    status('Помилка імпорту: потрібен JSON або places.js, експортований редактором.');
+}
+finally {
+    $('#file').value = '';
+} };
+$('#reload').onclick = () => { if (!confirm('Замінити локальну чернетку базою, завантаженою зі сторінкою?'))
+    return; points = published.map(p => structuredClone(p)); selected = null; setChosen(null); save(); fill(); draw(); status('Опубліковану базу відновлено.'); };
+draw();
+window.addEventListener('beforeunload', e => { if (formDirty || storageFailed) {
+    e.preventDefault();
+    e.returnValue = '';
+} });
+window.FFBMapContext = { map, editor: true, getLang: () => 'uk', prepareArrows() { if (!commit())
+        return false; setChosen(null); selected = null; fill(); draw(); return true; }, restorePoints() { fill(); draw(); } };
