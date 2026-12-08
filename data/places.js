@@ -87,7 +87,7 @@ window.PLACES = [
   {
     "id": "15bcaed5-86a4-4f58-92dc-ce2861153853",
     "type": "doctor",
-    "name": "Лікар",
+    "name": "Doctor",
     "block": "",
     "lat": 48.1952014,
     "lon": 11.2689203,
@@ -95,14 +95,14 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "**Терапевт**\nПн, Ср, Пт: 08:00–14:00.\n\n**Психіатр**\nПн: 09:00–15:00.\n\n**Педіатр**\nВт: 13:30–15:00.\nЧт: 08:00–09:30.\n\n**Гінеколог**\nВт: 08:00–12:00.\nЧт: 11:00–15:00.\n\nЗапис через реєстратуру.\n\nРозклад може змінюватися.",
+      "de": "**Allgemeinmedizin**\nMo, Mi, Fr: 08:00–14:00 Uhr.\n\n**Psychiatrie**\nMo: 09:00–15:00 Uhr.\n\n**Kinderheilkunde**\nDi: 13:30–15:00 Uhr.\nDo: 08:00–09:30 Uhr.\n\n**Gynäkologie**\nDi: 08:00–12:00 Uhr.\nDo: 11:00–15:00 Uhr.\n\nTerminvereinbarung über die Anmeldung.\n\nDie Sprechzeiten können sich ändern.",
+      "en": "**General practitioner**\nMon, Wed, Fri: 08:00–14:00.\n\n**Psychiatrist**\nMon: 09:00–15:00.\n\n**Paediatrician**\nTue: 13:30–15:00.\nThu: 08:00–09:30.\n\n**Gynaecologist**\nTue: 08:00–12:00.\nThu: 11:00–15:00.\n\nAppointments through reception.\n\nConsultation hours are subject to change."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Безкоштовний медичний пункт для мешканців табору, тих, хто ще не має медичного страхування.\n\n**Основні послуги:**\n- Первинний огляд та консультація.\n- Видача базових ліків та рецептів.\n- Направлення до зовнішніх лікарів за медичними показаннями.\n\nЗа відсутності страховки оплату лікування за направленням можна спробувати погодити через K29.\n\nУ невідкладних ситуаціях телефонуйте 112.\n\n[Детальніше →](https://telegra.ph/Medicina-v-tabor%D1%96-12-10)",
+      "de": "Kostenlose medizinische Anlaufstelle für Bewohner der Unterkunft, für Personen ohne Krankenversicherung.\n\n**Leistungen:**\n- Medizinische Erstuntersuchung und Beratung.\n- Ausgabe von Basismedikamenten und Rezepten.\n- Überweisungen an externe Ärzte bei medizinischer Notwendigkeit.\n\nOhne Krankenversicherung kann eine Kostenübernahme über K29 angefragt werden.\n\nIn medizinischen Notfällen: 112.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Medicina-v-tabor%D1%96-12-10)",
+      "en": "Free medical centre for accommodation centre residents, those without health insurance.\n\n**Available services:**\n- Initial medical examinations and consultations.\n- Basic medication and prescriptions.\n- Referrals to external doctors when medically necessary.\n\nResidents without health insurance can request approval for treatment costs through K29.\n\nIn medical emergencies, call 112.\n\n[More information (Ukrainian) →](https://telegra.ph/Medicina-v-tabor%D1%96-12-10)"
     }
   },
   {
@@ -129,7 +129,7 @@ window.PLACES = [
   {
     "id": "fc224b55-d17f-4693-a6c6-5fd9e56216ad",
     "type": "malteser",
-    "name": "Malteser",
+    "name": "Malteser Hilfsdienst",
     "block": "",
     "lat": 48.193612,
     "lon": 11.2675121,
@@ -137,20 +137,20 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Зона відпочинку: щодня 14:00–22:00.\nІнші сервіси працюють за окремим графіком.",
+      "de": "Freizeitbereich: täglich 14:00–22:00 Uhr.\nWeitere Angebote haben eigene Öffnungszeiten.",
+      "en": "Recreation area: daily 14:00–22:00.\nOther services have separate opening hours."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Гуманітарна організація, яка забезпечує соціальну підтримку, дозвілля та адаптацію мешканців табору.\n\n**Основні сервіси:**\n- Більярд, настільний теніс та футбол.\n- Бібліотека та настільні ігри.\n- Комп’ютерний клас, допомога з резюме та онлайн-формами.\n- Дитячі кімнати та навчальні заняття.\n- Допомога з короткими перекладами та дзвінками за можливості.\n\nЗона відпочинку розташована на другому поверсі будівлі адміністрації.\n\n[Детальніше →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
+      "de": "Humanitäre Hilfsorganisation, die soziale Unterstützung, Freizeitangebote und Orientierung für Bewohner der Unterkunft bietet.\n\n**Angebote:**\n- Billard, Tischtennis und Tischfußball.\n- Bibliothek und Gesellschaftsspiele.\n- Computerraum, Hilfe bei Lebensläufen und Online-Formularen.\n- Kinderräume und Lernangebote.\n- Gelegentliche Hilfe beim Übersetzen und Telefonieren.\n\nDer Freizeitbereich befindet sich im 1. Obergeschoss des Verwaltungsgebäudes.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
+      "en": "Humanitarian organisation providing social support, recreational activities and assistance with adapting to life in the accommodation centre.\n\n**Available services:**\n- Billiards, table tennis and table football.\n- Library and board games.\n- Computer room, help with CVs and online forms.\n- Children's rooms and educational activities.\n- Occasional assistance with translations and phone calls.\n\nThe recreation area is located one floor above ground level in the administration building.\n\n[More information (Ukrainian) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)"
     }
   },
   {
     "id": "595eb30f-1f9e-4760-81bb-c168b68ef357",
     "type": "canteen",
-    "name": "Їдальня",
+    "name": "Canteen",
     "block": "",
     "lat": 48.1931954,
     "lon": 11.2694943,
@@ -158,20 +158,20 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Щодня:\n\nСніданок: 07:30–09:30.\nОбід: 12:00–14:00.\nВечеря: 17:00–19:00.",
+      "de": "Täglich:\n\nFrühstück: 07:30–09:30 Uhr.\nMittagessen: 12:00–14:00 Uhr.\nAbendessen: 17:00–19:00 Uhr.",
+      "en": "Daily:\n\nBreakfast: 07:30–09:30.\nLunch: 12:00–14:00.\nDinner: 17:00–19:00."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Їдальня забезпечує мешканців табору триразовим харчуванням. Видача їжі відбувається в порядку живої черги.\n\n**Жовтий ящик**\n\nУ їдальні є спеціальний ящик для обміну продуктами. Ви можете залишити непотрібні вам продукти з пайка або взяти те, чого вам бракує.\n\nНе залишайте відкриті або зіпсовані продукти.\n\n[Детальніше →](https://telegra.ph/Idalnya-Kant%D1%96na-12-11)",
+      "de": "Die Kantine bietet den Bewohnern der Unterkunft täglich drei Mahlzeiten. Die Essensausgabe erfolgt in der Reihenfolge des Eintreffens.\n\n**Gelbe Box**\n\nIn der Kantine steht eine Box zum Austausch von Lebensmitteln. Nicht benötigte Lebensmittel können dort abgelegt und bei Bedarf mitgenommen werden.\n\nBitte keine geöffneten oder verdorbenen Lebensmittel hineinlegen.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Idalnya-Kant%D1%96na-12-11)",
+      "en": "The canteen provides three meals a day for accommodation centre residents. Meals are served on a first-come, first-served basis.\n\n**Yellow box**\n\nThe canteen has a designated box for sharing food. You can leave unwanted food items from your meal or take what you need.\n\nDo not leave opened or spoiled food items.\n\n[More information (Ukrainian) →](https://telegra.ph/Idalnya-Kant%D1%96na-12-11)"
     }
   },
   {
     "id": "a5dd86a9-0b81-4f82-afcc-bfb86e5b1b7b",
     "type": "gym",
-    "name": "Спортзал",
+    "name": "Gym",
     "block": "",
     "lat": 48.1929137,
     "lon": 11.2698376,
@@ -179,14 +179,14 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Понеділок–субота: 16:00–18:00.",
+      "de": "Montag–Samstag: 16:00–18:00 Uhr.",
+      "en": "Monday–Saturday: 16:00–18:00."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Тренажерний зал для мешканців табору. Призначений для самостійних фізичних та силових тренувань.",
+      "de": "Fitnessraum für Bewohner der Unterkunft. Geeignet für selbstständiges Fitness- und Krafttraining.",
+      "en": "Gym for accommodation centre residents, intended for independent fitness and strength training."
     }
   },
   {
@@ -205,15 +205,15 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Житловий корпус для жінок.\n\nВхід чоловіків на територію жіночого корпусу заборонений.",
+      "de": "Wohngebäude für Frauen.\n\nMännern ist der Zutritt zum Bereich des Frauengebäudes untersagt.",
+      "en": "Residential building for women.\n\nMen are not permitted to enter the women's residential area."
     }
   },
   {
     "id": "cf5c591f-38df-499d-8a64-0ddef1029166",
     "type": "security",
-    "name": "Охорона",
+    "name": "Security",
     "block": "",
     "lat": 48.1920834,
     "lon": 11.2676489,
@@ -232,30 +232,9 @@ window.PLACES = [
     }
   },
   {
-    "id": "0d98b2ae-619c-43fd-9e06-6ed8ab94a0e2",
-    "type": "security",
-    "name": "Охорона",
-    "block": "",
-    "lat": 48.1928457,
-    "lon": 11.2673217,
-    "address": "",
-    "website": "",
-    "phone": "",
-    "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    },
-    "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    }
-  },
-  {
     "id": "14e88a57-af65-447f-b186-caf8829c6e94",
     "type": "security",
-    "name": "Охорона",
+    "name": "Security",
     "block": "",
     "lat": 48.192384,
     "lon": 11.2676328,
@@ -268,9 +247,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Охорона жіночого корпусу. Пости охорони розташовані біля обох входів до корпусу.\n\nБіля південного входу також можна набрати гарячу воду.",
+      "de": "Sicherheitsdienst des Frauengebäudes. Die Sicherheitsposten befinden sich an beiden Eingängen des Gebäudes.\n\nAm südlichen Eingang steht auch heißes Wasser zur Verfügung.",
+      "en": "Security service for the women's residential building. Security posts are located at both entrances to the building.\n\nHot water is also available at the southern entrance."
     }
   },
   {
@@ -297,7 +276,7 @@ window.PLACES = [
   {
     "id": "8513e7a4-373a-4861-a688-71ea9aab88f8",
     "type": "security",
-    "name": "Охорона",
+    "name": "Security",
     "block": "",
     "lat": 48.1948643,
     "lon": 11.2675041,
@@ -310,9 +289,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Охорона сімейного корпусу. Пост охорони розташований біля перших дверей зі сторони корпусу K.\n\nТут також можна набрати гарячу воду.",
+      "de": "Sicherheitsdienst des Familiengebäudes. Der Sicherheitsposten befindet sich am ersten Eingang von Gebäude K aus gesehen.\n\nHier steht auch heißes Wasser zur Verfügung.",
+      "en": "Security service for the family residential building. The security post is located at the first entrance when approaching from Building K.\n\nHot water is also available here."
     }
   },
   {
@@ -541,9 +520,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Житловий корпус для чоловіків, які проживають без сім’ї.\n\n**У корпусі також розташовані:**\n\n- K37 — адміністрація табору (Regierung von Oberbayern).\n- K29 — представництво Landratsamt.\n- K14 — друк документів.\n- K21 — навчальна кімната для дітей.\n- Malteser — зона відпочинку, більярд, настільний теніс, бібліотека та комп’ютерний клас на другому поверсі.\n\nДетальні описи та графіки роботи доступні у відповідних маркерах карти.",
+      "de": "Wohngebäude für alleinstehende Männer.\n\n**Im Gebäude befinden sich außerdem:**\n\n- K37 – Unterkunftsverwaltung (Regierung von Oberbayern).\n- K29 – Anlaufstelle des Landratsamtes.\n- K14 – Druckservice für Dokumente.\n- K21 – Lernraum für Kinder.\n- Malteser – Freizeitbereich, Billard, Tischtennis, Bibliothek und Computerraum im 1. Obergeschoss.\n\nWeitere Informationen und Öffnungszeiten finden Sie über die entsprechenden Kartenmarkierungen.",
+      "en": "Residential building for single men.\n\n**The building also houses:**\n\n- K37 – Accommodation centre administration (Regierung von Oberbayern).\n- K29 – Landratsamt contact office.\n- K14 – Document printing service.\n- K21 – Learning room for children.\n- Malteser – Recreation area, billiards, table tennis, library and computer room one floor above ground level.\n\nFurther information and opening hours are available through the corresponding map markers."
     },
     "appearance": {
       "kind": "text",
@@ -574,9 +553,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Житловий корпус для сімей та пар.\n\nЯкщо ви проживаєте окремо та знайшли собі партнера або партнерку в таборі, можете звернутися до Caritas щодо спільного проживання та можливості переселення до сімейного корпусу.",
+      "de": "Wohngebäude für Familien und Paare.\n\nWenn Sie getrennt untergebracht sind und in der Unterkunft einen Partner oder eine Partnerin gefunden haben, können Sie sich an die Caritas wenden, um eine gemeinsame Unterbringung im Familiengebäude zu beantragen.",
+      "en": "Residential building for families and couples.\n\nIf you live separately and have found a partner within the accommodation centre, you can contact Caritas to request shared accommodation in the family building."
     },
     "appearance": {
       "kind": "text",
@@ -607,9 +586,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Житловий корпус для чоловіків, які проживають у таборі без сім’ї.",
+      "de": "Wohngebäude für alleinstehende Männer.",
+      "en": "Residential building for men living in the accommodation centre without their families."
     },
     "appearance": {
       "kind": "text",
@@ -640,9 +619,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Житловий корпус для чоловіків, які проживають у таборі без сім’ї.",
+      "de": "Wohngebäude für alleinstehende Männer.",
+      "en": "Residential building for men living in the accommodation centre without their families."
     },
     "appearance": {
       "kind": "text",
@@ -676,6 +655,27 @@ window.PLACES = [
       "uk": "Представництво Landratsamt Fürstenfeldbruck у таборі (K29).\n\n**Функції щодо українських біженців обмежені:**\n\n- Приймання документів.\n- Передавання документів до основного офісу Ausländeramt.\n- В окремих випадках — оформлення оплати лікування за направленням лікаря для осіб без медичного страхування.\n\nЗ більшості інших питань необхідно звертатися безпосередньо до Ausländeramt електронною поштою.\n\n[Детальніше →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
       "de": "Anlaufstelle des Landratsamtes Fürstenfeldbruck in der Unterkunft (K29).\n\n**Der Aufgabenbereich für ukrainische Geflüchtete ist begrenzt:**\n\n- Annahme von Unterlagen.\n- Weiterleitung von Unterlagen an die zuständige Ausländerbehörde.\n- In Einzelfällen: Organisation der Kostenübernahme für ärztlich verordnete Behandlungen bei Personen ohne Krankenversicherung.\n\nBei den meisten anderen Anliegen muss man sich direkt per E-Mail an das Ausländeramt wenden.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
       "en": "Landratsamt Fürstenfeldbruck contact office within the accommodation centre (K29).\n\n**Services for Ukrainian refugees are limited to:**\n\n- Accepting documents.\n- Forwarding documents to the main immigration office (Ausländeramt).\n- In certain cases, arranging coverage of medical treatment costs following a doctor's referral for people without health insurance.\n\nFor most other enquiries, contact the Ausländeramt directly by email.\n\n[More information (Ukrainian) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)"
+    }
+  },
+  {
+    "id": "5bc0b81b-90ef-4d94-85d2-226425c9d79e",
+    "type": "sozialkaufhaus",
+    "name": "Laundry",
+    "block": "",
+    "lat": 48.1931798,
+    "lon": 11.2686574,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "Понеділок, четвер — жінки та сім’ї.\nВівторок, п’ятниця — чоловіки.\nСереда — для всіх.\n\nЗдача білизни: 08:30–09:30.\nОтримання: 11:00–16:30.",
+      "de": "Montag, Donnerstag – Frauen und Familien.\nDienstag, Freitag – Männer.\nMittwoch – für alle.\n\nWäscheabgabe: 08:30–09:30 Uhr.\nAbholung: 11:00–16:30 Uhr.",
+      "en": "Monday, Thursday – women and families.\nTuesday, Friday – men.\nWednesday – everyone.\n\nLaundry drop-off: 08:30–09:30.\nCollection: 11:00–16:30."
+    },
+    "article": {
+      "uk": "Пральня Malteser — корпус H. Прання та сушіння одягу організовано за системою номерків у порядку живої черги.\n\n**Правила користування:**\n- Одна людина — одна сітка для білизни.\n- Сім’я — до двох сіток.\n- Можна використовувати власний пральний засіб.\n- Прати взуття заборонено.\n- Не залишайте сумки в коридорі.\n\nПрання та сушіння займають приблизно 1,5–2,5 години.\n\n[Детальніше →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
+      "de": "Wäscherei der Malteser – Gebäude H. Waschen und Trocknen erfolgen über ein Nummernsystem in der Reihenfolge des Eintreffens.\n\n**Nutzungsregeln:**\n- Pro Person ein Wäschenetz.\n- Pro Familie bis zu zwei Wäschenetze.\n- Eigenes Waschmittel darf verwendet werden.\n- Schuhe dürfen nicht gewaschen werden.\n- Keine Taschen im Flur abstellen.\n\nWaschen und Trocknen dauern etwa 1,5–2,5 Stunden.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
+      "en": "Malteser laundry – Building H. Washing and drying are organised through a numbered ticket system on a first-come, first-served basis.\n\n**Laundry rules:**\n- One laundry mesh bag per person.\n- Up to two mesh bags per family.\n- You may use your own detergent.\n- Washing shoes is prohibited.\n- Do not leave bags in the corridor.\n\nWashing and drying take approximately 1.5–2.5 hours.\n\n[More information (Ukrainian) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)"
     }
   }
 ];
