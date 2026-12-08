@@ -1,1 +1,30 @@
-{"type":"FeatureCollection","features":[]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "142f47aa-ce46-4b23-ab47-d78e65150fd5",
+        "name": {
+          "uk": "Taбір Fliegerhorst",
+          "de": "Unterkunft Fliegerhorst",
+          "en": "Fliegerhorst Refugee Accommodation Centre"
+        },
+        "color": "#ba3039"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.2795687,
+            48.1947262
+          ],
+          [
+            11.2705994,
+            48.1944686
+          ]
+        ]
+      }
+    }
+  ]
+}

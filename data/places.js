@@ -108,7 +108,7 @@ window.PLACES = [
   {
     "id": "4753c4a9-134b-434f-be27-52140241e677",
     "type": "regierung",
-    "name": "Regierung",
+    "name": "Regierung von Oberbayern (К37)",
     "block": "",
     "lat": 48.1943003,
     "lon": 11.2669811,
@@ -116,14 +116,14 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Понеділок–четвер: 08:00–12:00 та 13:00–15:00\nП’ятниця: 08:00–12:00\nСубота та неділя: прийому немає.",
+      "de": "Montag–Donnerstag: 08:00–12:00 und 13:00–15:00 Uhr\nFreitag: 08:00–12:00 Uhr\nSamstag und Sonntag: keine Sprechstunde.",
+      "en": "Monday–Thursday: 08:00–12:00 and 13:00–15:00\nFriday: 08:00–12:00\nSaturday and Sunday: no office hours."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Адміністрація табору, яка відповідає за організацію проживання та вирішення внутрішніх питань мешканців.\n\n**Кабінет K37, корпус K.**\n\n**Основні функції:**\n\n- Видача поштових відправлень.\n- Інформація та документи щодо проживання в таборі.\n- Заселення, переселення та обмін кімнатами.\n- Оформлення тривалої відсутності в таборі.\n- Організація видачі гігієнічних засобів.\n- Вирішення побутових питань та скарг.\n\n**Особливості відвідування:**\n\n- Для прийому необхідно отримати талон у охорони.\n- Регулярно перевіряйте наявність пошти.\n- Якщо плануєте залишити табір більш ніж на 7 днів, необхідно заздалегідь повідомити адміністрацію. Інакше вас можуть виписати з табору.\n\n**Важливо:** адміністрація табору не є Landratsamt та не займається оформленням §24 або призначенням соціальних виплат.\n\n[Читати повну статтю →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "de": "Unterkunftsverwaltung, die für die Organisation der Unterbringung und die internen Angelegenheiten der Bewohner zuständig ist.\n\n**Büro K37, Gebäude K.**\n\n**Hauptaufgaben:**\n\n- Ausgabe von Postsendungen.\n- Informationen und Unterlagen zur Unterbringung.\n- Zimmerzuweisung, Zimmerwechsel und Zimmertausch.\n- Erfassung längerer Abwesenheiten.\n- Organisation der Ausgabe von Hygieneartikeln.\n- Bearbeitung von Alltagsproblemen und Beschwerden.\n\n**Hinweise zum Besuch:**\n\n- Für die Sprechstunde ist eine Wartemarke beim Sicherheitsdienst erforderlich.\n- Bitte regelmäßig nach eingegangener Post fragen.\n- Bei einer geplanten Abwesenheit von mehr als sieben Tagen muss die Verwaltung vorher informiert werden. Andernfalls kann eine Abmeldung aus der Unterkunft erfolgen.\n\n**Wichtig:** Die Unterkunftsverwaltung ist nicht das Landratsamt und ist weder für die Erteilung einer Aufenthaltserlaubnis nach §24 AufenthG noch für die Bewilligung von Sozialleistungen zuständig.\n\n[Vollständigen Artikel lesen (Ukrainisch) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "en": "The accommodation centre administration is responsible for organising accommodation and handling residents' internal matters.\n\n**Office K37, Building K.**\n\n**Main responsibilities:**\n\n- Distribution of incoming mail.\n- Accommodation-related information and documents.\n- Room allocation, transfers and room exchanges.\n- Registration of extended absences.\n- Organisation of hygiene product distribution.\n- Handling everyday issues and complaints.\n\n**Before your visit:**\n\n- Obtain a queue ticket from the security staff.\n- Check regularly for incoming mail.\n- If you plan to leave the accommodation centre for more than seven days, notify the administration in advance. Otherwise, you may be deregistered from the accommodation centre.\n\n**Important:** The accommodation centre administration is not the Landratsamt and is not responsible for issuing residence permits under Section 24 of the German Residence Act or approving social benefits.\n\n[Read the full article (Ukrainian) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)"
     }
   },
   {
@@ -131,8 +131,8 @@ window.PLACES = [
     "type": "malteser",
     "name": "Malteser",
     "block": "",
-    "lat": 48.1939426,
-    "lon": 11.2672681,
+    "lat": 48.193612,
+    "lon": 11.2675121,
     "address": "",
     "website": "",
     "phone": "",
@@ -276,7 +276,7 @@ window.PLACES = [
   {
     "id": "fc299be6-089c-470b-9ddc-2bc0890c7cb6",
     "type": "security",
-    "name": "Охорона",
+    "name": "Security",
     "block": "",
     "lat": 48.1941036,
     "lon": 11.267091,
@@ -284,14 +284,14 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Цілодобово (24/7), включно з вихідними та святковими днями.",
+      "de": "Rund um die Uhr (24/7), auch an Wochenenden und Feiertagen.",
+      "en": "24/7, including weekends and public holidays."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Охорона відповідає за безпеку та порядок на території табору.\n\n**Звертайтеся у випадках:**\n- Конфліктів, агресії або загрози безпеці.\n- Необхідності виклику швидкої допомоги чи поліції.\n- Термінових побутових проблем поза годинами роботи адміністрації.\n\nСкарги на дії охорони приймає адміністрація табору (K37).\n\n[Детальніше →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "de": "Der Sicherheitsdienst sorgt für Sicherheit und Ordnung auf dem Unterkunftsgelände.\n\n**Anlaufstelle bei:**\n- Konflikten, Aggressionen oder Bedrohungen.\n- Notwendigkeit, den Rettungsdienst oder die Polizei zu rufen.\n- Dringenden Alltagsproblemen außerhalb der Öffnungszeiten der Verwaltung.\n\nBeschwerden über den Sicherheitsdienst können bei der Unterkunftsverwaltung (K37) eingereicht werden.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "en": "Security staff are responsible for safety and order within the accommodation centre.\n\n**Contact security for:**\n- Conflicts, aggression or safety threats.\n- Assistance with calling emergency medical services or the police.\n- Urgent everyday issues outside administration office hours.\n\nComplaints about security staff can be submitted to the accommodation centre administration (K37).\n\n[More information (Ukrainian) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)"
     }
   },
   {
@@ -655,6 +655,27 @@ window.PLACES = [
       "size": 34,
       "outline": true,
       "shadow": true
+    }
+  },
+  {
+    "id": "89897d0a-5b88-4a1c-9f7e-c1850fac5ac2",
+    "type": "landratsamt",
+    "name": "Landratsamt (K29)",
+    "block": "",
+    "lat": 48.1939141,
+    "lon": 11.2671688,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "Понеділок–п’ятниця: 09:00–12:00.\nПрийом у порядку живої черги, талони не потрібні.",
+      "de": "Montag–Freitag: 09:00–12:00 Uhr.\nOhne Termin und Wartemarke, in der Reihenfolge des Eintreffens.",
+      "en": "Monday–Friday: 09:00–12:00.\nFirst come, first served. No appointment or queue ticket required."
+    },
+    "article": {
+      "uk": "Представництво Landratsamt Fürstenfeldbruck у таборі (K29).\n\n**Функції щодо українських біженців обмежені:**\n\n- Приймання документів.\n- Передавання документів до основного офісу Ausländeramt.\n- В окремих випадках — оформлення оплати лікування за направленням лікаря для осіб без медичного страхування.\n\nЗ більшості інших питань необхідно звертатися безпосередньо до Ausländeramt електронною поштою.\n\n[Детальніше →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "de": "Anlaufstelle des Landratsamtes Fürstenfeldbruck in der Unterkunft (K29).\n\n**Der Aufgabenbereich für ukrainische Geflüchtete ist begrenzt:**\n\n- Annahme von Unterlagen.\n- Weiterleitung von Unterlagen an die zuständige Ausländerbehörde.\n- In Einzelfällen: Organisation der Kostenübernahme für ärztlich verordnete Behandlungen bei Personen ohne Krankenversicherung.\n\nBei den meisten anderen Anliegen muss man sich direkt per E-Mail an das Ausländeramt wenden.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)",
+      "en": "Landratsamt Fürstenfeldbruck contact office within the accommodation centre (K29).\n\n**Services for Ukrainian refugees are limited to:**\n\n- Accepting documents.\n- Forwarding documents to the main immigration office (Ausländeramt).\n- In certain cases, arranging coverage of medical treatment costs following a doctor's referral for people without health insurance.\n\nFor most other enquiries, contact the Ausländeramt directly by email.\n\n[More information (Ukrainian) →](https://telegra.ph/Adm%D1%96n%D1%96strac%D1%96ya-taboru-12-11)"
     }
   }
 ];
