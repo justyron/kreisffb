@@ -1,5 +1,0 @@
-.leaflet-tooltip.zone-label {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#193c5f;white-space:nowrap!important;width:max-content!important;max-width:none!important;min-width:0!important;text-align:center;pointer-events:none;opacity:1!important;}
-.leaflet-tooltip.zone-label::before {display:none!important;}
-.zone-label-content {display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;line-height:1.15;font-family:system-ui,sans-serif;}
-.zone-title {font-size:13px;font-weight:500;color:#193c5f;white-space:nowrap;}
-.zone-subtitle {font-size:10px;font-weight:400;color:#365675;white-space:nowrap;}
