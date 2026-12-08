@@ -74,14 +74,14 @@ window.PLACES = [
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Понеділок, четвер: 09:00–12:00 (мешканці корпусу L)\nВівторок, п’ятниця: 09:00–12:00 (мешканці корпусів J та K)\nСереда: прийому немає.",
+      "de": "Montag, Donnerstag: 09:00–12:00 Uhr (Bewohner des Gebäudes L)\nDienstag, Freitag: 09:00–12:00 Uhr (Bewohner der Gebäude J und K)\nMittwoch: keine Sprechstunde.",
+      "en": "Monday, Thursday: 09:00–12:00 (residents of Building L)\nTuesday, Friday: 09:00–12:00 (residents of Buildings J and K)\nWednesday: no consultations."
     },
     "article": {
-      "uk": "Caritas — одна з найвідоміших благодійних організацій у Німеччині.\n\n Вона має католицьке коріння, тому особливо активна в католицьких регіонах.\n\n У протестантських землях її аналог — Diakonie.\n\n🏠 Caritas у нашому таборі\n\nУ нашому таборі Caritas — це насамперед:\n\n    допомога з документами\n    підтримка у складних життєвих ситуаціях\n    консультування з офіційними установами\n\nВажливо: табір орієнтований переважно на шукачів притулку (азюлянтів), а не лише на українців із §24.\n\n Команда Caritas теж поступово адаптується, щоб краще працювати саме з нашою групою.\n\n🕘 Графік прийому Caritas\n\nПрийом відбувається у понеділок, вівторок, четвер та п’ятницю з 9:00 до 12:00, але залежить від корпусу:\n\n    Корпуси K (чоловічий) та J (жіночий) — вівторок і п’ятниця\n    Корпус L (сімейний) — понеділок і четвер\n    Середа — вихідний, прийому немає\n\nІноді вас можуть запросити після обіду — це нормальна ситуація.\n\nПам’ятайте: робота Caritas не обмежується прийомом мешканців. Частину часу займають виїзні справи, телефонні переговори, взаємодія з установами та невідкладні випадки.\n\n🧾 Як проходить прийом\n\n    До 9:00 формується черга біля входу.\n    О 8:55 охорона перевіряє жовті/білі картки, щоб переконатися, що це «ваш» день.\n    О 9:00 працівниці Caritas виходять і коротко уточнюють у кожного, яке питання.\n\nПодальший порядок:\n\n    Прості питання (3–5 хвилин) вирішують одразу.\n    Якщо питання складніше — вам видають талончик із ім’ям працівниці. Ви йдете до зали очікування.\n\nУмовно кожна працівниця має близько 4 талонів на день (30 хвилин на кожного).\n\n Щодня працює від 3 до 6 працівниць, але тривалість прийому гнучка:\n\n серйозні справи можуть займати більше часу, тоді як легкі вирішуються швидше.\n\nПорядок виклику не відповідає черзі на вході — його визначають самі працівниці, залежно від складності справ.\n\n🧩 Чим може допомогти Caritas\n\n    Взаємодія з державними установами:\n     Landratsamt, Jobcenter, страхові компанії, поліція, лікарі тощо.\n    Підтримка у чутливих випадках:\n     вагітність, немовлята, серйозні хвороби.\n    Пошук перекладача для лікаря чи установи\n     (якщо ситуація підтверджена документально).\n    Допомога з офіційними листами та телефонними дзвінками.\n    Консультації щодо документів і складних побутових ситуацій.\n\n⚠️ Коли приходити, а коли — ні\n\nЯкщо вам потрібно просто:\n\n    подзвонити лікарю,\n    записатися на прийом,\n    уточнити годину або призначення,\n\nіноді швидше попросити когось із табору допомогти телефоном.\n\nНавіть просте питання у Caritas може зайняти 2–3 години, бо включає:\n\n    чергу\n    перевірку карток\n    розподіл талонів\n    очікування свого часу\n\nCaritas варто відвідувати передусім із серйозними документальними або життєвими питаннями, які ви не можете вирішити самостійно.",
-      "de": "",
-      "en": ""
+      "uk": "Соціальні консультації та підтримка мешканців табору у складних життєвих ситуаціях.\n\n**Чим можуть допомогти:**\n\n- Документи та офіційні листи.\n- Взаємодія з державними установами.\n- Комунікація з лікарями та страховими компаніями.\n- Пошук перекладача за необхідності.\n- Вирішення складних соціальних та побутових питань.\n\n**Особливості прийому:**\n\n- Черга формується до 09:00.\n- Необхідно мати картку мешканця табору.\n- Прості питання можуть вирішити одразу, для складніших видають талончики.\n- Порядок виклику визначають працівники Caritas.\n- Очікування може тривати 2–3 години.\n\nРекомендуємо звертатися насамперед із питаннями, які ви не можете вирішити самостійно.\n\n[Читати повну статтю →](https://telegra.ph/Caritas-u-tabor%D1%96-tv%D1%96j-golovnij-partner-u-skladnih-situac%D1%96yah-12-10)",
+      "de": "Sozialberatung und Unterstützung für Bewohner der Unterkunft in schwierigen Lebenssituationen.\n\n**Unterstützung bei:**\n\n- Dokumenten und offiziellen Schreiben.\n- Kommunikation mit Behörden.\n- Kontakt mit Ärzten und Krankenkassen.\n- Suche nach Dolmetschern bei Bedarf.\n- Schwierigen sozialen und alltäglichen Angelegenheiten.\n\n**Hinweise zur Sprechstunde:**\n\n- Die Warteschlange bildet sich bereits vor 09:00 Uhr.\n- Bitte den Unterkunftsausweis mitbringen.\n- Einfache Anliegen können sofort geklärt werden. Bei komplexeren Anliegen werden Wartemarken ausgegeben.\n- Die Reihenfolge wird von den Caritas-Mitarbeitenden festgelegt.\n- Die Wartezeit kann 2–3 Stunden betragen.\n\nEs empfiehlt sich, die Beratung vor allem bei Anliegen in Anspruch zu nehmen, die man nicht selbstständig klären kann.\n\n[Vollständigen Artikel lesen (Ukrainisch) →](https://telegra.ph/Caritas-u-tabor%D1%96-tv%D1%96j-golovnij-partner-u-skladnih-situac%D1%96yah-12-10)",
+      "en": "Social counselling and support for accommodation centre residents facing difficult life situations.\n\n**Available assistance:**\n\n- Documents and official correspondence.\n- Communication with public authorities.\n- Contact with doctors and health insurance providers.\n- Finding interpreters when necessary.\n- Complex social and everyday issues.\n\n**Consultation procedure:**\n\n- The queue forms before 09:00.\n- Bring your accommodation ID card.\n- Simple requests may be handled immediately. Queue tickets are issued for more complex matters.\n- The order of consultations is determined by Caritas staff.\n- Waiting times may reach 2–3 hours.\n\nWe recommend seeking assistance primarily with matters you cannot resolve independently.\n\n[Read the full article (Ukrainian) →](https://telegra.ph/Caritas-u-tabor%D1%96-tv%D1%96j-golovnij-partner-u-skladnih-situac%D1%96yah-12-10)"
     }
   },
   {
@@ -523,6 +523,138 @@ window.PLACES = [
       "uk": "",
       "de": "",
       "en": ""
+    }
+  },
+  {
+    "id": "ba6923e7-f550-437b-927b-4c2d86d62912",
+    "type": "block",
+    "name": "Block K",
+    "block": "K",
+    "lat": 48.193717,
+    "lon": 11.2674505,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "appearance": {
+      "kind": "text",
+      "symbol": "other",
+      "text": "K",
+      "image": "",
+      "bg": "#505963",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    }
+  },
+  {
+    "id": "55792d44-949b-4513-a84a-d626f7ec79fe",
+    "type": "block",
+    "name": "Block L",
+    "block": "L",
+    "lat": 48.1950515,
+    "lon": 11.268062,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "appearance": {
+      "kind": "text",
+      "symbol": "other",
+      "text": "L",
+      "image": "",
+      "bg": "#505963",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    }
+  },
+  {
+    "id": "adad3a6f-1c58-475b-9f44-2af452e1c918",
+    "type": "block",
+    "name": "Block I+H",
+    "block": "I+H",
+    "lat": 48.192819,
+    "lon": 11.268121,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "appearance": {
+      "kind": "text",
+      "symbol": "other",
+      "text": "I+H",
+      "image": "",
+      "bg": "#505963",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    }
+  },
+  {
+    "id": "abb37cd5-c46d-453b-b4c2-5da9b56b05e3",
+    "type": "block",
+    "name": "Block F",
+    "block": "F",
+    "lat": 48.1929836,
+    "lon": 11.2688345,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "article": {
+      "uk": "",
+      "de": "",
+      "en": ""
+    },
+    "appearance": {
+      "kind": "text",
+      "symbol": "other",
+      "text": "F",
+      "image": "",
+      "bg": "#505963",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
     }
   }
 ];
