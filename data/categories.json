@@ -1,0 +1,110 @@
+{
+  "landratsamt": [
+    "#596B46",
+    "Державна адміністрація",
+    "Landratsamt",
+    "District administration"
+  ],
+  "regierung": [
+    "#596B46",
+    "Regierung",
+    "Regierung",
+    "Regional government"
+  ],
+  "rathaus": [
+    "#596B46",
+    "Ратуша",
+    "Rathaus",
+    "Town hall"
+  ],
+  "security": [
+    "#243B64",
+    "Охорона",
+    "Security",
+    "Security"
+  ],
+  "police": [
+    "#243B64",
+    "Поліція",
+    "Polizei",
+    "Police"
+  ],
+  "sozialamt": [
+    "#298447",
+    "Sozialamt",
+    "Sozialamt",
+    "Social welfare office"
+  ],
+  "jobcenter": [
+    "#298447",
+    "Jobcenter",
+    "Jobcenter",
+    "Jobcenter"
+  ],
+  "caritas": [
+    "#BA3039",
+    "Caritas",
+    "Caritas",
+    "Caritas"
+  ],
+  "malteser": [
+    "#BA3039",
+    "Malteser",
+    "Malteser",
+    "Malteser"
+  ],
+  "sozialkaufhaus": [
+    "#BA3039",
+    "Соціальний магазин",
+    "Sozialkaufhaus",
+    "Social shop"
+  ],
+  "doctor": [
+    "#008B8B",
+    "Лікар",
+    "Arzt",
+    "Doctor"
+  ],
+  "grocery": [
+    "#C47D21",
+    "Продуктові магазини",
+    "Lebensmittel",
+    "Groceries"
+  ],
+  "gym": [
+    "#8055A5",
+    "Спортзал",
+    "Fitnessstudio",
+    "Gym"
+  ],
+  "canteen": [
+    "#C47D21",
+    "Їдальня",
+    "Kantine",
+    "Canteen"
+  ],
+  "shop": [
+    "#C47D21",
+    "Інші магазини",
+    "Geschäfte",
+    "Other shops"
+  ],
+  "train": [
+    "#546E7A",
+    "Залізниця / S-Bahn",
+    "Bahnhof / S-Bahn",
+    "Railway / S-Bahn"
+  ],
+  "block": [
+    "#505963",
+    "Блок",
+    "Block",
+    "Block"
+  ],
+  "other": [
+    "#546E7A",
+    "Інші місця",
+    "Weitere Orte",
+    "Other places"
+  ]
+}
