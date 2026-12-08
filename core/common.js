@@ -4,7 +4,21 @@ window.FFB = (() => {
     const langs = FFBConfig.langs;
     const { version, brand } = FFBConfig;
     const $ = s => document.querySelector(s);
-    function label(type, lang = 'uk') { return (types[type] || types.other)[1 + Math.max(0, langs.indexOf(lang))]; }
+    // English is the canonical default for marker and preset names; the public UI passes its selected locale explicitly.
+    function label(type, lang = 'en') {
+        const labels = types[type] || types.other;
+        const index = langs.indexOf(lang);
+        return labels[1 + (index < 0 ? langs.indexOf('en') : index)];
+    }
+    // Legacy generic names were generated from the Ukrainian category label. Only
+    // exact matches are displayed in English; custom names and saved presets stay intact.
+    function pointName(p) {
+        const name = String(p?.name ?? '');
+        const labels = types[p?.type];
+        if (!p?.presetId && labels && name.trim() === labels[1])
+            return label(p.type);
+        return name;
+    }
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function plaque(type, block = '', appearance = null) { return FFBMarkers.render(type, block, appearance); }
     function markerIcon(p) { const size = FFBMarkers.clean(p.appearance, p.type, p.block).size; return L.divIcon({ className: 'poi-marker', html: plaque(p.type, p.block, p.appearance), iconSize: [size, size], iconAnchor: [size / 2, size / 2], tooltipAnchor: [0, -size / 2] }); }
@@ -110,6 +124,6 @@ window.FFB = (() => {
             }
         }
     }
-    return { version, brand, types, langs, $, coordinate, bindBoundary, download, applyBrand, label, esc, plaque, markerIcon, normalize, valid, safeUrl, el, link, bounds, makeMap, markdown };
+    return { version, brand, types, langs, $, coordinate, bindBoundary, download, applyBrand, label, pointName, esc, plaque, markerIcon, normalize, valid, safeUrl, el, link, bounds, makeMap, markdown };
 })();
 window.FFB.applyBrand();

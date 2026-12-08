@@ -249,9 +249,25 @@ label {
 #articleBody a,.links a {
   color: #155a98;
 }
-.meta {
+.article-field {
+  margin: 0 0 14px;
+}
+#articleBody .article-field-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+#articleBody .article-field-value {
   font-size: 13px;
   color: #526478;
+  white-space: pre-line;
+  margin: 0;
+}
+#articleBody .article-description > :first-child {
+  margin-top: 0;
+}
+#articleBody .article-description > :last-child {
+  margin-bottom: 0;
 }
 .links {
   display: flex;
@@ -262,10 +278,6 @@ label {
 .muted {
   color: #637486;
   font-size: 13px;
-}
-.placeholder {
-  color: #637486;
-  padding: 14px 0;
 }
 #status {
   position: absolute;

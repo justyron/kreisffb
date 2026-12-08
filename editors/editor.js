@@ -63,8 +63,9 @@ function fill() {
     $('#editing').textContent = F.label(p.type);
     $('#pointType').value = p.type;
     $('#blockField').hidden = p.type !== 'block';
-    for (const k of ['name', 'block', 'lat', 'lon', 'address', 'website', 'phone'])
+    for (const k of ['block', 'lat', 'lon', 'address', 'website', 'phone'])
         $('#' + k).value = p[k] ?? '';
+    $('#name').value = F.pointName(p);
     designer.set(p.type, p.block, p.appearance);
     appearanceChanged = false;
     for (const l of F.langs) {
@@ -119,8 +120,8 @@ function select(id) {
 function draw() {
     layer.clearLayers();
     for (const p of points) {
-        const m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: p.name, alt: p.name, draggable: p.id === selected }).addTo(layer);
-        m.bindTooltip(F.el('span', p.name));
+        const m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: F.pointName(p), alt: F.pointName(p), draggable: p.id === selected }).addTo(layer);
+        m.bindTooltip(F.el('span', F.pointName(p)));
         if (p.id === selected)
             m.getElement()?.classList.add('selected');
         m.on('click', () => { select(p.id); });
@@ -133,11 +134,11 @@ function drawList() {
     $('#count').textContent = points.length + ' точок';
     const q = $('#search').value.toLowerCase();
     for (const p of points) {
-        if (![p.name, p.address, F.label(p.type)].join(' ').toLowerCase().includes(q))
+        if (![F.pointName(p), p.name, p.address, F.label(p.type)].join(' ').toLowerCase().includes(q))
             continue;
         const b = F.el('button', null, 'result' + (p.id === selected ? ' active' : ''));
         b.innerHTML = F.plaque(p.type, p.block, p.appearance);
-        b.append(F.el('span', p.name));
+        b.append(F.el('span', F.pointName(p)));
         b.onclick = () => {
             select(p.id);
             if (selected === p.id)

@@ -61,30 +61,42 @@ function closeArticle() {
         m.getElement()?.classList.remove('selected');
     resize();
 }
+// Each optional field is rendered as a complete section, or omitted entirely.
+function renderArticleBody(body, p) {
+    function section(key, value, markdown = false) {
+        const text = String(value ?? '').trim();
+        if (!text) return;
+        const block = F.el('section', null, 'article-field');
+        block.append(F.el('h3', t(key) + ':', 'article-field-title'));
+        if (markdown) {
+            const content = F.el('div', null, 'article-description');
+            F.markdown(content, text);
+            block.append(content);
+        } else {
+            block.append(F.el('p', text, 'article-field-value'));
+        }
+        body.append(block);
+    }
+    section('address', p.address);
+    section('hours', p.hours?.[lang]);
+    section('phone', p.phone);
+    const links = F.el('div', null, 'links');
+    links.append(F.link(t('route'), 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${p.lat},${p.lon}`)));
+    const website = F.safeUrl(String(p.website ?? '').trim());
+    if (website) links.append(F.link(t('site'), website));
+    body.append(links);
+    section('description', p.article?.[lang], true);
+}
 function showArticle(p, pan = true) {
     selected = p.id;
     $('#articlePanel').hidden = false;
     if (innerWidth <= 720)
         $('#catalog').hidden = true;
     $('#articleTitle').innerHTML = F.plaque(p.type, p.block, p.appearance);
-    $('#articleTitle').append(F.el('h2', p.name));
+    $('#articleTitle').append(F.el('h2', F.pointName(p)));
     const body = $('#articleBody');
     body.replaceChildren();
-    if (p.address)
-        body.append(F.el('p', p.address, 'meta'));
-    if (p.hours[lang])
-        body.append(F.el('p', p.hours[lang], 'meta'));
-    if (p.phone)
-        body.append(F.el('p', p.phone, 'meta'));
-    const links = F.el('div', null, 'links');
-    links.append(F.link(t('route'), 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${p.lat},${p.lon}`)));
-    if (F.safeUrl(p.website))
-        links.append(F.link(t('site'), F.safeUrl(p.website)));
-    body.append(links);
-    if (p.article[lang].trim())
-        F.markdown(body, p.article[lang]);
-    else
-        body.append(F.el('p', t('placeholder'), 'placeholder'));
+    renderArticleBody(body, p);
     body.scrollTop = 0;
     $('#articlePanel').scrollTop = 0;
     for (const [id, m] of markers)
@@ -116,7 +128,7 @@ function render(updateZones = false) {
         }
     }
     const q = $('#search').value.toLowerCase().trim();
-    const visible = places.filter(p => (filter === 'all' || p.type === filter) && [p.name, p.address, F.label(p.type, lang), p.article[lang]].join(' ').toLowerCase().includes(q));
+    const visible = places.filter(p => (filter === 'all' || p.type === filter) && [F.pointName(p), p.name, p.address, F.label(p.type, lang), p.article[lang]].join(' ').toLowerCase().includes(q));
     if (position)
         visible.sort((a, b) => map.distance(position, [a.lat, a.lon]) - map.distance(position, [b.lat, b.lon]));
     const ids = new Set(visible.map(p => p.id));
@@ -127,8 +139,8 @@ function render(updateZones = false) {
     for (const p of visible) {
         let m = markers.get(p.id);
         if (!m) {
-            m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: p.name, alt: p.name, riseOnHover: true });
-            m.bindTooltip(F.el('span', p.name));
+            m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: F.pointName(p), alt: F.pointName(p), riseOnHover: true });
+            m.bindTooltip(F.el('span', F.pointName(p)));
             m.on('click', () => showArticle(p));
             markers.set(p.id, m);
         }
@@ -136,7 +148,7 @@ function render(updateZones = false) {
             m.addTo(layer);
         const b = F.el('button', null, 'result');
         b.innerHTML = F.plaque(p.type, p.block, p.appearance);
-        b.append(F.el('span', p.name));
+        b.append(F.el('span', F.pointName(p)));
         b.onclick = () => { map.setView([p.lat, p.lon], Math.max(16, map.getZoom())); showArticle(p); };
         $('#results').append(b);
     }
