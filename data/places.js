@@ -7,18 +7,18 @@ window.PLACES = [
     "block": "",
     "lat": 48.17614,
     "lon": 11.26007,
-    "address": "Münchner Straße 32, 82256 Fürstenfeldbruck, Deutschland",
+    "address": "Münchner Straße 32, 82256 Fürstenfeldbruck",
     "website": "https://www.lra-ffb.de/amt-service/amt-und-oeffnungszeiten/kontakt",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Центр обслуговування громадян (BSZ):\nПн–Ср: 08:00–17:00\nЧт: 08:00–18:00\nПт: 08:00–13:00\n\nОкремі відділи мають власний графік.",
+      "de": "Bürgerservice-Zentrum (BSZ):\nMo–Mi: 08:00–17:00\nDo: 08:00–18:00\nFr: 08:00–13:00\n\nDie Fachabteilungen haben eigene Öffnungszeiten.",
+      "en": "Citizen Service Centre (BSZ):\nMon–Wed: 08:00–17:00\nThu: 08:00–18:00\nFri: 08:00–13:00\n\nIndividual departments have their own opening hours."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Головний офіс адміністрації округу Fürstenfeldbruck. Тут розташовані центр обслуговування громадян, Jugendamt (служба у справах дітей та сім'ї) та інші адміністративні відділи.\n\n**Зверніть увагу:** Ausländerbehörde, Jobcenter та Sozialamt розташовані за іншими адресами.",
+      "de": "Hauptgebäude der Kreisverwaltung Fürstenfeldbruck. Hier befinden sich das Bürgerservice-Zentrum, das Amt für Jugend und Familie (Jugendamt) sowie weitere Fachabteilungen.\n\n**Hinweis:** Ausländerbehörde, Jobcenter und Sozialamt befinden sich an anderen Standorten.",
+      "en": "Main office of the Fürstenfeldbruck district administration. It houses the Citizen Service Centre, the Youth and Family Welfare Office (Jugendamt) and other administrative departments.\n\n**Please note:** The immigration office, Jobcenter and social welfare office are located at different addresses."
     }
   },
   {
@@ -28,39 +28,39 @@ window.PLACES = [
     "block": "",
     "lat": 48.17296576,
     "lon": 11.25950312,
-    "address": "Oskar-von-Miller-Straße 4f, 82256 Fürstenfeldbruck, Deutschland",
+    "address": "Oskar-von-Miller-Straße 4f, 82256 Fürstenfeldbruck",
     "website": "https://www.arbeitsagentur.de/vor-ort/jobcenter/jobcenter-fuerstenfeldbruck-fuerstenfeldbruck.html",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн, Ср, Чт, Пт:\n08:00–09:00 — загальний прийом без запису.\n09:00–12:00 — лише невідкладні випадки.\n\nВт: прийому без запису немає.\nЗа попереднім записом — у призначений час.\n\nТелефонні консультації:\nПн–Чт: 08:00–18:00\nПт: 08:00–14:00",
+      "de": "Mo, Mi, Do, Fr:\n08:00–09:00 – allgemeine Vorsprache ohne Termin.\n09:00–12:00 – nur in dringenden Fällen.\n\nDi: keine Vorsprache ohne Termin.\nMit Termin: zur vereinbarten Uhrzeit.\n\nTelefonische Erreichbarkeit:\nMo–Do: 08:00–18:00\nFr: 08:00–14:00",
+      "en": "Mon, Wed, Thu, Fri:\n08:00–09:00 – general walk-in service.\n09:00–12:00 – urgent cases only.\n\nTue: no walk-in service.\nScheduled appointments: at the agreed time.\n\nTelephone service:\nMon–Thu: 08:00–18:00\nFri: 08:00–14:00"
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Установа, що відповідає за соціальні виплати, допомогу з оплатою житла, працевлаштуванням, професійним навчанням та підвищенням кваліфікації.\n\nБільшість документів можна подавати онлайн через [jobcenter.digital](https://www.jobcenter.digital/).\n\n**Корисна інформація:**\n[Покрокова інструкція для українців: Jobcenter і Sozialamt після отримання Fiktionsbescheinigung](https://telegra.ph/Fiktion-12-17?utm_source=chatgpt.com).",
+      "de": "Zuständige Einrichtung für Sozialleistungen, Unterstützung bei Unterkunftskosten, Arbeitsvermittlung, berufliche Ausbildung und Weiterbildung.\n\nViele Unterlagen können online über [jobcenter.digital](https://www.jobcenter.digital/) eingereicht werden.\n\n**Nützliche Informationen:**\n[Schritt-für-Schritt-Anleitung für ukrainische Geflüchtete: Jobcenter und Sozialamt nach Erhalt der Fiktionsbescheinigung (auf Ukrainisch)](https://telegra.ph/Fiktion-12-17?utm_source=chatgpt.com).",
+      "en": "Public institution responsible for social benefits, housing cost assistance, employment support, vocational training and professional development.\n\nMany documents can be submitted online via [jobcenter.digital](https://www.jobcenter.digital/).\n\n**Useful information:**\n[Step-by-step guide for Ukrainian refugees: Jobcenter and Sozialamt after receiving a Fiktionsbescheinigung (in Ukrainian)](https://telegra.ph/Fiktion-12-17?utm_source=chatgpt.com)."
     }
   },
   {
     "id": "caritas",
     "type": "caritas",
-    "name": "Caritas-Zentrum Fürstenfeldbruck",
+    "name": "Caritas — Zentrum Asyl und Migration (ZAM)",
     "block": "",
     "lat": 48.1773833,
     "lon": 11.2552491,
-    "address": "Hauptstraße 5, 82256 Fürstenfeldbruck, Deutschland",
-    "website": "https://www.caritas-fuerstenfeldbruck.de/de/kontakt",
-    "phone": "",
+    "address": "Hauptstraße 1a, 82256 Fürstenfeldbruck",
+    "website": "https://www.caritas-flucht-integration-migration-fuerstenfeldbruck.de/",
+    "phone": "+49 8141 3063017",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Рекомендовано попередньо домовитися про консультацію телефоном.",
+      "de": "Eine vorherige telefonische Terminvereinbarung wird empfohlen.",
+      "en": "Booking an appointment by phone in advance is recommended."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Консультаційний центр Caritas для біженців та мігрантів. Допомога з документами, соціальними виплатами, листами від державних установ, питаннями проживання та інтеграції.\n\n**Вхід розташований в арці поруч із магазином Tchibo.**",
+      "de": "Beratungsstelle der Caritas für Flüchtlinge und Migranten. Unterstützung bei Dokumenten, Sozialleistungen, Behördenschreiben, Aufenthaltsfragen und Integration.\n\n**Der Eingang befindet sich im Torbogen neben Tchibo.**",
+      "en": "Caritas counselling centre for refugees and migrants. Assistance with documents, social benefits, official correspondence, residence matters and integration.\n\n**The entrance is located in the archway next to Tchibo.**"
     }
   },
   {
@@ -381,127 +381,85 @@ window.PLACES = [
   {
     "id": "e73d1a82-f2aa-41d7-bb0a-72fda298e245",
     "type": "sozialkaufhaus",
-    "name": "Соціальний магазин",
+    "name": "BRK Kleiderladen",
     "block": "",
     "lat": 48.1788909,
     "lon": 11.251781,
-    "address": "",
+    "address": "Pucher Straße 18–22, 82256 Fürstenfeldbruck",
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Пт: 10:00–18:00\nСб: 10:00–14:00 (уточнюйте)\nНд: зачинено.",
+      "de": "Mo–Fr: 10:00–18:00\nSa: 10:00–14:00 (bitte prüfen)\nSo: geschlossen.",
+      "en": "Mon–Fri: 10:00–18:00\nSat: 10:00–14:00 (please confirm)\nSun: closed."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Секондхенд Баварського Червоного Хреста. Тут можна недорого придбати одяг, взуття, аксесуари та постільну білизну.\n\n**Зверніть увагу:** для людей з низьким доходом передбачена знижка 50% на весь асортимент за наявності відповідного підтвердження, наприклад актуального Bescheid від Jobcenter. Уточнюйте умови на касі.",
+      "de": "Secondhandladen des Bayerischen Roten Kreuzes. Hier kann man günstig Kleidung, Schuhe, Accessoires und Bettwäsche kaufen.\n\n**Hinweis:** Menschen mit geringem Einkommen erhalten bei Vorlage eines entsprechenden Nachweises, z. B. eines aktuellen Jobcenter-Bescheids, 50 % Rabatt auf das gesamte Sortiment. Bitte an der Kasse nachfragen.",
+      "en": "Second-hand shop operated by the Bavarian Red Cross, offering affordable clothing, shoes, accessories and bed linen.\n\n**Please note:** People on a low income can receive a 50% discount on all items upon presenting proof of eligibility, such as a current Jobcenter benefit notice. Please confirm the conditions at the checkout."
     }
   },
   {
     "id": "90e9db98-aef2-496a-b248-04adf63b1e64",
     "type": "sozialamt",
-    "name": "Sozialamt",
+    "name": "Sozialamt Fürstenfeldbruck",
     "block": "",
     "lat": 48.1730329,
     "lon": 11.2599456,
-    "address": "",
-    "website": "",
-    "phone": "",
+    "address": "Oskar-von-Miller-Straße 4e, 82256 Fürstenfeldbruck",
+    "website": "https://www.lra-ffb.de/",
+    "phone": "+49 8141 519-208",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Пт: 08:00–12:00.\nПісля обіду — за попереднім записом.",
+      "de": "Mo–Fr: 08:00–12:00 Uhr.\nNachmittags nach Terminvereinbarung.",
+      "en": "Mon–Fri: 08:00–12:00.\nAfternoons by appointment."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    }
-  },
-  {
-    "id": "ec86380c-1e25-4f70-8ee9-054b76b60f8a",
-    "type": "grocery",
-    "name": "Продуктові магазини",
-    "block": "",
-    "lat": 48.1605256,
-    "lon": 11.2229741,
-    "address": "",
-    "website": "",
-    "phone": "",
-    "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    },
-    "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    }
-  },
-  {
-    "id": "8806b262-07a7-464c-ac1a-4833ee8d9f74",
-    "type": "shop",
-    "name": "Інші магазини",
-    "block": "",
-    "lat": 48.1611451,
-    "lon": 11.2230384,
-    "address": "",
-    "website": "",
-    "phone": "",
-    "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
-    },
-    "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Управління соціального забезпечення округу Fürstenfeldbruck. Займається оформленням соціальної допомоги, базовим матеріальним забезпеченням та підтримкою людей у складних життєвих обставинах.\n\n**Зверніть увагу:** тут працює україномовна перекладачка. Рекомендується заздалегідь уточнити дні та години її присутності.\n\n**Корисна інформація:**\n[Покрокова інструкція для українців: Jobcenter і Sozialamt після отримання Fiktionsbescheinigung](https://telegra.ph/Fiktion-12-17).",
+      "de": "Amt für Soziales des Landkreises Fürstenfeldbruck. Zuständig für Sozialhilfe, Grundsicherung und die Unterstützung von Menschen in schwierigen Lebenssituationen.\n\n**Hinweis:** Eine ukrainischsprachige Dolmetscherin steht zur Verfügung. Bitte erkundigen Sie sich im Voraus nach ihren Anwesenheitszeiten.\n\n**Nützliche Informationen:**\n[Schritt-für-Schritt-Anleitung für ukrainische Geflüchtete: Jobcenter und Sozialamt nach Erhalt der Fiktionsbescheinigung (auf Ukrainisch)](https://telegra.ph/Fiktion-12-17).",
+      "en": "Social welfare office of the Fürstenfeldbruck district. Responsible for social assistance, basic income support and assistance for people in difficult circumstances.\n\n**Please note:** A Ukrainian-speaking interpreter is available. Please ask in advance about her availability.\n\n**Useful information:**\n[Step-by-step guide for Ukrainian refugees: Jobcenter and Sozialamt after receiving a Fiktionsbescheinigung (in Ukrainian)](https://telegra.ph/Fiktion-12-17)."
     }
   },
   {
     "id": "7d1b97f5-1045-4398-8488-3a21c10dfa51",
     "type": "landratsamt",
-    "name": "Державна адміністрація",
+    "name": "Ausländerbehörde Fürstenfeldbruck",
     "block": "",
     "lat": 48.1608157,
     "lon": 11.221472,
-    "address": "",
-    "website": "",
+    "address": "Industriestraße 10, 82256 Fürstenfeldbruck",
+    "website": "https://www.lra-ffb.de/gesundheit-soziales-asyl/auslaender-drittstaatsangehoerige-und-eu-buerger?utm_source=chatgpt.com",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Пт: 08:00–12:00\nЧт: додатково 13:00–16:00\n\nПрийом лише за попереднім записом.",
+      "de": "Mo–Fr: 08:00–12:00\nDo: zusätzlich 13:00–16:00\n\nVorsprache nur mit Termin.",
+      "en": "Mon–Fri: 08:00–12:00\nThu: additionally 13:00–16:00\n\nVisits by appointment only."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Відомство у справах іноземців округу Fürstenfeldbruck. Займається оформленням та продовженням дозволів на проживання, зокрема за §24 AufenthG, видачею Fiktionsbescheinigung та іншими питаннями, пов'язаними з правом перебування в Німеччині.\n\n**Розташування:** третій поверх (3. OG). Після входу до будівлі скористайтеся ліфтом та натисніть кнопку «3».\n\n**Як дістатися:** станція Buchenau (S4) або автобусна зупинка Industriestraße.",
+      "de": "Ausländerbehörde des Landkreises Fürstenfeldbruck. Zuständig für die Erteilung und Verlängerung von Aufenthaltstiteln, insbesondere nach §24 AufenthG, die Ausstellung von Fiktionsbescheinigungen und weitere aufenthaltsrechtliche Angelegenheiten.\n\n**Standort:** 3. Obergeschoss. Benutzen Sie nach Betreten des Gebäudes den Aufzug und drücken Sie die Taste „3“.\n\n**Anfahrt:** Bahnhof Buchenau (S4) oder Bushaltestelle Industriestraße.",
+      "en": "Immigration office of the Fürstenfeldbruck district. Responsible for issuing and renewing residence permits, including those under Section 24 of the Residence Act, issuing Fiktionsbescheinigungen and handling other residence-related matters.\n\n**Location:** third floor (3. OG). After entering the building, take the lift and press button “3”.\n\n**Getting there:** Buchenau station (S4) or Industriestraße bus stop."
     }
   },
   {
     "id": "77b868ec-869d-45b5-968a-948764765625",
     "type": "police",
-    "name": "Поліція",
+    "name": "Polizeiinspektion Fürstenfeldbruck",
     "block": "",
     "lat": 48.1822864,
     "lon": 11.245923,
-    "address": "",
+    "address": "Ganghoferstraße 42, 82256 Fürstenfeldbruck",
     "website": "",
-    "phone": "",
+    "phone": "+49 8141 612-0",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Цілодобово (24/7).",
+      "de": "Rund um die Uhr (24/7).",
+      "en": "Open 24/7."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Місцеве відділення поліції. Сюди можна звернутися у випадку крадіжки, шахрайства, насильства, погроз або інших правопорушень.\n\n**Екстрений номер поліції: 110.**",
+      "de": "Örtliche Polizeidienststelle. Anlaufstelle bei Diebstahl, Betrug, Gewalt, Bedrohungen und anderen Straftaten.\n\n**Polizeinotruf: 110.**",
+      "en": "Local police station. Contact the police in cases of theft, fraud, violence, threats or other criminal offences.\n\n**Police emergency number: 110.**"
     }
   },
   {
@@ -833,6 +791,166 @@ window.PLACES = [
       "uk": "Центр допомоги та тимчасовий притулок для людей, які залишилися без житла. Тут можна отримати соціальну консультацію, тимчасовий нічліг, скористатися душем та можливістю випрати одяг.\n\n**Зверніть увагу:** кількість місць для ночівлі обмежена. Рекомендується попередньо зателефонувати.",
       "de": "Beratungsstelle und vorübergehende Unterkunft für wohnungslose Menschen. Angeboten werden Sozialberatung, kurzfristige Übernachtungsmöglichkeiten sowie Dusch- und Waschgelegenheiten.\n\n**Hinweis:** Die Anzahl der Schlafplätze ist begrenzt. Eine vorherige telefonische Kontaktaufnahme wird empfohlen.",
       "en": "Support centre and temporary shelter for people experiencing homelessness. Services include social counselling, short-term overnight accommodation, showers and laundry facilities.\n\n**Please note:** Overnight accommodation is limited. Calling in advance is recommended."
+    }
+  },
+  {
+    "id": "04b96daa-d762-4786-9112-33b40b190fb4",
+    "type": "other",
+    "name": "Klinikum Fürstenfeldbruck",
+    "block": "",
+    "appearance": {
+      "kind": "graphic",
+      "symbol": "hospital",
+      "text": "",
+      "image": "",
+      "bg": "#b93038",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    },
+    "presetId": "1aaa6f0f-6480-4cdd-b58c-714438415cef",
+    "lat": 48.1809227,
+    "lon": 11.2593502,
+    "address": "Dachauer Straße 33, 82256 Fürstenfeldbruck",
+    "website": "",
+    "phone": "+49 8141 99-0",
+    "hours": {
+      "uk": "Відділення невідкладної допомоги: цілодобово (24/7).",
+      "de": "Zentrale Notaufnahme: rund um die Uhr (24/7).",
+      "en": "Emergency department: open 24/7."
+    },
+    "article": {
+      "uk": "Лікарня округу Fürstenfeldbruck із цілодобовим відділенням невідкладної допомоги (Notaufnahme).\n\n**112** — швидка допомога у разі загрози життю.\n**116117** — термінова медична допомога у випадках, що не загрожують життю, поза годинами роботи звичайних лікарів.",
+      "de": "Klinikum des Landkreises Fürstenfeldbruck mit einer rund um die Uhr geöffneten Notaufnahme.\n\n**112** – Rettungsdienst bei lebensbedrohlichen Notfällen.\n**116117** – ärztlicher Bereitschaftsdienst bei dringenden, nicht lebensbedrohlichen Beschwerden außerhalb der regulären Praxisöffnungszeiten.",
+      "en": "District hospital with a 24-hour emergency department (Notaufnahme).\n\n**112** – ambulance service for life-threatening emergencies.\n**116117** – urgent, non-life-threatening medical assistance outside regular doctors' opening hours."
+    }
+  },
+  {
+    "id": "20262687-ce61-449a-8b6d-a8ff09fb7049",
+    "type": "landratsamt",
+    "name": "Amtsgericht Fürstenfeldbruck",
+    "block": "",
+    "lat": 48.1823684,
+    "lon": 11.2578267,
+    "address": "Stadelbergerstraße 5, 82256 Fürstenfeldbruck",
+    "website": "",
+    "phone": "+49 8141 511-0",
+    "hours": {
+      "uk": "Пн–Пт: 08:00–12:00.\n\nЮридичні консультації: Пт 09:00–11:00, крім свят та окремих неробочих днів.",
+      "de": "Mo–Fr: 08:00–12:00.\n\nRechtsberatung: Fr 09:00–11:00, außer an Feiertagen und einzelnen Schließtagen.",
+      "en": "Mon–Fri: 08:00–12:00.\n\nLegal consultations: Fri 09:00–11:00, except public holidays and designated closure days."
+    },
+    "article": {
+      "uk": "Місцевий суд. Люди з низьким доходом можуть отримати тут первинну консультацію адвоката за 6 € або подати заяву на Beratungshilfe для отримання позасудової юридичної допомоги з власним внеском до 15 €.\n\nДля консультації необхідно мати посвідчення особи, підтвердження низького доходу (наприклад, актуальний Bescheid від Jobcenter) та документи щодо справи.\n\n[Докладна інструкція українською](https://telegra.ph/YUridichna-dopomoga-dlya-lyudej-%D1%96z-nizkim-dohodom-u-Fyurstenfeldbruc%D1%96-09-04?utm_source=chatgpt.com)",
+      "de": "Örtliches Amtsgericht. Menschen mit geringem Einkommen können eine anwaltliche Erstberatung für 6 € erhalten oder Beratungshilfe für außergerichtliche Rechtsberatung mit einem Eigenanteil von bis zu 15 € beantragen.\n\nBitte Ausweis, Einkommensnachweis (z. B. aktueller Jobcenter-Bescheid) und relevante Unterlagen mitbringen.\n\n[Ausführliche Anleitung auf Ukrainisch](https://telegra.ph/YUridichna-dopomoga-dlya-lyudej-%D1%96z-nizkim-dohodom-u-Fyurstenfeldbruc%D1%96-09-04?utm_source=chatgpt.com)",
+      "en": "Local court. People on a low income can receive an initial legal consultation for €6 or apply for legal aid (Beratungshilfe) for out-of-court assistance, with a personal contribution of up to €15.\n\nBring identification, proof of low income (e.g. a current Jobcenter benefit notice) and relevant documents.\n\n[Detailed guide in Ukrainian](https://telegra.ph/YUridichna-dopomoga-dlya-lyudej-%D1%96z-nizkim-dohodom-u-Fyurstenfeldbruc%D1%96-09-04?utm_source=chatgpt.com)"
+    }
+  },
+  {
+    "id": "33431def-3f32-4f61-826d-9e31895083fc",
+    "type": "rathaus",
+    "name": "Rathaus Fürstenfeldbruck",
+    "block": "",
+    "lat": 48.1794818,
+    "lon": 11.2544417,
+    "address": "Hauptstraße 31, 82256 Fürstenfeldbruck",
+    "website": "",
+    "phone": "+49 8141 281-0",
+    "hours": {
+      "uk": "Пн, Ср, Пт: 08:00–12:00\nВт: 08:00–16:00\nЧт: 08:00–12:30, 14:00–18:00\n\nДля реєстрації місця проживання потрібен попередній запис.",
+      "de": "Mo, Mi, Fr: 08:00–12:00\nDi: 08:00–16:00\nDo: 08:00–12:30, 14:00–18:00\n\nFür die Anmeldung ist eine Terminvereinbarung erforderlich.",
+      "en": "Mon, Wed, Fri: 08:00–12:00\nTue: 08:00–16:00\nThu: 08:00–12:30, 14:00–18:00\n\nAn appointment is required for residence registration."
+    },
+    "article": {
+      "uk": "Міська адміністрація. Тут здійснюється реєстрація місця проживання (Anmeldung), а також передача даних для отримання податкового ідентифікаційного номера (Steuer-ID).\n\nУ разі втрати документів тут можна повторно отримати довідку про реєстрацію та звернутися щодо відновлення інформації про Steuer-ID.\n\n**Повторна видача паперової довідки про реєстрацію — 5 €.**",
+      "de": "Stadtverwaltung. Hier erfolgt die Wohnsitzanmeldung sowie die Übermittlung der Daten zur Vergabe der steuerlichen Identifikationsnummer (Steuer-ID).\n\nBei Verlust der Unterlagen kann hier eine neue Meldebescheinigung beantragt und Auskunft zur Steuer-ID eingeholt werden.\n\n**Erneute Ausstellung einer Meldebescheinigung in Papierform: 5 €.**",
+      "en": "Municipal administration. This is where you register your address (Anmeldung) and where your details are submitted for the issuance of your tax identification number (Steuer-ID).\n\nIf you lose your documents, you can obtain a new registration certificate and request assistance with recovering your tax ID.\n\n**Replacement paper registration certificate: €5.**"
+    }
+  },
+  {
+    "id": "454b3352-7707-4836-a561-18dde45bb379",
+    "type": "malteser",
+    "name": "Bellevue di Monaco",
+    "block": "",
+    "lat": 48.1331907,
+    "lon": 11.574271,
+    "address": "Müllerstraße 2, 80469 München",
+    "website": "https://bellevuedimonaco.de/",
+    "phone": "+49 89 55057750",
+    "hours": {
+      "uk": "Міграційні консультації:\nВт: 16:00–18:00\nЧт: 10:00–12:00\n\nКонсультації з питань притулку та перебування:\nПн: 19:00–21:00\nСр: 18:00–20:00\nПт: 10:00–12:00\n\nРобота та освіта:\nСр: 16:00–18:00\n\nКонсультації для жінок:\nСр: 10:00–12:00 (за записом).\n\nНа відкриті консультації необхідно приходити за годину до початку.",
+      "de": "Migrationsberatung:\nDi: 16:00–18:00\nDo: 10:00–12:00\n\nAsylberatung:\nMo: 19:00–21:00\nMi: 18:00–20:00\nFr: 10:00–12:00\n\nBildungs- und Arbeitsmarktberatung:\nMi: 16:00–18:00\n\nBeratung für geflüchtete Frauen:\nMi: 10:00–12:00 (mit Termin).\n\nBitte bei offenen Beratungen eine Stunde vorher da sein.",
+      "en": "Migration counselling:\nTue: 16:00–18:00\nThu: 10:00–12:00\n\nAsylum and residence counselling:\nMon: 19:00–21:00\nWed: 18:00–20:00\nFri: 10:00–12:00\n\nEmployment and education counselling:\nWed: 16:00–18:00\n\nCounselling for refugee women:\nWed: 10:00–12:00 (by appointment).\n\nPlease arrive one hour before open counselling sessions begin."
+    },
+    "article": {
+      "uk": "Соціальний, консультаційний та культурний центр для біженців і мігрантів.\n\nБезкоштовні консультації з питань документів, перебування, соціальних виплат, працевлаштування, Ausbildung та пошуку житла. Допомога з листами від Jobcenter, Ausländerbehörde та BAMF.\n\nТакож доступні курси німецької мови (A0–B1), спортивні заняття, майстер-класи та зустрічі Open House.\n\n**Зверніть увагу:** перед відвідуванням перевіряйте [актуальний розклад консультацій](https://bellevuedimonaco.de/beratung/).",
+      "de": "Soziales Beratungs- und Kulturzentrum für Geflüchtete und Migranten.\n\nKostenlose Beratung zu Dokumenten, Aufenthaltsfragen, Sozialleistungen, Arbeit, Ausbildung und Wohnungssuche. Unterstützung bei Schreiben vom Jobcenter, der Ausländerbehörde und dem BAMF.\n\nAußerdem gibt es Deutschkurse (A0–B1), Sportangebote, Workshops und Open-House-Treffen.\n\n**Hinweis:** Bitte vor dem Besuch die [aktuellen Beratungstermine](https://bellevuedimonaco.de/beratung/) prüfen.",
+      "en": "Social, counselling and cultural centre for refugees and migrants.\n\nFree advice on documents, residence matters, social benefits, employment, vocational training and housing. Assistance with letters from the Jobcenter, immigration office and BAMF.\n\nGerman courses (A0–B1), sports activities, workshops and Open House meetings are also available.\n\n**Please note:** Check the [current counselling schedule](https://bellevuedimonaco.de/beratung/) before visiting."
+    }
+  },
+  {
+    "id": "a30a0dba-2541-4774-b01d-71fd8dfcdf78",
+    "type": "malteser",
+    "name": "ICMPD – Ukrainian Consultation Centre Munich",
+    "block": "",
+    "lat": 48.1569327,
+    "lon": 11.5445843,
+    "address": "Leonrodstraße 48A, 80636 München",
+    "website": "https://www.ukrainiancentres.org/de/ukrainian-consultation-centres/ucc-munich",
+    "phone": "+49 175 9455526",
+    "hours": {
+      "uk": "Прийом без попереднього запису:\nПн–Чт: 09:00–12:30, 13:30–17:00.\n\nТакож доступні консультації за попереднім записом, телефоном та онлайн.",
+      "de": "Offene Sprechstunde ohne Termin:\nMo–Do: 09:00–12:30, 13:30–17:00.\n\nBeratung auch nach Terminvereinbarung, telefonisch und online möglich.",
+      "en": "Walk-in consultations:\nMon–Thu: 09:00–12:30, 13:30–17:00.\n\nScheduled appointments, telephone and online consultations are also available."
+    },
+    "article": {
+      "uk": "Український консультаційний центр Міжнародного центру розвитку міграційної політики (ICMPD).\n\nБезкоштовна допомога з документами, питаннями §24, Jobcenter, консульськими питаннями, пошуком житла, записом на прийом та спілкуванням із державними установами.\n\n**Консультації доступні українською мовою.**\n\n[Запис на консультацію](https://calendly.com/ucc-muenchen-media/new-meeting)\n\n[Telegram-канал центру](https://t.me/ukrainiancentermunich)",
+      "de": "Ukrainisches Beratungszentrum des International Centre for Migration Policy Development (ICMPD).\n\nKostenlose Unterstützung bei Dokumenten, Fragen zu §24 AufenthG, Jobcenter, konsularischen Angelegenheiten, Wohnungssuche, Terminvereinbarungen und Kommunikation mit Behörden.\n\n**Beratung auch auf Ukrainisch.**\n\n[Beratungstermin buchen](https://calendly.com/ucc-muenchen-media/new-meeting)\n\n[Telegram-Kanal](https://t.me/ukrainiancentermunich)",
+      "en": "Ukrainian Consultation Centre of the International Centre for Migration Policy Development (ICMPD).\n\nFree assistance with documents, temporary protection under Section 24, Jobcenter, consular matters, housing, appointment booking and communication with public authorities.\n\n**Consultations are available in Ukrainian.**\n\n[Book a consultation](https://calendly.com/ucc-muenchen-media/new-meeting)\n\n[Telegram channel](https://t.me/ukrainiancentermunich)"
+    }
+  },
+  {
+    "id": "60ac3422-9e1a-414a-b699-cae49081c599",
+    "type": "grocery",
+    "name": "Lidl – Hackerbrücke (ZOB)",
+    "block": "",
+    "lat": 48.1424247,
+    "lon": 11.5494633,
+    "address": "Hackerbrücke 4, 80335 München",
+    "website": "https://www.muenchen-zob.de/de/places/lidl",
+    "phone": "",
+    "hours": {
+      "uk": "Пн–Сб: 07:00–21:00\nНд та свята: 09:00–19:00",
+      "de": "Mo–Sa: 07:00–21:00\nSo und Feiertage: 09:00–19:00",
+      "en": "Mon–Sat: 07:00–21:00\nSun and public holidays: 09:00–19:00"
+    },
+    "article": {
+      "uk": "Недорогий супермаркет Lidl на території центрального автовокзалу Мюнхена (ZOB), поруч зі станцією S-Bahn Hackerbrücke.\n\n**Зверніть увагу: магазин працює також у неділю та святкові дні.**",
+      "de": "Lidl-Discounter am Zentralen Omnibusbahnhof München (ZOB), direkt neben der S-Bahn-Station Hackerbrücke.\n\n**Hinweis: Der Supermarkt ist auch an Sonn- und Feiertagen geöffnet.**",
+      "en": "Lidl discount supermarket at Munich's central bus station (ZOB), next to Hackerbrücke S-Bahn station.\n\n**Please note: The supermarket is also open on Sundays and public holidays.**"
+    }
+  },
+  {
+    "id": "ccc33e78-3a72-43f0-8735-d752314cedff",
+    "type": "shop",
+    "name": "dm – München Ostbahnhof",
+    "block": "",
+    "lat": 48.1276989,
+    "lon": 11.6048563,
+    "address": "Orleansplatz 10, 81667 München",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "Щодня: 06:30–23:00\nВключно із суботою та неділею.",
+      "de": "Täglich: 06:30–23:00\nAuch samstags und sonntags.",
+      "en": "Daily: 06:30–23:00\nIncluding Saturdays and Sundays."
+    },
+    "article": {
+      "uk": "Магазин косметики, засобів особистої гігієни, побутової хімії, дитячих товарів та продуктів харчування на залізничній станції München Ostbahnhof.\n\n**Зверніть увагу:** магазин працює також у неділю. Тут можна роздрукувати документи, зробити копії та фотографії на документи.",
+      "de": "Drogeriemarkt mit Kosmetik, Hygieneartikeln, Reinigungsmitteln, Babyprodukten und Lebensmitteln am Münchner Ostbahnhof.\n\n**Hinweis:** Der Markt ist auch sonntags geöffnet. Hier können Dokumente ausgedruckt, Kopien und Passbilder angefertigt werden.",
+      "en": "Drugstore offering cosmetics, personal hygiene products, cleaning supplies, baby products and food at Munich Ostbahnhof railway station.\n\n**Please note:** The store is also open on Sundays. Document printing, photocopying and passport photo services are available."
     }
   }
 ];
