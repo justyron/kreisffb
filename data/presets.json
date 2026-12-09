@@ -17,6 +17,23 @@
         "outline": true,
         "shadow": true
       }
+    },
+    {
+      "id": "ef2036f7-0f2d-48ca-94d1-68ce20fc8d61",
+      "name": "Bus",
+      "category": "other",
+      "appearance": {
+        "kind": "graphic",
+        "symbol": "bus",
+        "text": "",
+        "image": "",
+        "bg": "#546E7A",
+        "fg": "#FFFFFF",
+        "shape": "rounded",
+        "size": 34,
+        "outline": true,
+        "shadow": true
+      }
     }
   ]
 }
