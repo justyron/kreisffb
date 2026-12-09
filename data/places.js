@@ -213,11 +213,11 @@ window.PLACES = [
   {
     "id": "cf5c591f-38df-499d-8a64-0ddef1029166",
     "type": "security",
-    "name": "Security",
+    "name": "Main entrance (Security checkpoint)",
     "block": "",
     "lat": 48.1920834,
     "lon": 11.2676489,
-    "address": "",
+    "address": "Von-Gravenreuth-Straße 1, 82256 Fürstenfeldbruck",
     "website": "",
     "phone": "",
     "hours": {
@@ -226,9 +226,9 @@ window.PLACES = [
       "en": ""
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Головний вхід на територію табору. Контрольно-пропускний пункт працює цілодобово.\n\nОхорона здійснює контроль доступу та відповідає за безпеку мешканців табору. Під час входу вас можуть попросити пред’явити перепустку, показати вміст сумок або пройти перевірку.\n\nНа територію табору заборонено проносити:\n• зброю та небезпечні предмети;\n• алкогольні напої;\n• наркотичні речовини.\n\nУ разі надзвичайної ситуації, загрози безпеці або необхідності викликати поліцію чи швидку допомогу можна звернутися до охорони.\n\nЯкщо виник конфлікт із працівниками охорони, звертайтеся до адміністрації табору (K37).",
+      "de": "Haupteingang zum Gelände der Unterkunft. Die Kontrollstelle ist rund um die Uhr besetzt.\n\nDer Sicherheitsdienst kontrolliert den Zutritt und sorgt für die Sicherheit der Bewohner. Beim Betreten des Geländes können Sie aufgefordert werden, Ihren Unterkunftsausweis vorzuzeigen, den Inhalt Ihrer Taschen offenzulegen oder sich einer Sicherheitskontrolle zu unterziehen.\n\nDas Mitbringen folgender Gegenstände und Substanzen ist verboten:\n• Waffen und gefährliche Gegenstände;\n• alkoholische Getränke;\n• Drogen.\n\nIn Notfällen, bei Bedrohungen oder wenn Polizei oder Rettungsdienst benötigt werden, können Sie sich an den Sicherheitsdienst wenden.\n\nBei Konflikten mit dem Sicherheitspersonal wenden Sie sich bitte an die Unterkunftsverwaltung (K37).",
+      "en": "Main entrance to the camp. The security checkpoint operates 24 hours a day.\n\nSecurity staff control access and help ensure the safety of camp residents. Upon entering, you may be asked to show your camp ID, present the contents of your bags or undergo a security check.\n\nThe following items and substances are prohibited on camp premises:\n• weapons and dangerous objects;\n• alcoholic beverages;\n• drugs.\n\nIn emergencies, situations involving threats, or when police or ambulance assistance is needed, you can contact security staff.\n\nIf you experience a conflict with security personnel, contact the camp administration (K37)."
     }
   },
   {
@@ -297,85 +297,85 @@ window.PLACES = [
   {
     "id": "09ad6a37-a0cb-4d28-80d4-2480e891ccbf",
     "type": "grocery",
-    "name": "Продуктові магазини",
+    "name": "Lidl",
     "block": "",
     "lat": 48.1936577,
     "lon": 11.2568879,
-    "address": "",
+    "address": "Maisacher Str. 122, 82256 Fürstenfeldbruck",
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Сб: 07:00–20:00\nНд та свята: зачинено.",
+      "de": "Mo–Sa: 07:00–20:00\nSo und Feiertage: geschlossen.",
+      "en": "Mon–Sat: 07:00–20:00\nSun and public holidays: closed."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Недорогий супермаркет із широким вибором продуктів харчування, напоїв та товарів повсякденного вжитку.\n\n**Зверніть увагу:** біля входу встановлені кавові автомати, де можна придбати кавові напої за 1 €. Оплата лише готівкою. Автомати часто не працюють.",
+      "de": "Discounter mit einer großen Auswahl an Lebensmitteln, Getränken und Artikeln des täglichen Bedarfs.\n\n**Hinweis:** Im Eingangsbereich befinden sich Kaffeeautomaten, an denen man Kaffeegetränke für 1 € kaufen kann. Nur Barzahlung möglich. Die Automaten sind häufig außer Betrieb.",
+      "en": "Discount supermarket offering a wide range of groceries, drinks and everyday essentials.\n\n**Please note:** Coffee vending machines near the entrance offer coffee drinks for €1. Cash only. The machines are frequently out of order."
     }
   },
   {
     "id": "cf090073-5f01-4e8b-8a70-30c2393f3c6b",
     "type": "shop",
-    "name": "Інші магазини",
+    "name": "dm-drogerie markt",
     "block": "",
     "lat": 48.1937579,
     "lon": 11.2575853,
-    "address": "",
+    "address": "Maisacher Str. 122, 82256 Fürstenfeldbruck",
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Сб: 07:00–20:00\nНд та свята: зачинено.",
+      "de": "Mo–Sa: 07:00–20:00\nSo und Feiertage: geschlossen.",
+      "en": "Mon–Sat: 07:00–20:00\nSun and public holidays: closed."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Магазин косметики, засобів особистої гігієни, побутової хімії та дитячих товарів.\n\n**Зверніть увагу:** тут також можна роздрукувати документи, зробити копії та фотографії на документи.",
+      "de": "Drogeriemarkt mit Kosmetik, Hygieneartikeln, Reinigungsmitteln und Babyprodukten.\n\n**Hinweis:** Hier können Sie auch Dokumente ausdrucken, Kopien und Passbilder anfertigen lassen.",
+      "en": "Drugstore offering cosmetics, personal hygiene products, cleaning supplies and baby products.\n\n**Please note:** You can also print documents, make copies and get passport photos here."
     }
   },
   {
     "id": "983e91d3-5897-4a39-ac83-27d10116eecc",
     "type": "grocery",
-    "name": "Продуктові магазини",
+    "name": "ALDI SÜD",
     "block": "",
     "lat": 48.1928882,
     "lon": 11.2554449,
-    "address": "",
+    "address": "Maisacher Str. 123, 82256 Fürstenfeldbruck",
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Сб: 07:00–20:00\nНд та свята: зачинено.",
+      "de": "Mo–Sa: 07:00–20:00\nSo und Feiertage: geschlossen.",
+      "en": "Mon–Sat: 07:00–20:00\nSun and public holidays: closed."
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Бюджетний супермаркет із продуктами харчування, товарами для дому та регулярними акційними пропозиціями.",
+      "de": "Discounter mit günstigen Lebensmitteln, Haushaltsartikeln und regelmäßigen Sonderangeboten.",
+      "en": "Discount supermarket offering affordable groceries, household essentials and regular special offers."
     }
   },
   {
     "id": "ccf09837-c83f-49db-8df7-cafc7cc58cb5",
     "type": "canteen",
-    "name": "Їдальня",
+    "name": "McDonald's",
     "block": "",
     "lat": 48.1938688,
     "lon": 11.2489218,
-    "address": "",
+    "address": "Hasenheide 1a, 82256 Fürstenfeldbruck-Hasenheide",
     "website": "",
     "phone": "",
     "hours": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Пн–Чт: 07:00–01:00\nПт–Сб: 07:00–03:00\nНд: 07:00–01:00",
+      "de": "Mo–Do: 07:00–01:00\nFr–Sa: 07:00–03:00\nSo: 07:00–01:00",
+      "en": "Mon–Thu: 07:00–01:00\nFri–Sat: 07:00–03:00\nSun: 07:00–01:00"
     },
     "article": {
-      "uk": "",
-      "de": "",
-      "en": ""
+      "uk": "Ресторан швидкого харчування з McCafé, де можна перекусити, випити кави та провести час.\n\n**Зверніть увагу:** доступний безкоштовний Wi-Fi до 3 годин. Ресторан працює також у суботу та неділю.",
+      "de": "Fast-Food-Restaurant mit McCafé, in dem man etwas essen, Kaffee trinken und Zeit verbringen kann.\n\n**Hinweis:** Kostenloses WLAN für bis zu 3 Stunden verfügbar. Das Restaurant ist auch samstags und sonntags geöffnet.",
+      "en": "Fast-food restaurant with a McCafé, where you can grab a meal, enjoy a coffee and spend some time.\n\n**Please note:** Free Wi-Fi is available for up to 3 hours. The restaurant is also open on Saturdays and Sundays."
     }
   },
   {
@@ -676,6 +676,163 @@ window.PLACES = [
       "uk": "Пральня Malteser — корпус H. Прання та сушіння одягу організовано за системою номерків у порядку живої черги.\n\n**Правила користування:**\n- Одна людина — одна сітка для білизни.\n- Сім’я — до двох сіток.\n- Можна використовувати власний пральний засіб.\n- Прати взуття заборонено.\n- Не залишайте сумки в коридорі.\n\nПрання та сушіння займають приблизно 1,5–2,5 години.\n\n[Детальніше →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
       "de": "Wäscherei der Malteser – Gebäude H. Waschen und Trocknen erfolgen über ein Nummernsystem in der Reihenfolge des Eintreffens.\n\n**Nutzungsregeln:**\n- Pro Person ein Wäschenetz.\n- Pro Familie bis zu zwei Wäschenetze.\n- Eigenes Waschmittel darf verwendet werden.\n- Schuhe dürfen nicht gewaschen werden.\n- Keine Taschen im Flur abstellen.\n\nWaschen und Trocknen dauern etwa 1,5–2,5 Stunden.\n\n[Weitere Informationen (Ukrainisch) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)",
       "en": "Malteser laundry – Building H. Washing and drying are organised through a numbered ticket system on a first-come, first-served basis.\n\n**Laundry rules:**\n- One laundry mesh bag per person.\n- Up to two mesh bags per family.\n- You may use your own detergent.\n- Washing shoes is prohibited.\n- Do not leave bags in the corridor.\n\nWashing and drying take approximately 1.5–2.5 hours.\n\n[More information (Ukrainian) →](https://telegra.ph/Malteser-u-nashomu-tabor%D1%96-povnij-g%D1%96d-po-vs%D1%96h-prostorah-serv%D1%96sah-%D1%96-p%D1%96dtrimc%D1%96-12-11)"
+    }
+  },
+  {
+    "id": "df660f82-004f-4585-83ab-b5b319fb2578",
+    "type": "other",
+    "name": "Cleaning",
+    "block": "",
+    "appearance": {
+      "kind": "image",
+      "symbol": "other",
+      "text": "",
+      "image": "data:image/png;base64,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",
+      "bg": "#546E7A",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    },
+    "presetId": "fb81a6a3-ab1b-4375-99ae-9490e0c3c4ed",
+    "lat": 48.1928089,
+    "lon": 11.2673271,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "Пн–Пт: 09:00–12:00",
+      "de": "Mo–Fr: 09:00–12:00",
+      "en": "Mon–Fri: 09:00–12:00"
+    },
+    "article": {
+      "uk": "Тут можна взяти інвентар для прибирання житлових кімнат: швабри, ганчірки, мийні засоби тощо. Після використання інвентар необхідно повернути.",
+      "de": "Hier können Reinigungsutensilien für die Reinigung der eigenen Zimmer ausgeliehen werden, darunter Wischmopps, Putzlappen und Reinigungsmittel. Nach Gebrauch müssen die ausgeliehenen Utensilien zurückgegeben werden.",
+      "en": "Here you can borrow cleaning equipment for your room, including mops, cleaning cloths and cleaning products. Borrowed equipment must be returned after use."
+    }
+  },
+  {
+    "id": "f5a6d2e4-e164-4128-b6ce-4dc4b42269ed",
+    "type": "other",
+    "name": "Bus 845 – Fliegerhorst",
+    "block": "",
+    "appearance": {
+      "kind": "graphic",
+      "symbol": "bus",
+      "text": "",
+      "image": "",
+      "bg": "#546E7A",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    },
+    "presetId": "ef2036f7-0f2d-48ca-94d1-68ce20fc8d61",
+    "lat": 48.1945715,
+    "lon": 11.2628692,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "Пн–Пт: 05:29–23:49 (кожні 20 хв).\nСб: 06:49–00:09 (кожні 40 хв).\nНд та свята: 07:29–17:29 (кожні 40 хв).\n\nРозклад орієнтовний. Перед поїздкою перевіряйте актуальний час відправлення.",
+      "de": "Mo–Fr: 05:29–23:49 (alle 20 Min.).\nSa: 06:49–00:09 (alle 40 Min.).\nSo und Feiertage: 07:29–17:29 (alle 40 Min.).\n\nUngefähre Fahrzeiten. Bitte prüfen Sie vor der Fahrt die aktuellen Abfahrtszeiten.",
+      "en": "Mon–Fri: 05:29–23:49 (every 20 min).\nSat: 06:49–00:09 (every 40 min).\nSun and public holidays: 07:29–17:29 (every 40 min).\n\nApproximate timetable. Please check the latest departure times before travelling."
+    },
+    "article": {
+      "uk": "Автобусна зупинка маршруту 845, розташована біля входу до табору.\n\nЦим автобусом можна зручно дістатися до центру міста Fürstenfeldbruck (зупинка Hauptplatz), а також без пересадок до залізничної станції Fürstenfeldbruck (S), звідки курсує S-Bahn S4 у напрямку Мюнхена.",
+      "de": "Haltestelle der Buslinie 845 in unmittelbarer Nähe des Eingangs zur Unterkunft.\n\nMit diesem Bus erreicht man bequem das Stadtzentrum von Fürstenfeldbruck (Haltestelle Hauptplatz) sowie ohne Umsteigen den Bahnhof Fürstenfeldbruck (S). Von dort fährt die S-Bahn-Linie S4 in Richtung München.",
+      "en": "Bus stop for route 845, located near the camp entrance.\n\nThis bus provides a convenient connection to Fürstenfeldbruck town centre (Hauptplatz stop) and a direct connection to Fürstenfeldbruck railway station, where you can take the S4 suburban train towards Munich."
+    }
+  },
+  {
+    "id": "b7fb608a-e21c-412f-ad5f-ab44b279957c",
+    "type": "other",
+    "name": "Neufeld Nord (X800 / 863 → Buchenau)",
+    "block": "",
+    "appearance": {
+      "kind": "graphic",
+      "symbol": "bus",
+      "text": "",
+      "image": "",
+      "bg": "#546E7A",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    },
+    "presetId": "ef2036f7-0f2d-48ca-94d1-68ce20fc8d61",
+    "lat": 48.1908055,
+    "lon": 11.2652028,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "X800:\nПн–Сб: 05:37–22:37 (кожні 20 хв).\nНд та свята: 07:37–22:37 (щогодини).\n\n863:\nПн–Сб: 05:44–22:24 (кожні 20–40 хв).\nНд та свята: не курсує.",
+      "de": "X800:\nMo–Sa: 05:37–22:37 (alle 20 Min.).\nSo und Feiertage: 07:37–22:37 (stündlich).\n\n863:\nMo–Sa: 05:44–22:24 (alle 20–40 Min.).\nSo und Feiertage: kein Betrieb.",
+      "en": "X800:\nMon–Sat: 05:37–22:37 (every 20 min).\nSun and public holidays: 07:37–22:37 (hourly).\n\n863:\nMon–Sat: 05:44–22:24 (every 20–40 min).\nSun and public holidays: no service."
+    },
+    "article": {
+      "uk": "Автобуси X800 та 863 прямують до станції Buchenau (S4). X800 — швидший варіант.",
+      "de": "Die Buslinien X800 und 863 fahren zum Bahnhof Buchenau (S4). Der X800 ist die schnellere Verbindung.",
+      "en": "Bus routes X800 and 863 go to Buchenau station (S4). The X800 is the faster option."
+    }
+  },
+  {
+    "id": "ad636d6f-a022-431f-a058-5bbb2f83a616",
+    "type": "other",
+    "name": "Neufeld Nord (X800 / 863 → Esting / Eichenau)",
+    "block": "",
+    "appearance": {
+      "kind": "graphic",
+      "symbol": "bus",
+      "text": "",
+      "image": "",
+      "bg": "#546E7A",
+      "fg": "#FFFFFF",
+      "shape": "rounded",
+      "size": 34,
+      "outline": true,
+      "shadow": true
+    },
+    "presetId": "ef2036f7-0f2d-48ca-94d1-68ce20fc8d61",
+    "lat": 48.1907912,
+    "lon": 11.2656426,
+    "address": "",
+    "website": "",
+    "phone": "",
+    "hours": {
+      "uk": "X800:\nПн–Сб: 05:03–22:03 (кожні 20 хв).\nНд та свята: 07:03–22:03 (щогодини).\n\n863:\nПн–Сб: 05:53–22:33 (кожні 20–40 хв).\nНд та свята: не курсує.",
+      "de": "X800:\nMo–Sa: 05:03–22:03 (alle 20 Min.).\nSo und Feiertage: 07:03–22:03 (stündlich).\n\n863:\nMo–Sa: 05:53–22:33 (alle 20–40 Min.).\nSo und Feiertage: kein Betrieb.",
+      "en": "X800:\nMon–Sat: 05:03–22:03 (every 20 min).\nSun and public holidays: 07:03–22:03 (hourly).\n\n863:\nMon–Sat: 05:53–22:33 (every 20–40 min).\nSun and public holidays: no service."
+    },
+    "article": {
+      "uk": "**X800** — до станцій Esting (S3) та Dachau (S2).\n\n**863** — через Emmering до станції Eichenau (S4).",
+      "de": "**X800** – zu den Bahnhöfen Esting (S3) und Dachau (S2).\n\n**863** – über Emmering zum Bahnhof Eichenau (S4).",
+      "en": "**X800** – to Esting (S3) and Dachau (S2) stations.\n\n**863** – via Emmering to Eichenau station (S4)."
+    }
+  },
+  {
+    "id": "36bd1399-1781-4595-b4f9-6a8c4fa31201",
+    "type": "caritas",
+    "name": "Caritas – KAP Wohnungslosenhilfe",
+    "block": "",
+    "lat": 48.1933764,
+    "lon": 11.249088,
+    "address": "Hasenheide 1, 82256 Fürstenfeldbruck",
+    "website": "https://www.caritas-wohnungslosenhilfe-fuerstenfeldbruck.de/de/kap-beratungsstelle-und-unterkunft-fuer-wohnungslose-menschen",
+    "phone": "+49814134270",
+    "hours": {
+      "uk": "Години консультацій:\nПн: 09:00–12:30\nВт: 08:30–12:30\nСр: 09:00–11:45, 13:30–17:30\nЧт: 08:30–12:30\nПт: за домовленістю.\n\nЧайна кімната та обід:\nСр: 13:00–18:00.",
+      "de": "Beratungszeiten:\nMo: 09:00–12:30\nDi: 08:30–12:30\nMi: 09:00–11:45, 13:30–17:30\nDo: 08:30–12:30\nFr: nach Vereinbarung.\n\nTeestube und Mittagstisch:\nMi: 13:00–18:00.",
+      "en": "Consultation hours:\nMon: 09:00–12:30\nTue: 08:30–12:30\nWed: 09:00–11:45, 13:30–17:30\nThu: 08:30–12:30\nFri: by appointment.\n\nTea room and lunch:\nWed: 13:00–18:00."
+    },
+    "article": {
+      "uk": "Центр допомоги та тимчасовий притулок для людей, які залишилися без житла. Тут можна отримати соціальну консультацію, тимчасовий нічліг, скористатися душем та можливістю випрати одяг.\n\n**Зверніть увагу:** кількість місць для ночівлі обмежена. Рекомендується попередньо зателефонувати.",
+      "de": "Beratungsstelle und vorübergehende Unterkunft für wohnungslose Menschen. Angeboten werden Sozialberatung, kurzfristige Übernachtungsmöglichkeiten sowie Dusch- und Waschgelegenheiten.\n\n**Hinweis:** Die Anzahl der Schlafplätze ist begrenzt. Eine vorherige telefonische Kontaktaufnahme wird empfohlen.",
+      "en": "Support centre and temporary shelter for people experiencing homelessness. Services include social counselling, short-term overnight accommodation, showers and laundry facilities.\n\n**Please note:** Overnight accommodation is limited. Calling in advance is recommended."
     }
   }
 ];

@@ -34,6 +34,23 @@
         "outline": true,
         "shadow": true
       }
+    },
+    {
+      "id": "1aaa6f0f-6480-4cdd-b58c-714438415cef",
+      "name": "Hospital",
+      "category": "other",
+      "appearance": {
+        "kind": "graphic",
+        "symbol": "hospital",
+        "text": "",
+        "image": "",
+        "bg": "#b93038",
+        "fg": "#FFFFFF",
+        "shape": "rounded",
+        "size": 34,
+        "outline": true,
+        "shadow": true
+      }
     }
   ]
 }
