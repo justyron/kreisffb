@@ -1,6 +1,6 @@
 # Архітектура FFBMap 0.17
 
-Сторінки в корені залишені для стабільних URL і PWA. `admin.html` — стартова FFBMap Studio. `index.html` — публічна карта; `editor.html` — точки і стрілки; `zones-editor.html` — території; `presets-editor.html` — бібліотека та конструктор.
+Сторінки в корені залишені для стабільних URL і PWA. `admin.html` — стартова FFBMap Studio. `index.html` — портал UKR FFB; `map.html` — публічна карта; `guide.html` — гайд; `editor.html` — точки і стрілки; `zones-editor.html` — території; `presets-editor.html` — бібліотека та конструктор.
 
 - `data/`: `places.js`, `zones.geojson`, `arrows.geojson`, `presets.json`. Три старі бази переміщено без зміни байтів. `presets.json` містить власні шаблони; 17 стандартних шаблонів формуються з `categories.json` і `symbols.json`. У нових точках індивідуальне поле `appearance` є необов’язковим; старі записи читаються без міграції. `type` — категорія для фільтрації, `appearance` — незалежне оформлення. Шаблон копіюється в точку, не є живим посиланням: редагування пресета не змінює існуючі точки. Власні зображення зберігаються як PNG data URL у JSON (SVG растризується на 128×128).
 - `core/`: конфігурація `config.js`, завантажувач `bootstrap.js`, спільні утиліти, побудова маркерів, валідатор, `storage.js` (чернетки), `navigation.js` (меню Studio), `i18n.js` (публічні переклади та встановлення), карта, зони, стрілки, встановлення та `platform.js` — адаптер Telegram.

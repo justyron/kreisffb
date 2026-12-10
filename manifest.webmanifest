@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "FFBMap – Landkreis Fürstenfeldbruck",
-  "short_name": "FFBMap",
+  "name": "UKR FFB – FFBMap & FFBGuide",
+  "short_name": "UKR FFB",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#183b63",
+  "background_color": "#ffffff",
+  "theme_color": "#174577",
   "lang": "uk",
   "icons": [
     {
@@ -28,5 +28,5 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Local map of useful places and services in Landkreis Fürstenfeldbruck."
+  "description": "Local map and information guide for Ukrainians in Landkreis Fürstenfeldbruck."
 }

@@ -1,13 +1,15 @@
 'use strict';
 (() => {
     const button = document.getElementById('install');
-    if (window.FFBPlatform?.telegram) { button.hidden = true; return; }
+    if (!button) return;
+    const card = document.getElementById('installCard');
+    if (window.FFBPlatform?.telegram) { (card || button).hidden = true; return; }
     const dialog = document.getElementById('installDialog');
     const close = document.getElementById('installClose');
     const mode = window.matchMedia('(display-mode: standalone)');
     let deferredPrompt = null, installedThisSession = false, busy = false;
     const isStandalone = () => mode.matches || navigator.standalone === true || installedThisSession;
-    function updateButton() { button.hidden = isStandalone(); button.disabled = busy; }
+    function updateButton() { (card || button).hidden = isStandalone(); button.disabled = busy; }
     function platform() {
         const ua = navigator.userAgent;
         if (/iPad|iPhone|iPod/i.test(ua) || (/Mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1))
@@ -69,8 +71,7 @@
         try {
             await prompt.prompt();
             const choice = await prompt.userChoice;
-            if (choice?.outcome === 'accepted')
-                installedThisSession = true;
+            // Hide after the browser confirms installation via appinstalled.
         }
         catch {
             help();

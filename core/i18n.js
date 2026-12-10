@@ -32,7 +32,7 @@ window.FFBI18n = Object.freeze({
             "Не вдалося завантажити території — наблизь карту для перегляду точок."
         ],
         "installation": {
-            "intro": "Додай карту на головний екран.",
+            "intro": "Додай UKR FFB на головний екран.",
             "ios": [
                 "Відкрий цю сторінку в Safari (якщо зараз ти в іншому застосунку).",
                 "Натисни «Поділитися» (квадрат зі стрілкою вгору).",
@@ -49,7 +49,7 @@ window.FFBI18n = Object.freeze({
                 "Або відкрий сайт у Chrome / Edge і скористайся пунктом встановлення застосунку."
             ],
             "other": [
-                "Відкрий карту в Chrome або Edge.",
+                "Відкрий UKR FFB у Chrome або Edge.",
                 "Знайди пункт встановлення застосунку в адресному рядку чи меню браузера.",
                 "Підтвердь встановлення."
             ],
@@ -88,7 +88,7 @@ window.FFBI18n = Object.freeze({
             "Gebiete konnten nicht geladen werden — bitte hineinzoomen."
         ],
         "installation": {
-            "intro": "Füge die Karte zum Startbildschirm hinzu.",
+            "intro": "Füge UKR FFB zum Startbildschirm hinzu.",
             "ios": [
                 "Öffne diese Seite in Safari, falls du sie gerade in einer anderen App ansiehst.",
                 "Tippe auf „Teilen“ (Quadrat mit Pfeil nach oben).",
@@ -105,7 +105,7 @@ window.FFBI18n = Object.freeze({
                 "Oder öffne die Website in Chrome / Edge und nutze die Installationsoption."
             ],
             "other": [
-                "Öffne die Karte in Chrome oder Edge.",
+                "Öffne UKR FFB in Chrome oder Edge.",
                 "Suche die Installationsoption in der Adressleiste oder im Browsermenü.",
                 "Bestätige die Installation."
             ],
@@ -144,7 +144,7 @@ window.FFBI18n = Object.freeze({
             "Areas could not be loaded — please zoom in."
         ],
         "installation": {
-            "intro": "Add the map to your home screen.",
+            "intro": "Add UKR FFB to your home screen.",
             "ios": [
                 "Open this page in Safari if you are currently viewing it in another app.",
                 "Tap Share (the square with an upward arrow).",
@@ -161,7 +161,7 @@ window.FFBI18n = Object.freeze({
                 "Alternatively, open the site in Chrome / Edge and choose the app installation option."
             ],
             "other": [
-                "Open the map in Chrome or Edge.",
+                "Open UKR FFB in Chrome or Edge.",
                 "Look for the install option in the address bar or browser menu.",
                 "Confirm installation."
             ],
