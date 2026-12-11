@@ -14,8 +14,24 @@ const places = FFBData.validatePlaces(window.PLACES);
 let lastDistanceSort = 0, filtersLang = null, filtersSelection = null, locationRequest = 0, browserTracking = false;
 let selected = null, filter = 'all', position = null, tracking = false, firstFix = false, dot, circle, status = '', accuracy = 0;
 const { map, boundary } = F.makeMap(), layer = L.layerGroup().addTo(map), markers = new Map();
-const Z = window.FFBZones, zoneLayer = L.layerGroup();
-let zones = Z.empty(), zoneError = false;
+const Z = window.FFBZones, zoneLayer = L.layerGroup(), outsideLayer = L.layerGroup().addTo(map);
+let zones = Z.empty(), zoneError = false, zonedIds = new Set();
+// GeoJSON rings are [longitude, latitude]; points on an edge belong to the zone.
+function containsPoint(ring, lon, lat) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 2; i < ring.length - 1; j = i++) {
+        const [ax, ay] = ring[j], [bx, by] = ring[i];
+        const cross = (lon - ax) * (by - ay) - (lat - ay) * (bx - ax);
+        if (Math.abs(cross) <= 1e-12 && lon >= Math.min(ax, bx) - 1e-9 && lon <= Math.max(ax, bx) + 1e-9 && lat >= Math.min(ay, by) - 1e-9 && lat <= Math.max(ay, by) + 1e-9)
+            return true;
+        if ((ay > lat) !== (by > lat) && lon < ax + (bx - ax) * (lat - ay) / (by - ay))
+            inside = !inside;
+    }
+    return inside;
+}
+function classifyPlaces() {
+    zonedIds = new Set(places.filter(p => zones.features.some(f => containsPoint(f.geometry.coordinates[0], p.lon, p.lat))).map(p => p.id));
+}
 const zonePolygons = new Map();
 // Public map: prevent zooming out beyond the regional overview.
 map.setMinZoom(FFBConfig.minZoom);
@@ -28,7 +44,7 @@ function syncLevel() {
         map.removeLayer(remove);
     if (!map.hasLayer(add))
         add.addTo(map);
-    if (!local && selected)
+    if (!local && selected && zonedIds.has(selected))
         closeArticle();
     $('#zoomLevel').textContent = words[lang].zoom[local ? 1 : 0] + (!local && (zoneError || !zones.features.length) ? ' · ' + words[lang].zoom[zoneError ? 3 : 2] : '');
     refreshLabels();
@@ -51,7 +67,7 @@ function renderZones() {
     syncLevel();
 }
 map.on('zoomend', syncLevel);
-Z.load().then(data => { zones = data; renderZones(); }).catch(() => { zoneError = true; syncLevel(); });
+Z.load().then(data => { zones = data; classifyPlaces(); render(true); }).catch(() => { zoneError = true; syncLevel(); });
 function resize() { requestAnimationFrame(() => map.invalidateSize({ pan: false })); }
 function statusText(k) { status = k; $('#status').textContent = k ? (k === 'accuracy' ? `${t(k)}: ±${Math.round(accuracy)} m` : t(k)) : ''; }
 function closeArticle() {
@@ -133,8 +149,10 @@ function render(updateZones = false) {
         visible.sort((a, b) => map.distance(position, [a.lat, a.lon]) - map.distance(position, [b.lat, b.lon]));
     const ids = new Set(visible.map(p => p.id));
     for (const [id, m] of markers)
-        if (!ids.has(id))
+        if (!ids.has(id)) {
             layer.removeLayer(m);
+            outsideLayer.removeLayer(m);
+        }
     $('#results').replaceChildren();
     for (const p of visible) {
         let m = markers.get(p.id);
@@ -144,8 +162,12 @@ function render(updateZones = false) {
             m.on('click', () => showArticle(p));
             markers.set(p.id, m);
         }
-        if (!layer.hasLayer(m))
-            m.addTo(layer);
+        const target = zonedIds.has(p.id) ? layer : outsideLayer;
+        const other = target === layer ? outsideLayer : layer;
+        if (other.hasLayer(m))
+            other.removeLayer(m);
+        if (!target.hasLayer(m))
+            m.addTo(target);
         const b = F.el('button', null, 'result');
         b.innerHTML = F.plaque(p.type, p.block, p.appearance);
         b.append(F.el('span', F.pointName(p)));
