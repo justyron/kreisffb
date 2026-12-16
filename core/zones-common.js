@@ -182,12 +182,29 @@ window.FFBZones = (() => {
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
-    function publicStyle(f) {
-        const normal = style(f);
-        return f.properties.level === 1 ? {...normal, stroke:false, fill:false, interactive:false} : normal;
+    function cityIcon(f, l, activate) {
+        return L.divIcon({
+            className:'zone-city-marker',
+            html:label(f,l,activate),
+            iconSize:[180,86],
+            iconAnchor:[90,43]
+        });
     }
-    function publicLabelClass(f) {
-        return f.properties.level === 1 ? 'zone-label zone-city-marker' : 'zone-label';
+    // Hide fading tooltips immediately before a layer leaves its display level.
+    // Leaflet may keep the tooltip's DOM element for a 200ms fade-out.
+    function removeHiddenLayers(entries) {
+        for (const [group,layer,visible] of entries) {
+            if (visible || !group.hasLayer(layer)) continue;
+            const tooltip=layer.getTooltip?.()?.getElement();
+            if (tooltip) tooltip.style.visibility='hidden';
+            group.removeLayer(layer);
+        }
+    }
+    function syncVisibleLayers(entries) {
+        removeHiddenLayers(entries);
+        for (const [group,layer,visible] of entries) {
+            if (visible && !group.hasLayer(layer)) group.addLayer(layer);
+        }
     }
     // City markers are always shown while their hierarchy level is visible.
     // Other territories retain the original text-label collision rules.
@@ -201,18 +218,17 @@ window.FFBZones = (() => {
             const viewport = map.getContainer().getBoundingClientRect();
             const onScreen = r => !(r.right < viewport.left || r.left > viewport.right || r.bottom < viewport.top || r.top > viewport.bottom);
             group.eachLayer(p => {
+                const marker=p.getElement?.();
+                if (marker?.classList.contains('zone-city-marker')) {
+                    const r=(marker.querySelector('.zone-city-button') || marker).getBoundingClientRect();
+                    if(onScreen(r)) occupied.push(r);
+                    return;
+                }
                 const tip = p.getTooltip?.(), el = tip?.getElement();
                 if (!el) return;
-                if (el.classList.contains('zone-city-marker')) {
-                    el.style.visibility = 'visible';
-                    tip.update();
-                    const r = el.getBoundingClientRect();
-                    if (onScreen(r)) occupied.push(r);
-                } else {
-                    el.style.visibility = 'hidden';
-                    tip.update();
-                    layers.push([p,el]);
-                }
+                el.style.visibility = 'hidden';
+                tip.update();
+                layers.push([p,el]);
             });
             layers.sort((a,b) => {
                 const size=p=>{const bounds=p.getBounds(),ne=map.latLngToContainerPoint(bounds.getNorthEast()),sw=map.latLngToContainerPoint(bounds.getSouthWest());return Math.abs((ne.x-sw.x)*(ne.y-sw.y));};
@@ -238,5 +254,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, publicStyle, publicLabelClass, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, cityIcon, removeHiddenLayers, syncVisibleLayers, openView, declutter };
 })();

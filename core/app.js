@@ -19,22 +19,28 @@ const { map } = F.makeMap({ compactAttribution: true, initialView: Z.openView })
 map.attributionControl?.setPrefix(false);
 const zoneLayer = L.layerGroup().addTo(map);
 let zones = Z.empty(), zoneError = false, hierarchy = Z.hierarchy(zones,places), filteredIds = new Set();
-const zonePolygons = new Map();
+const zoneViews = new Map();
 const refreshLabels = Z.declutter(map, zoneLayer);
+let displayedLevel = null, pendingZoomLevel = null;
+function levelEntries(level) {
+    const entries=[];
+    for (const f of zones.features) {
+        const view=zoneViews.get(f.properties.id);
+        if(view) entries.push([zoneLayer,view,hierarchy.zoneVisible(f,level)]);
+    }
+    for (const [id,m] of markers) entries.push([layer,m,filteredIds.has(id)&&hierarchy.pointVisible(id,level)]);
+    return entries;
+}
 function syncLevel() {
     const level = Z.levelAtZoom(map.getZoom());
-    for (const f of zones.features) {
-        const polygon=zonePolygons.get(f.properties.id);
-        if (!polygon) continue;
-        const show=hierarchy.zoneVisible(f,level);
-        if(show&&!zoneLayer.hasLayer(polygon)) zoneLayer.addLayer(polygon);
-        if(!show&&zoneLayer.hasLayer(polygon)) zoneLayer.removeLayer(polygon);
+    // During a CSS zoom animation, do not re-add outgoing layers, even if a
+    // search/filter/language update happens before the destination is reached.
+    if(pendingZoomLevel!==null && pendingZoomLevel!==level) {
+        Z.removeHiddenLayers(levelEntries(pendingZoomLevel));
+        return;
     }
-    for (const [id,m] of markers) {
-        const show=filteredIds.has(id)&&hierarchy.pointVisible(id,level);
-        if(show&&!layer.hasLayer(m)) layer.addLayer(m);
-        if(!show&&layer.hasLayer(m)) layer.removeLayer(m);
-    }
+    Z.syncVisibleLayers(levelEntries(level));
+    displayedLevel=level;
     if(selected&&!hierarchy.pointVisible(selected,level)) closeArticle();
     $('#zoomLevel').textContent=words[lang].zoom[level-1]+(zoneError?' · '+words[lang].zoom[4]:'');
     refreshLabels();
@@ -42,22 +48,44 @@ function syncLevel() {
 function renderZones() {
     for(const f of zones.features) {
         const id=f.properties.id;
-        let p=zonePolygons.get(id);
-        if(!p) {
-            p=L.polygon(Z.latlngs(f),Z.publicStyle(f));
-            zonePolygons.set(id,p);
-            p.bindTooltip(Z.label(f,lang,()=>p.fire('click')),{permanent:true,direction:'center',className:Z.publicLabelClass(f),opacity:1});
-            p.on('click',()=>{
-                closeArticle();
-                const bounds=p.getBounds(), target=Z.zooms[f.properties.level];
-                const fit=map.getBoundsZoom(bounds,false,L.point(40,40));
-                map.flyTo(bounds.getCenter(),Math.min(FFBConfig.maxZoom,Math.max(target,Math.min(fit,(Z.zooms[f.properties.level+1]||FFBConfig.maxZoom+1)-1))));
-            });
-        } else p.setTooltipContent(Z.label(f,lang,()=>p.fire('click')));
+        let view=zoneViews.get(id);
+        const bounds=L.latLngBounds(Z.latlngs(f));
+        const activate=()=>{
+            closeArticle();
+            const target=Z.zooms[f.properties.level];
+            const fit=map.getBoundsZoom(bounds,false,L.point(40,40));
+            map.flyTo(bounds.getCenter(),Math.min(FFBConfig.maxZoom,Math.max(target,Math.min(fit,(Z.zooms[f.properties.level+1]||FFBConfig.maxZoom+1)-1))));
+        };
+        if(!view) {
+            if(f.properties.level===1) {
+                // A real point marker, positioned by Leaflet without geographic
+                // image scaling; the geometry is used only for hierarchy/bounds.
+                view=L.marker(bounds.getCenter(),{icon:Z.cityIcon(f,lang,activate),interactive:false,keyboard:false});
+            } else {
+                view=L.polygon(Z.latlngs(f),Z.style(f));
+                view.bindTooltip(Z.label(f,lang),{permanent:true,direction:'center',className:'zone-label',opacity:1});
+                view.on('click',activate);
+            }
+            zoneViews.set(id,view);
+        } else if(f.properties.level===1) {
+            view.setIcon(Z.cityIcon(f,lang,activate));
+        } else {
+            view.setTooltipContent(Z.label(f,lang));
+        }
     }
     syncLevel();
 }
-map.on('zoomend',syncLevel);
+// Wheel/button animation reports its destination before the actual zoom changes.
+// Remove incompatible layers before the transition starts. Pinch/fly zooms report
+// fractional zoom levels continuously; update only when a level boundary is crossed.
+map.on('zoomanim',e=>{
+    pendingZoomLevel=Z.levelAtZoom(e.zoom);
+    if(pendingZoomLevel!==displayedLevel) Z.removeHiddenLayers(levelEntries(pendingZoomLevel));
+});
+map.on('zoom',()=>{
+    if(Z.levelAtZoom(map.getZoom())!==displayedLevel) syncLevel();
+});
+map.on('zoomend',()=>{pendingZoomLevel=null;syncLevel();});
 Z.load().then(data=>{zones=data;hierarchy=Z.hierarchy(zones,places);render(true);}).catch(()=>{zoneError=true;syncLevel();});
 function resize() { requestAnimationFrame(() => map.invalidateSize({ pan: false })); }
 function statusText(k) { status = k; $('#status').textContent = k ? (k === 'accuracy' ? `${t(k)}: ±${Math.round(accuracy)} m` : t(k)) : ''; }
@@ -151,6 +179,8 @@ function render(updateZones = false) {
         if (!m) {
             m = L.marker([p.lat, p.lon], { icon: F.markerIcon(p), title: F.pointName(p), alt: F.pointName(p), riseOnHover: true });
             m.bindTooltip(F.el('span', F.pointName(p)));
+            // Restore point tooltips when reopened after an atomic level change.
+            m.on('tooltipopen', e=>{const el=e.tooltip.getElement();if(el) el.style.visibility='visible';});
             m.on('click', () => showArticle(p));
             markers.set(p.id, m);
         }

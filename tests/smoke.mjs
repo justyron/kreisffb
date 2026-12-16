@@ -157,7 +157,7 @@ function testTerritoryHierarchy(config,source,legacy) {
  const check=(v,m)=>{if(!v)throw Error('Territories: '+m);};
  const w={FFB:{langs:['uk','de','en']}};
  const node=tag=>({tag,children:[],style:{},append(...n){this.children.push(...n);},setAttribute(k,v){this[k]=v;},addEventListener(k,v){this[k]=v;}});
- new Function('window','FFBConfig','FFBData','document',source)(w,config,{coordsOK:p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),colorOK:s=>/^#[a-f0-9]{6}$/i.test(s)},{createElement:node});
+ new Function('window','FFBConfig','FFBData','document','L',source)(w,config,{coordsOK:p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),colorOK:s=>/^#[a-f0-9]{6}$/i.test(s)},{createElement:node},{divIcon:options=>options});
  const Z=w.FFBZones;
  const feature=(id,level,x,y,s)=>({type:'Feature',properties:{id,level,name:{uk:id}},geometry:{type:'Polygon',coordinates:[[[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]]]}});
  const collection=features=>Z.validate({type:'FeatureCollection',features});
@@ -216,14 +216,15 @@ function testTerritoryHierarchy(config,source,legacy) {
  }
  check(Z.label(orphanDistrict,'uk').children.length===1,'new unillustrated territory keeps text label');
  const realCity=actual.features.find(f=>f.properties.level===1);
- check(!Z.publicStyle(realCity).stroke&&!Z.publicStyle(realCity).fill&&!Z.publicStyle(realCity).interactive,'city outline and fill removed from public map');
+ const icon=Z.cityIcon(realCity,'uk',()=>{});
+ check(icon.className==='zone-city-marker'&&icon.iconSize.join(',')==='180,86'&&icon.iconAnchor.join(',')==='90,43','city uses fixed-size point icon');
  check(Z.style(realCity).fillOpacity===realCity.properties.opacity&&Z.label(realCity,'uk').children[0].children[0].textContent===Z.name(realCity,'uk'),'city editor retains geometry and text');
- check(Z.publicLabelClass(realCity)==='zone-label zone-city-marker','city marker independent of text collision');
+ check(icon.html.children[0].children[1].textContent==='Fürstenfeldbruck','city marker retains official name');
  const noArt=Z.label(city,'uk',()=>{});
  check(noArt.children[0].children.length===1&&noArt.children[0].children[0].textContent==='city','unillustrated city has name only');
  for(const f of actual.features.filter(f=>f.properties.level!==1)) {
    check(Z.artworkFor(f)==='','district/local area has no artwork');
-   check(JSON.stringify(Z.publicStyle(f))===JSON.stringify(Z.style(f))&&Z.publicLabelClass(f)==='zone-label','district/local area styles unchanged');
+   check(Z.style(f).fillOpacity===f.properties.opacity,'district/local area styles unchanged');
    for(const lang of config.langs) {
      const box=Z.label(f,lang,()=>{});
      check(box.children.length===1&&box.children[0].children[0].textContent===Z.name(f,lang),'district/local area text only in '+lang);
@@ -241,9 +242,9 @@ function testTerritoryLabelPriority(config,source) {
  const Z=w.FFBZones;
  const rect=(x,y,width,height)=>({left:x,top:y,right:x+width,bottom:y+height,width,height});
  function layer(x,y,tw,th,span,city=false) {
-   const el={style:{},classList:{contains:k=>city&&k==='zone-city-marker'},getBoundingClientRect:()=>rect(x,y,tw,th)};
+   const el={style:{visibility:city?'visible':''},classList:{contains:k=>city&&k==='zone-city-marker'},querySelector:()=>null,getBoundingClientRect:()=>rect(x,y,tw,th)};
    const tip={getElement:()=>el,update(){}};
-   return {el,getTooltip:()=>tip,getBounds:()=>({getNorthEast:()=>({x:span,y:span}),getSouthWest:()=>({x:0,y:0})})};
+   return {el,getElement:()=>city?el:null,getTooltip:()=>city?null:tip,getBounds:()=>({getNorthEast:()=>({x:span,y:span}),getSouthWest:()=>({x:0,y:0})})};
  }
  let zoom=10;
  const city=layer(20,100,150,90,20,true),camp=layer(200,100,170,24,80),small=layer(400,100,110,24,20),collision=layer(25,105,90,24,100);
@@ -257,7 +258,25 @@ function testTerritoryLabelPriority(config,source) {
  check(city.el.style.visibility==='visible','city stays visible throughout city zoom range');
  zoom=15;refresh();next();
  check(camp.el.style.visibility==='visible'&&small.el.style.visibility==='visible','ordinary labels restored on close zoom');
- return 5;
+ const order=[];
+ const old=layer(0,0,20,20,100),incoming=layer(0,0,20,20,100),oldPoint=layer(0,0,20,20,100),newPoint=layer(0,0,20,20,100),stay=layer(0,0,20,20,100);
+ function groupOf(...layers) {
+   const active=new Set(layers);
+   return {hasLayer:p=>active.has(p),removeLayer(p){check(p.el.style.visibility==='hidden','tooltip hidden before removal');order.push('remove');active.delete(p);},addLayer(p){order.push('add');active.add(p);}};
+ }
+ const zones=groupOf(old,stay),points=groupOf(oldPoint);
+ const entries=[[zones,incoming,true],[zones,old,false],[points,newPoint,true],[points,oldPoint,false],[zones,stay,true]];
+ Z.removeHiddenLayers(entries);
+ check(order.join(',')==='remove,remove'&&!zones.hasLayer(incoming)&&zones.hasLayer(stay),'zoom animation prunes incompatible layers only');
+ Z.syncVisibleLayers(entries);
+ check(order.join(',')==='remove,remove,add,add','both groups remove before any additions');
+ check(zones.hasLayer(incoming)&&points.hasLayer(newPoint)&&!zones.hasLayer(old)&&!points.hasLayer(oldPoint),'only correct level remains');
+ order.length=0;
+ Z.syncVisibleLayers(entries);
+ check(order.length===0,'repeated sync is idempotent');
+ Z.syncVisibleLayers([[zones,incoming,false],[zones,old,true],[points,newPoint,false],[points,oldPoint,true],[zones,stay,true]]);
+ check(order.join(',')==='remove,remove,add,add'&&zones.hasLayer(old)&&points.hasLayer(oldPoint),'reverse transition is atomic');
+ return 12;
 }
 
 const cfgContext = {}, manifestContext = {};

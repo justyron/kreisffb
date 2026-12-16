@@ -1,10 +1,10 @@
-# Українці FFB — v0.23.6
+# Українці FFB — v0.23.7
 
 Private source repository. Production branch: main.
 Public website: https://ukrffb.de.
 
 ## Current design
-- At city level the public map shows an illustration (if configured by stable GeoJSON ID) and official city name, with no visible city polygon. Fürstenfeldbruck uses the illustrated Kloster Fürstenfeld. City polygons remain in the data and editor for hierarchy and editing. Districts and local areas retain their original polygons and text labels.
+- At city level the public map shows an illustration (if configured by stable GeoJSON ID) and official city name, with no visible city polygon. Fürstenfeldbruck uses the illustrated Kloster Fürstenfeld. City polygons remain in the data and editor for hierarchy and editing. City artwork uses a fixed-size Leaflet point marker; outgoing territory/point layers are removed before incoming layers are added, including during zoom transitions. Districts and local areas retain their original polygons and text labels.
 - Four map levels: cities (10–12), districts (13–14), local areas (15–16), individual places (17–19). A place or territory outside a higher-level polygon is visible earlier; legacy polygons default to district level. The private zone editor sets the level; geographic containment is calculated automatically (at least 95% of the child polygon area); the editor can preview automatic visibility or show each level separately.
 - Responsive illustrated portal and PWA shell; design assets live in `assets/design/`.
 - Existing Leaflet map, points, zones and editor workflow are retained; FFBMap opens its original route.

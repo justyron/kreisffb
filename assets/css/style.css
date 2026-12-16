@@ -282,12 +282,20 @@ aside {
   gap:3px;
   white-space:nowrap;
 }
-.leaflet-tooltip.zone-label.zone-city-marker {
+.leaflet-marker-icon.zone-city-marker {
+  display:flex;
+  align-items:center;
+  justify-content:center;
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
   padding:0!important;
   overflow:visible!important;
+  pointer-events:none;
+}
+.zone-city-marker .zone-label-content {
+  flex:none;
+  width:max-content;
 }
 .zone-city-button {
   display:flex;
@@ -307,12 +315,19 @@ aside {
   pointer-events:auto;
   cursor:pointer;
   touch-action:manipulation;
+  transform:none!important;
+  transition:none!important;
 }
 .zone-city-button:focus-visible {outline:2px solid #183b63;outline-offset:3px;}
 .zone-city-art {
   display:block;
-  width:80px;
-  height:67px;
+  flex:none;
+  width:80px!important;
+  height:67px!important;
+  max-width:none!important;
+  max-height:none!important;
+  transform:none!important;
+  transition:none!important;
   object-fit:contain;
   filter:drop-shadow(0 1px 2px #172b4160);
   pointer-events:none;
@@ -326,7 +341,7 @@ aside {
   text-shadow:0 1px 2px #fff,0 -1px 2px #fff;
 }
 @media (max-width:650px) {
-  .zone-city-art {width:70px;height:58px;}
+  .zone-city-art {width:70px!important;height:58px!important;}
   .zone-city-name {font-size:12px;}
 }
 /* Keep the original compact category chips; custom marker dimensions apply to map markers. */
