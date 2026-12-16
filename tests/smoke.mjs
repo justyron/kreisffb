@@ -207,22 +207,29 @@ function testTerritoryHierarchy(config,source,legacy) {
    for(const lang of config.langs){
      let clicks=0;
      const box=Z.label(f,lang,()=>clicks++);
-     const [button,caption]=box.children;
-     check(button.tag==='button'&&button.children[0].src==='./'+path,'territory art URL');
-     check(button['aria-label']===Z.name(f,lang)&&caption.children[0].textContent===Z.name(f,lang),'localized caption and accessible icon');
+     const [button]=box.children;
+     check(box.children.length===1&&button.tag==='button'&&button.children[0].src==='./'+path,'city art URL');
+     check(button['aria-label']===Z.name(f,lang)&&button.children[1].textContent==='Fürstenfeldbruck','official city name and localized accessible icon');
      button.click({preventDefault(){},stopPropagation(){}});
      check(clicks===1,'icon drills into territory');
    }
  }
  check(Z.label(orphanDistrict,'uk').children.length===1,'new unillustrated territory keeps text label');
+ const realCity=actual.features.find(f=>f.properties.level===1);
+ check(!Z.publicStyle(realCity).stroke&&!Z.publicStyle(realCity).fill&&!Z.publicStyle(realCity).interactive,'city outline and fill removed from public map');
+ check(Z.style(realCity).fillOpacity===realCity.properties.opacity&&Z.label(realCity,'uk').children[0].children[0].textContent===Z.name(realCity,'uk'),'city editor retains geometry and text');
+ check(Z.publicLabelClass(realCity)==='zone-label zone-city-marker','city marker independent of text collision');
+ const noArt=Z.label(city,'uk',()=>{});
+ check(noArt.children[0].children.length===1&&noArt.children[0].children[0].textContent==='city','unillustrated city has name only');
  for(const f of actual.features.filter(f=>f.properties.level!==1)) {
    check(Z.artworkFor(f)==='','district/local area has no artwork');
+   check(JSON.stringify(Z.publicStyle(f))===JSON.stringify(Z.style(f))&&Z.publicLabelClass(f)==='zone-label','district/local area styles unchanged');
    for(const lang of config.langs) {
      const box=Z.label(f,lang,()=>{});
      check(box.children.length===1&&box.children[0].children[0].textContent===Z.name(f,lang),'district/local area text only in '+lang);
    }
  }
- return 24+1+art.length*12+1+actual.features.filter(f=>f.properties.level!==1).length*4;
+ return 24+1+art.length*12+5+actual.features.filter(f=>f.properties.level!==1).length*5;
 }
 
 
@@ -233,25 +240,24 @@ function testTerritoryLabelPriority(config,source) {
  new Function('window','FFBConfig','FFBData','requestAnimationFrame','cancelAnimationFrame',source)(w,config,{},fn=>{next=fn;return 1;},()=>{});
  const Z=w.FFBZones;
  const rect=(x,y,width,height)=>({left:x,top:y,right:x+width,bottom:y+height,width,height});
- function layer(x,y,tw,th,span,art=true) {
-   const classes=new Set(),el={style:{},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},querySelector:()=>art?{}:null,getBoundingClientRect:()=>classes.has('zone-icon-only')?rect(x,y,50,50):rect(x,y,tw,th)};
+ function layer(x,y,tw,th,span,city=false) {
+   const el={style:{},classList:{contains:k=>city&&k==='zone-city-marker'},getBoundingClientRect:()=>rect(x,y,tw,th)};
    const tip={getElement:()=>el,update(){}};
-   return {el,classes,getTooltip:()=>tip,getBounds:()=>({getNorthEast:()=>({x:span,y:span}),getSouthWest:()=>({x:0,y:0})})};
+   return {el,getTooltip:()=>tip,getBounds:()=>({getNorthEast:()=>({x:span,y:span}),getSouthWest:()=>({x:0,y:0})})};
  }
- let zoom=15;
- const camp=layer(200,100,170,24,80),city=layer(20,100,155,24,20),small=layer(400,100,110,24,20),collision=layer(210,105,90,24,5),textOnly=layer(500,100,90,24,5,false);
+ let zoom=10;
+ const city=layer(20,100,150,90,20,true),camp=layer(200,100,170,24,80),small=layer(400,100,110,24,20),collision=layer(25,105,90,24,100);
  const map={on(){},getZoom:()=>zoom,latLngToContainerPoint:p=>p,getContainer:()=>({getBoundingClientRect:()=>rect(0,0,800,400)})};
- const group={on(){},eachLayer:fn=>[camp,city,small,collision,textOnly].forEach(fn)};
+ const group={on(){},eachLayer:fn=>[camp,small,collision,city].forEach(fn)};
  const refresh=Z.declutter(map,group);next();
- check(camp.el.style.visibility==='visible'&&!camp.classes.has('zone-icon-only'),'camp name primary at local zoom');
- check(city.el.style.visibility==='visible'&&!city.classes.has('zone-icon-only'),'city name primary when readable');
- check(collision.el.style.visibility==='visible'&&collision.classes.has('zone-icon-only'),'collision falls back to artwork');
- zoom=10;refresh();next();
- check(small.classes.has('zone-icon-only')&&small.el.style.visibility==='visible','small bounds use artwork');
- check(textOnly.el.style.visibility==='hidden','unillustrated tiny zone keeps original suppression');
+ check(city.el.style.visibility==='visible','city visible despite small geographic bounds');
+ check(collision.el.style.visibility==='hidden','city takes priority over overlapping regular label');
+ check(small.el.style.visibility==='hidden','unillustrated tiny zone keeps original suppression');
+ zoom=12;refresh();next();
+ check(city.el.style.visibility==='visible','city stays visible throughout city zoom range');
  zoom=15;refresh();next();
- check(!small.classes.has('zone-icon-only')&&small.el.style.visibility==='visible','zoom restores text');
- return 6;
+ check(camp.el.style.visibility==='visible'&&small.el.style.visibility==='visible','ordinary labels restored on close zoom');
+ return 5;
 }
 
 const cfgContext = {}, manifestContext = {};

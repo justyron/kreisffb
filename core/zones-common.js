@@ -135,48 +135,62 @@ window.FFBZones = (() => {
     function label(f, l = 'uk', activate = null) {
         const box = document.createElement('span');
         box.className = 'zone-label-content zone-level-' + f.properties.level;
+        // The public city marker is a single illustration and official place name.
+        // Editors continue to use normal text labels and visible editable polygons.
+        if (f.properties.level === 1 && activate) {
+            const button = document.createElement('button');
+            button.className = 'zone-city-button';
+            button.type = 'button';
+            button.setAttribute('aria-label', name(f,l));
+            button.title = name(f,l);
+            button.addEventListener('click', event=>{event.preventDefault();event.stopPropagation();activate();});
+            button.addEventListener('dblclick', event=>event.stopPropagation());
+            const path = artworkFor(f);
+            if (path) {
+                const img = document.createElement('img');
+                img.className = 'zone-city-art';
+                img.alt = '';
+                img.width = img.height = 80;
+                img.decoding = 'async';
+                img.draggable = false;
+                img.addEventListener('error',()=>img.remove());
+                img.src = (typeof location !== 'undefined' && location.pathname.startsWith('/studio/') ? '/' : './') + path;
+                button.append(img);
+            }
+            const title = document.createElement('span');
+            title.className = 'zone-city-name';
+            title.textContent = name(f,'de');
+            button.append(title);
+            box.append(button);
+            return box;
+        }
         const caption = document.createElement('span');
         caption.className = 'zone-caption';
         const title = document.createElement('span');
         title.className = 'zone-title';
-        title.textContent = name(f, l);
+        title.textContent = name(f,l);
         caption.append(title);
-        const sub = subtitle(f, l);
+        const sub = subtitle(f,l);
         if (sub) {
             const el = document.createElement('span');
             el.className = 'zone-subtitle';
             el.textContent = sub;
             caption.append(el);
         }
-        const path = artworkFor(f);
-        if (path) {
-            const anchor = document.createElement(activate ? 'button' : 'span');
-            anchor.className = 'zone-art-anchor';
-            const img = document.createElement('img');
-            img.className = 'zone-art';
-            img.alt = activate ? '' : name(f,l);
-            img.width = img.height = 80;
-            img.decoding = 'async';
-            img.draggable = false;
-            if (activate) {
-                anchor.type = 'button';
-                anchor.setAttribute('aria-label',name(f,l));
-                anchor.title=name(f,l);
-                anchor.addEventListener('click', event=>{event.preventDefault();event.stopPropagation();activate();});
-                anchor.addEventListener('dblclick', event=>event.stopPropagation());
-            }
-            img.addEventListener('error',()=>{anchor.remove();const tooltip=box.closest('.zone-label');tooltip?.classList.remove('zone-icon-only');tooltip?.style.setProperty('visibility','visible');});
-            img.src = (typeof location !== 'undefined' && location.pathname.startsWith('/studio/') ? '/' : './') + path;
-            anchor.append(img);
-            box.append(anchor);
-        }
         box.append(caption);
         return box;
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
-    // Prefer the original centered text plaque. Use the illustration only when
-    // the plaque cannot fit or would collide with another visible zone label. Only cities have artwork.
+    function publicStyle(f) {
+        const normal = style(f);
+        return f.properties.level === 1 ? {...normal, stroke:false, fill:false, interactive:false} : normal;
+    }
+    function publicLabelClass(f) {
+        return f.properties.level === 1 ? 'zone-label zone-city-marker' : 'zone-label';
+    }
+    // City markers are always shown while their hierarchy level is visible.
+    // Other territories retain the original text-label collision rules.
     function declutter(map, group) {
         let frame = 0;
         const run = () => {
@@ -184,33 +198,33 @@ window.FFBZones = (() => {
             const occupied = [];
             const layers = [];
             const overlaps = (r,q) => r.left < q.right + 4 && r.right + 4 > q.left && r.top < q.bottom + 4 && r.bottom + 4 > q.top;
-            group.eachLayer(p => {
-                const tip = p.getTooltip?.(), e = tip?.getElement();
-                if (e) {
-                    e.classList.remove('zone-icon-only');
-                    e.style.visibility = 'hidden';
-                    tip.update();
-                    layers.push([p, tip, e, e.querySelector('.zone-art-anchor')]);
-                }
-            });
-            layers.sort((a, b) => { const size = p => { const bounds = p.getBounds(); const ne = map.latLngToContainerPoint(bounds.getNorthEast()), sw = map.latLngToContainerPoint(bounds.getSouthWest()); return Math.abs((ne.x - sw.x) * (ne.y - sw.y)); }; return size(b[0]) - size(a[0]); });
             const viewport = map.getContainer().getBoundingClientRect();
             const onScreen = r => !(r.right < viewport.left || r.left > viewport.right || r.bottom < viewport.top || r.top > viewport.bottom);
-            for (const [p, tip, e, art] of layers) {
-                const r = e.getBoundingClientRect();
-                const b = p.getBounds(), ne = map.latLngToContainerPoint(b.getNorthEast()), sw = map.latLngToContainerPoint(b.getSouthWest());
-                const fits = map.getZoom() >= 13 || (r.width <= Math.abs(ne.x - sw.x) + 8 && r.height <= Math.abs(ne.y - sw.y) + 8);
-                if (fits && onScreen(r) && !occupied.some(q => overlaps(r,q))) {
-                    e.style.visibility = 'visible';
-                    occupied.push(r);
-                } else if (art) {
-                    e.classList.add('zone-icon-only');
+            group.eachLayer(p => {
+                const tip = p.getTooltip?.(), el = tip?.getElement();
+                if (!el) return;
+                if (el.classList.contains('zone-city-marker')) {
+                    el.style.visibility = 'visible';
                     tip.update();
-                    const iconRect=e.getBoundingClientRect();
-                    if(onScreen(iconRect)) {
-                        e.style.visibility='visible';
-                        occupied.push(iconRect);
-                    }
+                    const r = el.getBoundingClientRect();
+                    if (onScreen(r)) occupied.push(r);
+                } else {
+                    el.style.visibility = 'hidden';
+                    tip.update();
+                    layers.push([p,el]);
+                }
+            });
+            layers.sort((a,b) => {
+                const size=p=>{const bounds=p.getBounds(),ne=map.latLngToContainerPoint(bounds.getNorthEast()),sw=map.latLngToContainerPoint(bounds.getSouthWest());return Math.abs((ne.x-sw.x)*(ne.y-sw.y));};
+                return size(b[0])-size(a[0]);
+            });
+            for (const [p,el] of layers) {
+                const r=el.getBoundingClientRect();
+                const b=p.getBounds(), ne=map.latLngToContainerPoint(b.getNorthEast()), sw=map.latLngToContainerPoint(b.getSouthWest());
+                const fits=map.getZoom()>=13 || (r.width<=Math.abs(ne.x-sw.x)+8 && r.height<=Math.abs(ne.y-sw.y)+8);
+                if(fits && onScreen(r) && !occupied.some(q=>overlaps(r,q))) {
+                    el.style.visibility='visible';
+                    occupied.push(r);
                 }
             }
         };
@@ -224,5 +238,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, publicStyle, publicLabelClass, openView, declutter };
 })();

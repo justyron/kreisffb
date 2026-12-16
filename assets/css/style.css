@@ -274,7 +274,7 @@ aside {
     font-size: 10px;
   }
 }
-/* Text plaques remain the primary territory marker. Artwork is the fallback. */
+/* City-level markers replace the visible polygon on the public map. */
 .zone-caption {
   display:flex;
   flex-direction:column;
@@ -282,32 +282,52 @@ aside {
   gap:3px;
   white-space:nowrap;
 }
-.leaflet-tooltip.zone-label.zone-icon-only {
+.leaflet-tooltip.zone-label.zone-city-marker {
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
   padding:0!important;
   overflow:visible!important;
 }
-.zone-art-anchor {
-  display:none;
-  width:64px;
-  height:64px;
+.zone-city-button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  min-width:0!important;
+  min-height:0!important;
+  width:max-content;
+  height:auto;
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
   padding:0!important;
   margin:0;
   box-shadow:none!important;
+  pointer-events:auto;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.zone-city-button:focus-visible {outline:2px solid #183b63;outline-offset:3px;}
+.zone-city-art {
+  display:block;
+  width:80px;
+  height:67px;
+  object-fit:contain;
+  filter:drop-shadow(0 1px 2px #172b4160);
   pointer-events:none;
 }
-button.zone-art-anchor {pointer-events:auto;cursor:pointer; touch-action:manipulation;}
-button.zone-art-anchor:focus-visible {outline:2px solid #183b63;outline-offset:2px;}
-.zone-art { display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #172b4160);pointer-events:none; }
-.zone-icon-only .zone-art-anchor {display:block;}
-.zone-icon-only .zone-caption {display:none;}
+.zone-city-name {
+  font:700 13px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#183b63;
+  white-space:nowrap;
+  paint-order:stroke fill;
+  -webkit-text-stroke:3px #fff;
+  text-shadow:0 1px 2px #fff,0 -1px 2px #fff;
+}
 @media (max-width:650px) {
-  .zone-art-anchor {width:56px;height:56px;}
+  .zone-city-art {width:70px;height:58px;}
+  .zone-city-name {font-size:12px;}
 }
 /* Keep the original compact category chips; custom marker dimensions apply to map markers. */
 .chip .plaque {
