@@ -46,14 +46,14 @@ function renderZones() {
         if(!p) {
             p=L.polygon(Z.latlngs(f),Z.style(f));
             zonePolygons.set(id,p);
-            p.bindTooltip(Z.label(f,lang),{permanent:true,direction:'center',className:'zone-label',opacity:1});
+            p.bindTooltip(Z.label(f,lang,()=>p.fire('click')),{permanent:true,direction:'center',className:'zone-label',opacity:1});
             p.on('click',()=>{
                 closeArticle();
                 const bounds=p.getBounds(), target=Z.zooms[f.properties.level];
                 const fit=map.getBoundsZoom(bounds,false,L.point(40,40));
                 map.flyTo(bounds.getCenter(),Math.min(FFBConfig.maxZoom,Math.max(target,Math.min(fit,(Z.zooms[f.properties.level+1]||FFBConfig.maxZoom+1)-1))));
             });
-        } else p.setTooltipContent(Z.label(f,lang));
+        } else p.setTooltipContent(Z.label(f,lang,()=>p.fire('click')));
     }
     syncLevel();
 }

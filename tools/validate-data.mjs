@@ -17,6 +17,11 @@ export async function validateData(root, publicFiles) {
   }
   const places=context.FFBData.parsePlaces(await read('data/places.js'));
   const zones=context.FFBZones.validate(await json('data/zones.geojson'));
+  for (const path of Object.values(context.FFBConfig.territoryArtwork || {})) {
+    if (!publicFiles.includes(path)) throw Error('Territory artwork missing from public manifest: '+path);
+    const bytes=await readFile(join(root,path));
+    if(bytes.length<16 || bytes.toString('ascii',0,4)!=='RIFF' || bytes.toString('ascii',8,12)!=='WEBP') throw Error('Invalid territory WebP: '+path);
+  }
   const presets=context.FFBMarkers.validatePresets(context.FFBPublishedPresets);
   const portal=context.FFBContentSchema.validate(context.FFBPortalData,publicFiles);
   return {places,zones,presets,portal};

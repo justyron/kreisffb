@@ -156,7 +156,8 @@ function testSupport(config,runtime,data,site,app,pages,i18n) {
 function testTerritoryHierarchy(config,source,legacy) {
  const check=(v,m)=>{if(!v)throw Error('Territories: '+m);};
  const w={FFB:{langs:['uk','de','en']}};
- new Function('window','FFBConfig','FFBData',source)(w,config,{coordsOK:p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),colorOK:s=>/^#[a-f0-9]{6}$/i.test(s)});
+ const node=tag=>({tag,children:[],style:{},append(...n){this.children.push(...n);},setAttribute(k,v){this[k]=v;},addEventListener(k,v){this[k]=v;}});
+ new Function('window','FFBConfig','FFBData','document',source)(w,config,{coordsOK:p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite),colorOK:s=>/^#[a-f0-9]{6}$/i.test(s)},{createElement:node});
  const Z=w.FFBZones;
  const feature=(id,level,x,y,s)=>({type:'Feature',properties:{id,level,name:{uk:id}},geometry:{type:'Polygon',coordinates:[[[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]]]}});
  const collection=features=>Z.validate({type:'FeatureCollection',features});
@@ -196,7 +197,24 @@ function testTerritoryHierarchy(config,source,legacy) {
  check(Math.abs(Z.coverageRatio(ring(city).slice().reverse(),ring(near).slice().reverse())-.96)<1e-10,'both winding directions');
  const diamond=[[5,-2],[12,5],[5,12],[-2,5],[5,-2]];
  check(Math.abs(Z.coverageRatio(ring(city),diamond)-82/98)<1e-10,'intersecting sloped edges');
- return 24;
+ const actual=Z.validate(JSON.parse(legacy));
+ const art=Object.entries(config.territoryArtwork);
+ check(art.length===5&&new Set(art.map(x=>x[1])).size===5,'five unique territory images');
+ for(const [id,path] of art){
+   const f=actual.features.find(x=>x.properties.id===id);
+   check(f&&Z.artworkFor(f)===path,'artwork bound to stable id');
+   for(const lang of config.langs){
+     let clicks=0;
+     const box=Z.label(f,lang,()=>clicks++);
+     const [button,caption]=box.children;
+     check(button.tag==='button'&&button.children[0].src==='./'+path,'territory art URL');
+     check(button['aria-label']===Z.name(f,lang)&&caption.children[0].textContent===Z.name(f,lang),'localized caption and accessible icon');
+     button.click({preventDefault(){},stopPropagation(){}});
+     check(clicks===1,'icon drills into territory');
+   }
+ }
+ check(Z.label(orphanDistrict,'uk').children.length===1,'new unillustrated territory keeps text label');
+ return 24+1+art.length*10+1;
 }
 
 const cfgContext = {}, manifestContext = {};

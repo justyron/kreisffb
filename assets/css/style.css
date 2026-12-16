@@ -274,6 +274,58 @@ aside {
     font-size: 10px;
   }
 }
+/* Territory illustrations are independent from the decluttered text caption. */
+.zone-caption {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
+}
+.leaflet-tooltip.zone-label:has(.zone-art-anchor) {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.zone-label-content:has(.zone-art-anchor) {
+  position:relative;
+  gap:0;
+}
+.zone-art-anchor {
+  display:block;
+  width:54px;
+  height:54px;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0;
+  box-shadow:none!important;
+  pointer-events:none;
+}
+.zone-level-1 .zone-art-anchor { width:64px;height:64px; }
+.zone-level-3 .zone-art-anchor { width:50px;height:50px; }
+button.zone-art-anchor {pointer-events:auto;cursor:pointer; touch-action:manipulation;}
+button.zone-art-anchor:focus-visible {outline:2px solid #183b63;outline-offset:2px;}
+.zone-art { display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #172b4160);pointer-events:none; }
+.zone-label-content:has(.zone-art-anchor) .zone-caption {
+  position:absolute;
+  top:calc(100% + 3px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:4px 8px;
+  border-radius:7px;
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(30,58,87,.23);
+  box-shadow:0 2px 6px rgba(23,43,65,.16);
+}
+@media (max-width:650px) {
+  .zone-art-anchor {width:48px;height:48px;}
+  .zone-level-1 .zone-art-anchor {width:56px;height:56px;}
+  .zone-level-3 .zone-art-anchor {width:44px;height:44px;}
+}
 /* Keep the original compact category chips; custom marker dimensions apply to map markers. */
 .chip .plaque {
   width: 22px!important;

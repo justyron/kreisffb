@@ -128,20 +128,49 @@ window.FFBZones = (() => {
     async function load() { return validate(await FFBData.getJSON('./data/zones.geojson')); }
     function name(f, l = 'uk') { return f.properties.name[l] || f.properties.name.uk || f.properties.name.de || f.properties.name.en; }
     function subtitle(f, l = 'uk') { return f.properties.subtitle?.[l] || ''; }
-    function label(f, l = 'uk') {
+    function artworkFor(f) {
+        const assets=FFBConfig.territoryArtwork;
+        return assets && Object.hasOwn(assets,f.properties.id) ? assets[f.properties.id] : '';
+    }
+    function label(f, l = 'uk', activate = null) {
         const box = document.createElement('span');
-        box.className = 'zone-label-content';
+        box.className = 'zone-label-content zone-level-' + f.properties.level;
+        const caption = document.createElement('span');
+        caption.className = 'zone-caption';
         const title = document.createElement('span');
         title.className = 'zone-title';
         title.textContent = name(f, l);
-        box.append(title);
+        caption.append(title);
         const sub = subtitle(f, l);
         if (sub) {
             const el = document.createElement('span');
             el.className = 'zone-subtitle';
             el.textContent = sub;
-            box.append(el);
+            caption.append(el);
         }
+        const path = artworkFor(f);
+        if (path) {
+            const anchor = document.createElement(activate ? 'button' : 'span');
+            anchor.className = 'zone-art-anchor';
+            const img = document.createElement('img');
+            img.className = 'zone-art';
+            img.alt = activate ? '' : name(f,l);
+            img.width = img.height = 80;
+            img.decoding = 'async';
+            img.draggable = false;
+            if (activate) {
+                anchor.type = 'button';
+                anchor.setAttribute('aria-label',name(f,l));
+                anchor.title=name(f,l);
+                anchor.addEventListener('click', event=>{event.preventDefault();event.stopPropagation();activate();});
+                anchor.addEventListener('dblclick', event=>event.stopPropagation());
+            }
+            img.addEventListener('error',()=>{anchor.remove();caption.style.visibility='visible';box.closest('.zone-label')?.style.setProperty('visibility','visible');});
+            img.src = (typeof location !== 'undefined' && location.pathname.startsWith('/studio/') ? '/' : './') + path;
+            anchor.append(img);
+            box.append(anchor);
+        }
+        box.append(caption);
         return box;
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
@@ -156,14 +185,19 @@ window.FFBZones = (() => {
             group.eachLayer(p => {
                 const e = p.getTooltip?.()?.getElement();
                 if (e) {
-                    e.style.visibility = 'hidden';
-                    layers.push([p, e]);
+                    const art=e.querySelector('.zone-art-anchor');
+                    const caption=e.querySelector('.zone-caption') || e;
+                    e.style.visibility = art ? 'visible' : 'hidden';
+                    caption.style.visibility = 'hidden';
+                    // Icons are never hidden by label collision or small polygon bounds.
+                    if(art) occupied.push(art.getBoundingClientRect());
+                    layers.push([p, e, caption, art]);
                 }
             });
             layers.sort((a, b) => { const size = p => { const bounds = p.getBounds(); const ne = map.latLngToContainerPoint(bounds.getNorthEast()), sw = map.latLngToContainerPoint(bounds.getSouthWest()); return Math.abs((ne.x - sw.x) * (ne.y - sw.y)); }; return size(b[0]) - size(a[0]); });
             const viewport = map.getContainer().getBoundingClientRect();
-            for (const [p, e] of layers) {
-                const r = e.getBoundingClientRect();
+            for (const [p, e, caption, art] of layers) {
+                const r = (art ? caption : e).getBoundingClientRect();
                 const b = p.getBounds(), ne = map.latLngToContainerPoint(b.getNorthEast()), sw = map.latLngToContainerPoint(b.getSouthWest());
                 if (map.getZoom() < 13 && (r.width > Math.abs(ne.x - sw.x) + 8 || r.height > Math.abs(ne.y - sw.y) + 8))
                     continue;
@@ -172,6 +206,7 @@ window.FFBZones = (() => {
                 if (occupied.some(q => r.left < q.right + 4 && r.right + 4 > q.left && r.top < q.bottom + 4 && r.bottom + 4 > q.top))
                     continue;
                 e.style.visibility = 'visible';
+                caption.style.visibility = 'visible';
                 occupied.push(r);
             }
         };
@@ -185,5 +220,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, label, latlngs, style, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, openView, declutter };
 })();
