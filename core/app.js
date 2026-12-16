@@ -20,6 +20,7 @@ map.attributionControl?.setPrefix(false);
 const zoneLayer = L.layerGroup().addTo(map);
 let zones = Z.empty(), zoneError = false, hierarchy = Z.hierarchy(zones,places), filteredIds = new Set();
 const zoneViews = new Map();
+Z.updateCityArtScale(map);
 const refreshLabels = Z.declutter(map, zoneLayer);
 let displayedLevel = null, pendingZoomLevel = null;
 function levelEntries(level) {
@@ -79,13 +80,15 @@ function renderZones() {
 // Remove incompatible layers before the transition starts. Pinch/fly zooms report
 // fractional zoom levels continuously; update only when a level boundary is crossed.
 map.on('zoomanim',e=>{
+    Z.updateCityArtScale(map,e.zoom);
     pendingZoomLevel=Z.levelAtZoom(e.zoom);
     if(pendingZoomLevel!==displayedLevel) Z.removeHiddenLayers(levelEntries(pendingZoomLevel));
 });
 map.on('zoom',()=>{
+    Z.updateCityArtScale(map);
     if(Z.levelAtZoom(map.getZoom())!==displayedLevel) syncLevel();
 });
-map.on('zoomend',()=>{pendingZoomLevel=null;syncLevel();});
+map.on('zoomend',()=>{Z.updateCityArtScale(map);pendingZoomLevel=null;syncLevel();});
 Z.load().then(data=>{zones=data;hierarchy=Z.hierarchy(zones,places);render(true);}).catch(()=>{zoneError=true;syncLevel();});
 function resize() { requestAnimationFrame(() => map.invalidateSize({ pan: false })); }
 function statusText(k) { status = k; $('#status').textContent = k ? (k === 'accuracy' ? `${t(k)}: ±${Math.round(accuracy)} m` : t(k)) : ''; }

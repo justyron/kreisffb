@@ -182,6 +182,16 @@ window.FFBZones = (() => {
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
+    // Inverse scaling within the city level, interpolated for pinch/fly zoom.
+    function cityArtScale(zoom) {
+        const scales=FFBConfig.cityArtScales;
+        const index=Math.max(0,Math.min(scales.length-1,zoom-zooms[0]));
+        const lo=Math.floor(index),hi=Math.min(lo+1,scales.length-1);
+        return scales[lo]+(scales[hi]-scales[lo])*(index-lo);
+    }
+    function updateCityArtScale(map,zoom=map.getZoom()) {
+        map.getContainer().style.setProperty('--city-art-scale',String(cityArtScale(zoom)));
+    }
     function cityIcon(f, l, activate) {
         return L.divIcon({
             className:'zone-city-marker',
@@ -254,5 +264,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, cityIcon, removeHiddenLayers, syncVisibleLayers, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, artworkFor, label, latlngs, style, cityIcon, cityArtScale, updateCityArtScale, removeHiddenLayers, syncVisibleLayers, openView, declutter };
 })();

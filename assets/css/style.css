@@ -322,8 +322,8 @@ aside {
 .zone-city-art {
   display:block;
   flex:none;
-  width:80px!important;
-  height:67px!important;
+  width:calc(80px * var(--city-art-scale,1))!important;
+  height:calc(67px * var(--city-art-scale,1))!important;
   max-width:none!important;
   max-height:none!important;
   transform:none!important;
@@ -341,7 +341,7 @@ aside {
   text-shadow:0 1px 2px #fff,0 -1px 2px #fff;
 }
 @media (max-width:650px) {
-  .zone-city-art {width:70px!important;height:58px!important;}
+  .zone-city-art {width:calc(70px * var(--city-art-scale,1))!important;height:calc(58px * var(--city-art-scale,1))!important;}
   .zone-city-name {font-size:12px;}
 }
 /* Keep the original compact category chips; custom marker dimensions apply to map markers. */
