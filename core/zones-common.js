@@ -123,8 +123,7 @@ window.FFBZones = (() => {
         const zoneVisible=(f,level)=>level<=f.properties.level&&!hiddenBy(parents.get(f.properties.id)||[],level);
         const pointVisible=(p,level)=>!hiddenBy(pointParents.get(typeof p==='string'?p:p.id)||[],level);
         const pointZoom=p=>{const levels=pointParents.get(typeof p==='string'?p:p.id)||[];return levels.length?zooms[Math.max(...levels)]:zooms[0];};
-        const coordinateVisible=(lon,lat,level)=>!features.some(f=>f.properties.level>=level&&containsPoint(ring(f),lon,lat));
-        return {zoneVisible,pointVisible,pointZoom,coordinateVisible};
+        return {zoneVisible,pointVisible,pointZoom};
     }
     async function load() { return validate(await FFBData.getJSON('./data/zones.geojson')); }
     function name(f, l = 'uk') { return f.properties.name[l] || f.properties.name.uk || f.properties.name.de || f.properties.name.en; }

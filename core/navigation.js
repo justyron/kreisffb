@@ -4,7 +4,7 @@
     if (!nav)
         return;
     const current = location.pathname.split('/').pop();
-    const entries = [['admin.html', 'Studio'], ['editor.html', 'Точки / стрілки'], ['zones-editor.html', 'Території'], ['presets-editor.html', 'Іконки'], ['content-editor.html','Контент'], ['map.html', 'Карта']];
+    const entries = [['admin.html', 'Studio'], ['editor.html', 'Точки'], ['zones-editor.html', 'Території'], ['presets-editor.html', 'Іконки'], ['content-editor.html','Контент'], ['map.html', 'Карта']];
     nav.replaceChildren();
     nav.setAttribute('aria-label', 'Навігація Studio');
     for (const [url, label] of entries) {

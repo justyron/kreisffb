@@ -25,6 +25,9 @@ export async function testInfrastructure(root,config,files) {
     const saved=storage.getItem(config.contentDraft);
     drafts.restoreAll({places:[],zones:{},arrows:{},presets:{}});
     check(storage.getItem(config.contentDraft)===saved,'old map backup cannot overwrite content draft');
+    check(!('arrows' in config.drafts) && !store.has('ffb-arrows-draft-v1'),'legacy arrow backup ignored');
+    check(!files.some(p=>/ffb-arrows|arrows\.geojson/.test(p)),'arrow assets excluded');
+    for (const p of ['map.html','editor.html','admin.html','core/navigation.js','editors/studio.js','core/data-utils.js']) check(!/ffb-arrows|arrow-editor|ffbArrowPanel|validateArrows|arrows\.geojson|d\.arrows/.test(await read(p)),'no live arrow references in '+p);
     const handlers={}, changes=[], doc={documentElement:{dataset:{}}};
     const browser={matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(k,f){handlers[k]=f;},FFBPlatform:{language:()=>'uk',telegram:false}};
     new Function('window','document','navigator','localStorage','FFBConfig',await read('core/runtime.js'))(browser,doc,{userAgent:'Mozilla iPhone',standalone:false},{getItem:()=>null},config);

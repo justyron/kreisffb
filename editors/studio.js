@@ -5,8 +5,8 @@
     const status = s => $('#backupStatus').textContent = s;
     const validatePlaces = FFBData.validatePlaces;
     function validate(d) { if (d?.schema !== 1)
-        throw Error('Невідома версія резервної копії'); validatePlaces(d.places); FFBZones.validate(d.zones); FFBData.validateArrows(d.arrows); M.validatePresets(d.presets); return d; }
-    const validators = { places: validatePlaces, zones: FFBZones.validate, arrows: FFBData.validateArrows, presets: M.validatePresets };
+        throw Error('Невідома версія резервної копії'); validatePlaces(d.places); FFBZones.validate(d.zones); M.validatePresets(d.presets); return {schema:1, version:d.version, createdAt:d.createdAt, places:d.places, zones:d.zones, presets:d.presets}; }
+    const validators = { places: validatePlaces, zones: FFBZones.validate, presets: M.validatePresets };
     const source = document.createElement('div');
     source.id = 'backupSources';
     $('#dataSummary').before(source);
@@ -54,7 +54,7 @@
         const d = snapshot();
         const s = $('#dataSummary');
         s.replaceChildren();
-        for (const [n, v] of [['Точки', d.places.length], ['Території', d.zones.features.length], ['Стрілки', d.arrows.features.length], ['Власні пресети', d.presets.presets.length]]) {
+        for (const [n, v] of [['Точки', d.places.length], ['Території', d.zones.features.length], ['Власні пресети', d.presets.presets.length]]) {
             const el = F.el('div');
             el.append(F.el('strong', v), F.el('span', n));
             s.append(el);
@@ -69,8 +69,8 @@
     (async () => { try {
         if (!Array.isArray(window.PLACES) || window.FFBPresetLoadError)
             throw Error('Дані не завантажено');
-        const [zones, arrows] = await Promise.all([get('data/zones.geojson'), get('data/arrows.geojson')]);
-        published = validate({ schema: 1, places: window.PLACES, zones, arrows, presets: M.published() });
+        const zones = await get('data/zones.geojson');
+        published = validate({ schema: 1, places: window.PLACES, zones, presets: M.published() });
         refresh();
     }
     catch (e) {
@@ -86,7 +86,7 @@
     catch (e) {
         status(e.message);
     } };
-    // ZIP store format (UTF-8, no compression), four data files; no third-party dependency.
+    // ZIP store format (UTF-8, no compression), three data files; no third-party dependency.
     function zip(files) { const enc = new TextEncoder(), chunks = [], central = []; let offset = 0, centralSize = 0; const crc = b => { let c = 0xffffffff; for (const x of b) {
         c ^= x;
         for (let i = 0; i < 8; i++)
@@ -104,7 +104,7 @@
         if (!await confirmExport())
             return;
         const d = snapshot(), json = x => JSON.stringify(x, null, 2) + '\n';
-        const b = zip({ 'data/places.js': FFBData.placesFile(d.places), 'data/zones.geojson': json(d.zones), 'data/arrows.geojson': json(d.arrows), 'data/presets.json': json(d.presets) });
+        const b = zip({ 'data/places.js': FFBData.placesFile(d.places), 'data/zones.geojson': json(d.zones), 'data/presets.json': json(d.presets) });
         const a = F.el('a'), u = URL.createObjectURL(b);
         a.href = u;
         a.download = 'FFBMap-data.zip';
@@ -128,7 +128,7 @@
             status('Спочатку збережи або скасуй зміни: ' + pending.join(', '));
             return;
         }
-        if (!confirm('Замінити всі чотири локальні чернетки? Перед цим закрий інші редактори.'))
+        if (!confirm('Замінити всі три локальні чернетки? Перед цим закрий інші редактори.'))
             return;
         FFBStorage.restoreAll(d);
         for (const k of Object.keys(keys))

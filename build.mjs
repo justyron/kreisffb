@@ -61,7 +61,7 @@ for (const icon of webManifest.icons || []) checkReference('manifest.webmanifest
 const configContext = {};
 runInNewContext(sources.get('core/config.js').toString('utf8'),configContext);
 const config = configContext.FFBConfig;
-const {places,zones,arrows,presets,portal} = await validateData(root,files);
+const {places,zones,presets,portal} = await validateData(root,files);
 // The illustration revision depends only on illustration filenames and bytes.
 const artHash=createHash('sha256');
 for(const name of [...files].filter(p=>p.startsWith('assets/design/')).sort()) artHash.update(name+'\0').update(sources.get(name)).update('\0');
@@ -142,4 +142,4 @@ catch(error) { if(error.code!=='ENOENT')throw error; }
 try { await rename(staging,dest); }
 catch(error) { if(hadPrevious) await rename(previous,dest); throw error; }
 await rm(previous,{recursive:true,force:true});
-console.log('Build OK: '+files.length+' public files; release '+fingerprint+'; artwork '+artworkVersion+'; '+places.length+' points, '+zones.features.length+' territories, '+arrows.features.length+' arrows, '+presets.presets.length+' presets. Studio remains private.');
+console.log('Build OK: '+files.length+' public files; release '+fingerprint+'; artwork '+artworkVersion+'; '+places.length+' points, '+zones.features.length+' territories, '+presets.presets.length+' presets. Studio remains private.');

@@ -58,7 +58,7 @@ function renderZones() {
     syncLevel();
 }
 map.on('zoomend',syncLevel);
-Z.load().then(data=>{zones=data;hierarchy=Z.hierarchy(zones,places);render(true);map.fire('ffb:hierarchy');}).catch(()=>{zoneError=true;syncLevel();});
+Z.load().then(data=>{zones=data;hierarchy=Z.hierarchy(zones,places);render(true);}).catch(()=>{zoneError=true;syncLevel();});
 function resize() { requestAnimationFrame(() => map.invalidateSize({ pan: false })); }
 function statusText(k) { status = k; $('#status').textContent = k ? (k === 'accuracy' ? `${t(k)}: ±${Math.round(accuracy)} m` : t(k)) : ''; }
 function closeArticle() {
@@ -276,6 +276,6 @@ map.on('locationerror', () => {
 });
 runtime.registerServiceWorker();
 render(true);
-window.FFBMapContext = { map, editor: false, getLang: () => lang, coordinateVisible: (lon,lat) => hierarchy.coordinateVisible(lon,lat,Z.levelAtZoom(map.getZoom())) };
+window.FFBMapContext = { map, editor: false, getLang: () => lang };
 
 platform?.attach({ map, canGoBack: () => !$('#articlePanel').hidden || !$('#catalog').hidden || map.getZoom() >= Z.zooms[2], goBack: () => { if (!$('#articlePanel').hidden) closeArticle(); else if (!$('#catalog').hidden) $('#closeCatalog').click(); else Z.openView(map); } });

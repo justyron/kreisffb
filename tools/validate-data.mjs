@@ -17,8 +17,7 @@ export async function validateData(root, publicFiles) {
   }
   const places=context.FFBData.parsePlaces(await read('data/places.js'));
   const zones=context.FFBZones.validate(await json('data/zones.geojson'));
-  const arrows=context.FFBData.validateArrows(await json('data/arrows.geojson'));
   const presets=context.FFBMarkers.validatePresets(context.FFBPublishedPresets);
   const portal=context.FFBContentSchema.validate(context.FFBPortalData,publicFiles);
-  return {places,zones,arrows,presets,portal};
+  return {places,zones,presets,portal};
 }

@@ -8,7 +8,7 @@ export async function buildStudio({root, dest, publicFiles}) {
   const pages = ['admin.html','editor.html','zones-editor.html','presets-editor.html','content-editor.html'];
   const privateFiles = [
     ...pages, 'core/storage.js', 'core/navigation.js', 'core/content-schema.js', 'data/presets.json',
-    'editors/editor.css', 'editors/content-editor.css', 'editors/arrow-editor.js', 'editors/editor.js',
+    'editors/editor.css', 'editors/content-editor.css', 'editors/editor.js',
     'editors/marker-controls.js', 'editors/preset-library.js',
     'editors/presets-editor.js', 'editors/studio.js', 'editors/zones-editor.js', 'editors/content-editor.js'
   ];

@@ -1,4 +1,4 @@
-# Українці FFB — v0.23.1
+# Українці FFB — v0.23.2
 
 Private source repository. Production branch: main.
 Public website: https://ukrffb.de.
@@ -6,7 +6,7 @@ Public website: https://ukrffb.de.
 ## Current design
 - Four map levels: cities (10–12), districts (13–14), local areas (15–16), individual places (17–19). A place or territory outside a higher-level polygon is visible earlier; legacy polygons default to district level. The private zone editor sets the level; geographic containment is calculated automatically (at least 95% of the child polygon area); the editor can preview automatic visibility or show each level separately.
 - Responsive illustrated portal and PWA shell; design assets live in `assets/design/`.
-- Existing Leaflet map, points, zones, arrows and editor workflow are retained; FFBMap opens its original route.
+- Existing Leaflet map, points, zones and editor workflow are retained; FFBMap opens its original route.
 - Artwork loading: hero preload, versioned cache-first images, deferred service-worker registration and nonblocking runtime cache writes.
 
 - FFBMap uses the Design 03 header, responsive bottom navigation and illustrated catalog; Leaflet and map data remain unchanged.

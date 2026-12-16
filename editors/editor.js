@@ -243,12 +243,4 @@ $('#reload').onclick = () => {
 };
 draw();
 FFBStorage.guard('Точки інтересу', () => formDirty || storageFailed);
-window.FFBMapContext = { map, editor: true, getLang: () => 'uk', prepareArrows() {
-        if (!commit())
-            return false;
-        setChosen(null);
-        selected = null;
-        fill();
-        draw();
-        return true;
-    }, restorePoints() { fill(); draw(); } };
+window.FFBMapContext = { map, editor: true, getLang: () => 'uk' };
