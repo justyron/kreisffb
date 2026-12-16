@@ -182,7 +182,7 @@ window.FFBZones = (() => {
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
-    // Inverse scaling within the city level, interpolated for pinch/fly zoom.
+    // Smaller city artwork at the widest view, interpolated for pinch/fly zoom.
     function cityArtScale(zoom) {
         const scales=FFBConfig.cityArtScales;
         const index=Math.max(0,Math.min(scales.length-1,zoom-zooms[0]));
