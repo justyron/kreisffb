@@ -182,7 +182,21 @@ function testTerritoryHierarchy(config,source,legacy) {
  const bad=feature('bad',4,0,0,1);let rejected=false;try{collection([bad]);}catch{rejected=true;}check(rejected,'invalid level rejected');
  const concave=[[0,0],[4,0],[4,4],[3,4],[3,1],[1,1],[1,4],[0,4],[0,0]], bridging=[[.5,3],[3.5,3],[3.5,.5],[.5,.5],[.5,3]];
  check(!Z.containsRing(concave,bridging),'concave parent does not contain crossing child');
- return 14;
+ const near=feature('near',2,9.04,2,1), exact=feature('exact',2,9.05,4,1), below=feature('below',2,9.06,6,1);
+ const ring=f=>f.geometry.coordinates[0];
+ check(Math.abs(Z.coverageRatio(ring(city),ring(near))-.96)<1e-10,'96% area');
+ check(Math.abs(Z.coverageRatio(ring(city),ring(exact))-.95)<1e-10,'95% boundary');
+ check(Math.abs(Z.coverageRatio(ring(city),ring(below))-.94)<1e-10,'94% area');
+ const H2=Z.hierarchy(collection([city,near,exact,below]));
+ check(!H2.zoneVisible(near,1)&&!H2.zoneVisible(exact,1)&&H2.zoneVisible(below,1),'coverage threshold visibility');
+ check(H2.zoneVisible(near,2)&&H2.zoneVisible(exact,2),'children visible at own level');
+ check(Z.coverageRatio(ring(city),ring(orphanDistrict))===0,'disjoint');
+ check(Z.coverageRatio(ring(city),ring(feature('touch',2,10,2,1)))===0,'edge touch is not containment');
+ check(Z.coverageRatio(concave,bridging)<.95,'concave overlap not bounding box');
+ check(Math.abs(Z.coverageRatio(ring(city).slice().reverse(),ring(near).slice().reverse())-.96)<1e-10,'both winding directions');
+ const diamond=[[5,-2],[12,5],[5,12],[-2,5],[5,-2]];
+ check(Math.abs(Z.coverageRatio(ring(city),diamond)-82/98)<1e-10,'intersecting sloped edges');
+ return 24;
 }
 
 const cfgContext = {}, manifestContext = {};

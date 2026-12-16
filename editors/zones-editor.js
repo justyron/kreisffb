@@ -20,16 +20,28 @@ function store() {
 }
 function confirmLeave() { return !dirty || confirm('Є незбережені зміни контуру або назви. Відкинути їх?'); }
 function controls() { $('#new').disabled = !ready; $('#finish').disabled = !drawing || vertices.length < 3; $('#undo').disabled = !drawing || !vertices.length; $('#cancel').disabled = !active; $('#export').disabled = !ready; $('#import').disabled = false; $('#reload').disabled = false; $('#zoneFields').hidden = !active || drawing; $('#delete').disabled = !data.features.some(f => f.properties.id === active); $('#maparea').classList.toggle('placing', drawing); $('#count').textContent = data.features.length + ' зон'; }
-function drawSaved() {
+let savedHierarchy = Z.hierarchy(data);
+function drawSavedLayers() {
     savedLayer.clearLayers();
-    $('#list').replaceChildren();
+    const mode = $('#visibleLevel').value;
+    const level = Z.levelAtZoom(map.getZoom());
     for (const f of data.features) {
         const id = f.properties.id;
-        if (id !== active) {
+        const show = mode === 'all' || (mode === 'auto' ? savedHierarchy.zoneVisible(f, level) : f.properties.level === Number(mode));
+        if (id !== active && show) {
             const p = L.polygon(Z.latlngs(f), { ...Z.style(f), interactive: !drawing }).addTo(savedLayer);
             p.bindTooltip(Z.label(f), { permanent: true, direction: 'center', className: 'zone-label', opacity: 1 });
             p.on('click', () => select(f));
         }
+    }
+    refreshLabels();
+}
+function drawSaved() {
+    savedHierarchy = Z.hierarchy(data);
+    drawSavedLayers();
+    $('#list').replaceChildren();
+    for (const f of data.features) {
+        const id = f.properties.id;
         const b = F.el('button', null, 'result' + (id === active ? ' active' : ''));
         const sw = F.el('span', null, 'zone-swatch');
         sw.style.background = f.properties.color;
@@ -38,8 +50,9 @@ function drawSaved() {
         $('#list').append(b);
     }
     controls();
-    refreshLabels();
 }
+$('#visibleLevel').onchange = drawSavedLayers;
+map.on('zoomend', () => { if ($('#visibleLevel').value === 'auto') drawSavedLayers(); });
 function refreshShape() {
     if (shape)
         editLayer.removeLayer(shape);
@@ -107,6 +120,7 @@ $('#finish').onclick = () => {
     drawing = false;
     dirty = true;
     drawEdit();
+    drawSavedLayers();
     status('Заповни назву й збережи територію.');
 };
 $('#undo').onclick = () => {

@@ -5,6 +5,7 @@
       "type": "Feature",
       "properties": {
         "id": "7ac46e06-f497-4be3-aa74-dfe3b034537e",
+        "level": 2,
         "name": {
           "uk": "FFB Центр",
           "de": "FFB Zentrum",
@@ -16,8 +17,7 @@
           "en": ""
         },
         "color": "#315b91",
-        "opacity": 0.23,
-        "level": 2
+        "opacity": 0.23
       },
       "geometry": {
         "type": "Polygon",
@@ -75,6 +75,7 @@
       "type": "Feature",
       "properties": {
         "id": "91009d09-8d0b-4987-bbef-c47affc01584",
+        "level": 2,
         "name": {
           "uk": "FFB Бухенау",
           "de": "FFB Buchenau",
@@ -86,8 +87,7 @@
           "en": ""
         },
         "color": "#315b91",
-        "opacity": 0.23,
-        "level": 2
+        "opacity": 0.23
       },
       "geometry": {
         "type": "Polygon",
@@ -153,6 +153,7 @@
       "type": "Feature",
       "properties": {
         "id": "dad829ae-2cb5-4285-8bb3-24a843bd5e4c",
+        "level": 2,
         "name": {
           "uk": "FFB Північ",
           "de": "FFB Nord",
@@ -164,8 +165,7 @@
           "en": "Fliegerhorst Refugee Camp"
         },
         "color": "#315b91",
-        "opacity": 0.23,
-        "level": 2
+        "opacity": 0.23
       },
       "geometry": {
         "type": "Polygon",
@@ -222,6 +222,154 @@
             [
               11.2371254,
               48.1850783
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "8a085259-9f7e-492c-933d-572eeecacf57",
+        "level": 3,
+        "name": {
+          "uk": "Табір Fliegerhorst",
+          "de": "Unterkunft Fliegerhorst",
+          "en": "Fliegerhorst Refugee Camp"
+        },
+        "subtitle": {
+          "uk": "",
+          "de": "",
+          "en": ""
+        },
+        "color": "#315b91",
+        "opacity": 0.23
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.2660718,
+              48.1947539
+            ],
+            [
+              11.267488,
+              48.1921485
+            ],
+            [
+              11.2706637,
+              48.1930504
+            ],
+            [
+              11.2704492,
+              48.1932365
+            ],
+            [
+              11.2699556,
+              48.1934512
+            ],
+            [
+              11.2695694,
+              48.1933081
+            ],
+            [
+              11.2686253,
+              48.1949114
+            ],
+            [
+              11.269784,
+              48.1951833
+            ],
+            [
+              11.2695479,
+              48.1955698
+            ],
+            [
+              11.2670374,
+              48.19494
+            ],
+            [
+              11.2669998,
+              48.1950002
+            ],
+            [
+              11.2660557,
+              48.1947497
+            ],
+            [
+              11.2660718,
+              48.1947539
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f40215ac-9195-4652-acb3-e6da81a1524e",
+        "level": 1,
+        "name": {
+          "uk": "ФюрстенФельдБрук",
+          "de": "Fürstenfeldbruck",
+          "en": "Fuerstenfeldbruck"
+        },
+        "subtitle": {
+          "uk": "",
+          "de": "",
+          "en": ""
+        },
+        "color": "#315b91",
+        "opacity": 0.23
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.2316322,
+              48.1947605
+            ],
+            [
+              11.2228775,
+              48.1799855
+            ],
+            [
+              11.2154961,
+              48.1566118
+            ],
+            [
+              11.2215042,
+              48.1542051
+            ],
+            [
+              11.2697411,
+              48.1718518
+            ],
+            [
+              11.2899971,
+              48.1762052
+            ],
+            [
+              11.2851906,
+              48.1985394
+            ],
+            [
+              11.2651062,
+              48.2033486
+            ],
+            [
+              11.2445068,
+              48.2011731
+            ],
+            [
+              11.2318039,
+              48.195104
+            ],
+            [
+              11.2316322,
+              48.1947605
             ]
           ]
         ]

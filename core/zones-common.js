@@ -66,9 +66,58 @@ window.FFBZones = (() => {
         }
         return true;
     }
+    // For small local polygons, the common lon/lat projection cancels in the area ratio.
+    // Integrate the exact planar intersection of simple rings with a vertical sweep.
+    // Vertex x coordinates and edge intersections split the sweep into slabs;
+    // between them, the overlap length is linear, so its midpoint gives the slab area.
+    function coverageRatio(outer, inner) {
+        const edges = ring => ring.slice(0,-1).map((a,i)=>[a,ring[i+1]]);
+        const xs = ring => ring.map(p=>p[0]);
+        const xmin=Math.max(Math.min(...xs(outer)),Math.min(...xs(inner)));
+        const xmax=Math.min(Math.max(...xs(outer)),Math.max(...xs(inner)));
+        if(xmax<=xmin) return 0;
+        if(containsRing(outer,inner)) return 1;
+        const origin=inner[0], child=inner.slice(0,-1).reduce((area,p,i)=>area+cross(sub(p,origin),sub(inner[i+1],origin)),0);
+        const area=Math.abs(child)/2;
+        if(!area) return 0;
+        const aEdges=edges(outer), bEdges=edges(inner);
+        const cuts=[xmin,xmax,...xs(outer).filter(x=>x>xmin&&x<xmax),...xs(inner).filter(x=>x>xmin&&x<xmax)];
+        for(const [a,b] of aEdges) for(const [c,d] of bEdges) {
+            const r=sub(b,a), s=sub(d,c), den=cross(r,s);
+            if(!den) continue;
+            const delta=sub(c,a), t=cross(delta,s)/den,u=cross(delta,r)/den;
+            if(t>0&&t<1&&u>0&&u<1) {
+                const x=a[0]+t*r[0];
+                if(x>xmin&&x<xmax) cuts.push(x);
+            }
+        }
+        cuts.sort((a,b)=>a-b);
+        const intervals=(es,x)=>{
+            const ys=[];
+            for(const [a,b] of es) if((a[0]<x&&x<b[0])||(b[0]<x&&x<a[0])) ys.push(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]));
+            ys.sort((a,b)=>a-b);
+            const out=[];
+            for(let i=0;i+1<ys.length;i+=2) out.push([ys[i],ys[i+1]]);
+            return out;
+        };
+        let overlap=0;
+        for(let i=1;i<cuts.length;i++){
+            const width=cuts[i]-cuts[i-1];
+            if(width<=1e-13) continue;
+            const x=cuts[i-1]+width/2, a=intervals(aEdges,x), b=intervals(bEdges,x);
+            let j=0,k=0,length=0;
+            while(j<a.length&&k<b.length){
+                length+=Math.max(0,Math.min(a[j][1],b[k][1])-Math.max(a[j][0],b[k][0]));
+                if(a[j][1]<b[k][1]) j++; else k++;
+            }
+            overlap+=width*length;
+        }
+        return Math.max(0,Math.min(1,overlap/area));
+    }
+    const parentCovers=(outer,inner)=>coverageRatio(outer,inner)+1e-10>=FFBConfig.territoryCoverage;
     function hierarchy(data, places=[]) {
         const features=data.features, ring=f=>f.geometry.coordinates[0];
-        const parents=new Map(features.map(f=>[f.properties.id,features.filter(p=>p.properties.level<f.properties.level&&containsRing(ring(p),ring(f))).map(p=>p.properties.level)]));
+        const parents=new Map(features.map(f=>[f.properties.id,features.filter(p=>p.properties.level<f.properties.level&&parentCovers(ring(p),ring(f))).map(p=>p.properties.level)]));
         const pointParents=new Map(places.map(p=>[p.id,features.filter(f=>containsPoint(ring(f),p.lon,p.lat)).map(f=>f.properties.level)]));
         const hiddenBy=(levels,level)=>levels.some(parent=>parent>=level);
         const zoneVisible=(f,level)=>level<=f.properties.level&&!hiddenBy(parents.get(f.properties.id)||[],level);
@@ -137,5 +186,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, langs, empty, validate, load, name, subtitle, label, latlngs, style, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, coverageRatio, parentCovers, langs, empty, validate, load, name, subtitle, label, latlngs, style, openView, declutter };
 })();
