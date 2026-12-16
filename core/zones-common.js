@@ -130,7 +130,7 @@ window.FFBZones = (() => {
     function subtitle(f, l = 'uk') { return f.properties.subtitle?.[l] || ''; }
     function artworkFor(f) {
         const assets=FFBConfig.territoryArtwork;
-        return assets && Object.hasOwn(assets,f.properties.id) ? assets[f.properties.id] : '';
+        return f.properties.level === 1 && assets && Object.hasOwn(assets,f.properties.id) ? assets[f.properties.id] : '';
     }
     function label(f, l = 'uk', activate = null) {
         const box = document.createElement('span');
@@ -176,7 +176,7 @@ window.FFBZones = (() => {
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
     // Prefer the original centered text plaque. Use the illustration only when
-    // the plaque cannot fit or would collide with another visible zone label.
+    // the plaque cannot fit or would collide with another visible zone label. Only cities have artwork.
     function declutter(map, group) {
         let frame = 0;
         const run = () => {

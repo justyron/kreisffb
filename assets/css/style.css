@@ -291,8 +291,8 @@ aside {
 }
 .zone-art-anchor {
   display:none;
-  width:54px;
-  height:54px;
+  width:64px;
+  height:64px;
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
@@ -301,17 +301,13 @@ aside {
   box-shadow:none!important;
   pointer-events:none;
 }
-.zone-level-1 .zone-art-anchor { width:64px;height:64px; }
-.zone-level-3 .zone-art-anchor { width:50px;height:50px; }
 button.zone-art-anchor {pointer-events:auto;cursor:pointer; touch-action:manipulation;}
 button.zone-art-anchor:focus-visible {outline:2px solid #183b63;outline-offset:2px;}
 .zone-art { display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #172b4160);pointer-events:none; }
 .zone-icon-only .zone-art-anchor {display:block;}
 .zone-icon-only .zone-caption {display:none;}
 @media (max-width:650px) {
-  .zone-art-anchor {width:48px;height:48px;}
-  .zone-level-1 .zone-art-anchor {width:56px;height:56px;}
-  .zone-level-3 .zone-art-anchor {width:44px;height:44px;}
+  .zone-art-anchor {width:56px;height:56px;}
 }
 /* Keep the original compact category chips; custom marker dimensions apply to map markers. */
 .chip .plaque {

@@ -199,10 +199,11 @@ function testTerritoryHierarchy(config,source,legacy) {
  check(Math.abs(Z.coverageRatio(ring(city),diamond)-82/98)<1e-10,'intersecting sloped edges');
  const actual=Z.validate(JSON.parse(legacy));
  const art=Object.entries(config.territoryArtwork);
- check(art.length===5&&new Set(art.map(x=>x[1])).size===5,'five unique territory images');
+ check(art.length===1&&art[0][0]==='f40215ac-9195-4652-acb3-e6da81a1524e','only FFB city artwork configured');
  for(const [id,path] of art){
    const f=actual.features.find(x=>x.properties.id===id);
-   check(f&&Z.artworkFor(f)===path,'artwork bound to stable id');
+   check(f&&f.properties.level===1&&Z.artworkFor(f)===path,'city artwork bound to stable id');
+   for(const level of [2,3]) check(Z.artworkFor({...f,properties:{...f.properties,level}})==='','non-city never uses artwork even with matching id');
    for(const lang of config.langs){
      let clicks=0;
      const box=Z.label(f,lang,()=>clicks++);
@@ -214,7 +215,14 @@ function testTerritoryHierarchy(config,source,legacy) {
    }
  }
  check(Z.label(orphanDistrict,'uk').children.length===1,'new unillustrated territory keeps text label');
- return 24+1+art.length*10+1;
+ for(const f of actual.features.filter(f=>f.properties.level!==1)) {
+   check(Z.artworkFor(f)==='','district/local area has no artwork');
+   for(const lang of config.langs) {
+     const box=Z.label(f,lang,()=>{});
+     check(box.children.length===1&&box.children[0].children[0].textContent===Z.name(f,lang),'district/local area text only in '+lang);
+   }
+ }
+ return 24+1+art.length*12+1+actual.features.filter(f=>f.properties.level!==1).length*4;
 }
 
 
