@@ -217,11 +217,41 @@ function testTerritoryHierarchy(config,source,legacy) {
  return 24+1+art.length*10+1;
 }
 
+
+function testTerritoryLabelPriority(config,source) {
+ const check=(v,m)=>{if(!v)throw Error('Territory labels: '+m);};
+ const w={FFB:{langs:['uk','de','en']}};
+ let next=null;
+ new Function('window','FFBConfig','FFBData','requestAnimationFrame','cancelAnimationFrame',source)(w,config,{},fn=>{next=fn;return 1;},()=>{});
+ const Z=w.FFBZones;
+ const rect=(x,y,width,height)=>({left:x,top:y,right:x+width,bottom:y+height,width,height});
+ function layer(x,y,tw,th,span,art=true) {
+   const classes=new Set(),el={style:{},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},querySelector:()=>art?{}:null,getBoundingClientRect:()=>classes.has('zone-icon-only')?rect(x,y,50,50):rect(x,y,tw,th)};
+   const tip={getElement:()=>el,update(){}};
+   return {el,classes,getTooltip:()=>tip,getBounds:()=>({getNorthEast:()=>({x:span,y:span}),getSouthWest:()=>({x:0,y:0})})};
+ }
+ let zoom=15;
+ const camp=layer(200,100,170,24,80),city=layer(20,100,155,24,20),small=layer(400,100,110,24,20),collision=layer(210,105,90,24,5),textOnly=layer(500,100,90,24,5,false);
+ const map={on(){},getZoom:()=>zoom,latLngToContainerPoint:p=>p,getContainer:()=>({getBoundingClientRect:()=>rect(0,0,800,400)})};
+ const group={on(){},eachLayer:fn=>[camp,city,small,collision,textOnly].forEach(fn)};
+ const refresh=Z.declutter(map,group);next();
+ check(camp.el.style.visibility==='visible'&&!camp.classes.has('zone-icon-only'),'camp name primary at local zoom');
+ check(city.el.style.visibility==='visible'&&!city.classes.has('zone-icon-only'),'city name primary when readable');
+ check(collision.el.style.visibility==='visible'&&collision.classes.has('zone-icon-only'),'collision falls back to artwork');
+ zoom=10;refresh();next();
+ check(small.classes.has('zone-icon-only')&&small.el.style.visibility==='visible','small bounds use artwork');
+ check(textOnly.el.style.visibility==='hidden','unillustrated tiny zone keeps original suppression');
+ zoom=15;refresh();next();
+ check(!small.classes.has('zone-icon-only')&&small.el.style.visibility==='visible','zoom restores text');
+ return 6;
+}
+
 const cfgContext = {}, manifestContext = {};
 runInNewContext(await read('core/config.js'),cfgContext);
 runInNewContext(await read('core/public-files.js'),manifestContext);
 const config = cfgContext.FFBConfig, files = manifestContext.FFBPublicFiles;
 console.log('Territory hierarchy checks: '+testTerritoryHierarchy(config,await read('core/zones-common.js'),await read('data/zones.geojson')));
+console.log('Territory label checks: '+testTerritoryLabelPriority(config,await read('core/zones-common.js')));
 const screens = testPortal(config,await read('core/runtime.js'),await read('core/design-data.js'),await read('core/design-app.js'));
 const workerChecks = await testWorker(await read('sw.js'),config,files,URL,Request,Response);
 const supportChecks = testSupport(config,await read('core/runtime.js'),await read('core/design-data.js'),await read('core/site.js'),await read('core/design-app.js'),{about:await read('about.html'),privacy:await read('privacy.html'),install:await read('install.html')},await read('core/i18n.js'));

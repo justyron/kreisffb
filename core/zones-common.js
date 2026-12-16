@@ -165,7 +165,7 @@ window.FFBZones = (() => {
                 anchor.addEventListener('click', event=>{event.preventDefault();event.stopPropagation();activate();});
                 anchor.addEventListener('dblclick', event=>event.stopPropagation());
             }
-            img.addEventListener('error',()=>{anchor.remove();caption.style.visibility='visible';box.closest('.zone-label')?.style.setProperty('visibility','visible');});
+            img.addEventListener('error',()=>{anchor.remove();const tooltip=box.closest('.zone-label');tooltip?.classList.remove('zone-icon-only');tooltip?.style.setProperty('visibility','visible');});
             img.src = (typeof location !== 'undefined' && location.pathname.startsWith('/studio/') ? '/' : './') + path;
             anchor.append(img);
             box.append(anchor);
@@ -175,39 +175,43 @@ window.FFBZones = (() => {
     }
     function latlngs(f) { return f.geometry.coordinates[0].slice(0, -1).map(([lon, lat]) => [lat, lon]); }
     function style(f) { return { color: f.properties.color, weight: 2, fillColor: f.properties.color, fillOpacity: f.properties.opacity, bubblingMouseEvents: false }; }
-    // Leave all polygons visible; suppress only labels that collide or do not fit at far zoom.
+    // Prefer the original centered text plaque. Use the illustration only when
+    // the plaque cannot fit or would collide with another visible zone label.
     function declutter(map, group) {
         let frame = 0;
         const run = () => {
             frame = 0;
             const occupied = [];
             const layers = [];
+            const overlaps = (r,q) => r.left < q.right + 4 && r.right + 4 > q.left && r.top < q.bottom + 4 && r.bottom + 4 > q.top;
             group.eachLayer(p => {
-                const e = p.getTooltip?.()?.getElement();
+                const tip = p.getTooltip?.(), e = tip?.getElement();
                 if (e) {
-                    const art=e.querySelector('.zone-art-anchor');
-                    const caption=e.querySelector('.zone-caption') || e;
-                    e.style.visibility = art ? 'visible' : 'hidden';
-                    caption.style.visibility = 'hidden';
-                    // Icons are never hidden by label collision or small polygon bounds.
-                    if(art) occupied.push(art.getBoundingClientRect());
-                    layers.push([p, e, caption, art]);
+                    e.classList.remove('zone-icon-only');
+                    e.style.visibility = 'hidden';
+                    tip.update();
+                    layers.push([p, tip, e, e.querySelector('.zone-art-anchor')]);
                 }
             });
             layers.sort((a, b) => { const size = p => { const bounds = p.getBounds(); const ne = map.latLngToContainerPoint(bounds.getNorthEast()), sw = map.latLngToContainerPoint(bounds.getSouthWest()); return Math.abs((ne.x - sw.x) * (ne.y - sw.y)); }; return size(b[0]) - size(a[0]); });
             const viewport = map.getContainer().getBoundingClientRect();
-            for (const [p, e, caption, art] of layers) {
-                const r = (art ? caption : e).getBoundingClientRect();
+            const onScreen = r => !(r.right < viewport.left || r.left > viewport.right || r.bottom < viewport.top || r.top > viewport.bottom);
+            for (const [p, tip, e, art] of layers) {
+                const r = e.getBoundingClientRect();
                 const b = p.getBounds(), ne = map.latLngToContainerPoint(b.getNorthEast()), sw = map.latLngToContainerPoint(b.getSouthWest());
-                if (map.getZoom() < 13 && (r.width > Math.abs(ne.x - sw.x) + 8 || r.height > Math.abs(ne.y - sw.y) + 8))
-                    continue;
-                if (r.right < viewport.left || r.left > viewport.right || r.bottom < viewport.top || r.top > viewport.bottom)
-                    continue;
-                if (occupied.some(q => r.left < q.right + 4 && r.right + 4 > q.left && r.top < q.bottom + 4 && r.bottom + 4 > q.top))
-                    continue;
-                e.style.visibility = 'visible';
-                caption.style.visibility = 'visible';
-                occupied.push(r);
+                const fits = map.getZoom() >= 13 || (r.width <= Math.abs(ne.x - sw.x) + 8 && r.height <= Math.abs(ne.y - sw.y) + 8);
+                if (fits && onScreen(r) && !occupied.some(q => overlaps(r,q))) {
+                    e.style.visibility = 'visible';
+                    occupied.push(r);
+                } else if (art) {
+                    e.classList.add('zone-icon-only');
+                    tip.update();
+                    const iconRect=e.getBoundingClientRect();
+                    if(onScreen(iconRect)) {
+                        e.style.visibility='visible';
+                        occupied.push(iconRect);
+                    }
+                }
             }
         };
         const refresh = () => {

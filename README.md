@@ -1,10 +1,10 @@
-# Українці FFB — v0.23.3
+# Українці FFB — v0.23.4
 
 Private source repository. Production branch: main.
 Public website: https://ukrffb.de.
 
 ## Current design
-- Five illustrated territory icons are attached by stable GeoJSON IDs. Their text captions are localized and may be hidden independently at low zoom or when labels collide. Other territories keep the normal text label.
+- Five illustrated territory icons are attached by stable GeoJSON IDs. The original localized text plaques take priority; the illustration is used when a plaque does not fit at low zoom or would collide. Other territories keep the normal text label.
 - Four map levels: cities (10–12), districts (13–14), local areas (15–16), individual places (17–19). A place or territory outside a higher-level polygon is visible earlier; legacy polygons default to district level. The private zone editor sets the level; geographic containment is calculated automatically (at least 95% of the child polygon area); the editor can preview automatic visibility or show each level separately.
 - Responsive illustrated portal and PWA shell; design assets live in `assets/design/`.
 - Existing Leaflet map, points, zones and editor workflow are retained; FFBMap opens its original route.
