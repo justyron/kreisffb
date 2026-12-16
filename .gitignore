@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.wrangler/
+.DS_Store
+.env*
+
+.dist-staging/
+.dist-previous/

@@ -4,7 +4,6 @@ window.FFBI18n = Object.freeze({
         "catalog": "Каталог",
         "locate": "Моя геопозиція",
         "reset": "Округ FFB",
-        "boundary": "Межі",
         "install": "Встановити застосунок",
         "about": "Про карту",
         "privacy": "Геолокація працює лише після твого дозволу в браузері або Telegram.",
@@ -25,14 +24,9 @@ window.FFBI18n = Object.freeze({
         "accuracy": "Точність",
         "empty": "Нічого не знайдено",
         "close": "Закрити",
-        "zoom": [
-            "Регіональний рівень",
-            "Локальний рівень",
-            "Території ще не додано — наблизь карту для перегляду точок.",
-            "Не вдалося завантажити території — наблизь карту для перегляду точок."
-        ],
+        "zoom": ["Міста","Райони міст","Зони районів","Окремі об’єкти","Території недоступні — показано точки."],
         "installation": {
-            "intro": "Додай UKR FFB на головний екран.",
+            "intro": "Додай Українці FFB на головний екран.",
             "ios": [
                 "Відкрий цю сторінку в Safari (якщо зараз ти в іншому застосунку).",
                 "Натисни «Поділитися» (квадрат зі стрілкою вгору).",
@@ -49,7 +43,7 @@ window.FFBI18n = Object.freeze({
                 "Або відкрий сайт у Chrome / Edge і скористайся пунктом встановлення застосунку."
             ],
             "other": [
-                "Відкрий UKR FFB у Chrome або Edge.",
+                "Відкрий Українці FFB у Chrome або Edge.",
                 "Знайди пункт встановлення застосунку в адресному рядку чи меню браузера.",
                 "Підтвердь встановлення."
             ],
@@ -60,7 +54,6 @@ window.FFBI18n = Object.freeze({
         "catalog": "Verzeichnis",
         "locate": "Mein Standort",
         "reset": "Landkreis FFB",
-        "boundary": "Grenzen",
         "install": "App installieren",
         "about": "Über die Karte",
         "privacy": "Standort nur nach deiner Freigabe im Browser oder in Telegram.",
@@ -81,14 +74,9 @@ window.FFBI18n = Object.freeze({
         "accuracy": "Genauigkeit",
         "empty": "Keine Ergebnisse",
         "close": "Schließen",
-        "zoom": [
-            "Regionale Ansicht",
-            "Lokale Ansicht",
-            "Noch keine Gebiete — zum Anzeigen der Orte hineinzoomen.",
-            "Gebiete konnten nicht geladen werden — bitte hineinzoomen."
-        ],
+        "zoom": ["Städte","Stadtteile","Teilgebiete","Einzelne Orte","Gebiete nicht verfügbar — Orte werden angezeigt."],
         "installation": {
-            "intro": "Füge UKR FFB zum Startbildschirm hinzu.",
+            "intro": "Füge Українці FFB zum Startbildschirm hinzu.",
             "ios": [
                 "Öffne diese Seite in Safari, falls du sie gerade in einer anderen App ansiehst.",
                 "Tippe auf „Teilen“ (Quadrat mit Pfeil nach oben).",
@@ -105,7 +93,7 @@ window.FFBI18n = Object.freeze({
                 "Oder öffne die Website in Chrome / Edge und nutze die Installationsoption."
             ],
             "other": [
-                "Öffne UKR FFB in Chrome oder Edge.",
+                "Öffne Українці FFB in Chrome oder Edge.",
                 "Suche die Installationsoption in der Adressleiste oder im Browsermenü.",
                 "Bestätige die Installation."
             ],
@@ -116,7 +104,6 @@ window.FFBI18n = Object.freeze({
         "catalog": "Directory",
         "locate": "My location",
         "reset": "District FFB",
-        "boundary": "Boundaries",
         "install": "Install app",
         "about": "About",
         "privacy": "Location requires your permission in the browser or Telegram.",
@@ -137,14 +124,9 @@ window.FFBI18n = Object.freeze({
         "accuracy": "Accuracy",
         "empty": "No results",
         "close": "Close",
-        "zoom": [
-            "Regional view",
-            "Local view",
-            "No areas yet — zoom in to see places.",
-            "Areas could not be loaded — please zoom in."
-        ],
+        "zoom": ["Cities","City districts","Local areas","Individual places","Areas unavailable — places are shown."],
         "installation": {
-            "intro": "Add UKR FFB to your home screen.",
+            "intro": "Add Українці FFB to your home screen.",
             "ios": [
                 "Open this page in Safari if you are currently viewing it in another app.",
                 "Tap Share (the square with an upward arrow).",
@@ -161,7 +143,7 @@ window.FFBI18n = Object.freeze({
                 "Alternatively, open the site in Chrome / Edge and choose the app installation option."
             ],
             "other": [
-                "Open UKR FFB in Chrome or Edge.",
+                "Open Українці FFB in Chrome or Edge.",
                 "Look for the install option in the address bar or browser menu.",
                 "Confirm installation."
             ],

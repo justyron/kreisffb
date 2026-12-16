@@ -1,51 +1,42 @@
-# UKR FFB v0.19 — portal preview
+# Українці FFB — v0.23.0
 
-`index.html` — головна; `map.html` — карта; `guide.html` — гайд; `install.html` — встановлення PWA. Старе кореневе посилання відкриває портал, а не карту. Для прямого переходу до карти використовуйте `map.html`.
+Private source repository. Production branch: main.
+Public website: https://ukrffb.de.
 
-Посилання на три спільноти в `core/communities.js` залишені порожніми до надання реальних URL. Studio доступна за `admin.html`, без авторизації. Для PWA потрібен HTTPS або localhost; офлайн доступні локальні файли, не гарантуються зовнішні тайли та статті.
+## Current design
+- Four map levels: cities (10–12), districts (13–14), local areas (15–16), individual places (17–19). A place or territory outside a higher-level polygon is visible earlier; legacy polygons default to district level. The private zone editor sets the level; geographic containment is calculated automatically.
+- Responsive illustrated portal and PWA shell; design assets live in `assets/design/`.
+- Existing Leaflet map, points, zones, arrows and editor workflow are retained; FFBMap opens its original route.
+- Artwork loading: hero preload, versioned cache-first images, deferred service-worker registration and nonblocking runtime cache writes.
 
-# UKR FFB v0.18 — website + FFBMap
+- FFBMap uses the Design 03 header, responsive bottom navigation and illustrated catalog; Leaflet and map data remain unchanged.
 
-Головна сторінка залишається картою. Додано розділи documents.html, camp.html, integration.html та about.html; спільний перемикач мов. У Telegram зберігається компактний режим карти. Studio доступна за попереднім URL, але не в публічному меню; це не авторизація. Дані з отриманого репозиторію (40 точок) залишено без змін. Перед оновленням експортуйте локальні чернетки.
+## Code organization
+- `core/config.js`: product settings, version, artwork version and community URLs.
+- `core/runtime.js`: shared browser language preferences, standalone detection and service-worker registration.
+- `core/design-data.js`: portal translations and article links; `core/design-app.js`: page rendering and event handling.
+- `core/public-files.js`: the single explicit public allowlist, used by build and service worker. Never add Studio source here.
+- `core/app.js`: public map logic; map data remains in `data/`; editor code remains in `editors/`.
+- Production artwork revision is generated from illustration bytes at build time; static HTML/CSS and runtime config are updated automatically. The source revision is a local-preview fallback.
+- See `docs/ARCHITECTURE.md` for component boundaries and the maintenance checklist.
 
-# FFBMap v0.17 — Studio
+- Regression tests: `node tests/smoke.mjs` (portal modes, translations, offline routes, artwork cache reuse).
 
-**Powered by di4italSi4** · Автор: thx2ron — https://t.me/thx2ron
+## Publish
+- Node.js 22 or newer.
+- Build and test: `node build.mjs` (or `npm run check`)
+- Deploy only after the successful build: `npx wrangler deploy`. Cloudflare's configured build command must be `node build.mjs`.
+- Cloudflare Workers Static Assets, root directory /, preview URLs disabled. The production custom domain and disabled temporary/preview URLs are declared in wrangler.jsonc.
+- Only explicit allowlist files and the Cloudflare _headers configuration enter dist/. _headers is processed by Cloudflare rather than served as a public asset. Editor pages, editors/, draft storage, editor navigation, preset library, docs/ and repository config remain private. Browser-delivered JS and data are public.
+- No secrets or tokens in this repository.
 
-Незалежна тримовна карта Landkreis Fürstenfeldbruck (UA / DE / EN). Не є офіційним державним сервісом.
+## Local administration
+Serve the repository root locally (not dist/) using `python3 -m http.server 8000`, then open http://localhost:8000/admin.html. Browser storage is origin-specific; export drafts before changing origin. The existing editor workflow is retained. Open `content-editor.html` from Studio to edit article links, daily tips and portal translations; export `design-data.js` for `core/` and keep JSON backups separately from map backups. The public website has no administrative endpoints.
 
-## Встановлення v0.17 Studio (Telegram-ready)
+## Protected online Studio (not activated)
+The optional Studio build publishes only editor-specific files under /studio/ and reuses shared public resources. Production STUDIO_ENABLED remains false until a Cloudflare Access self-hosted application protects ukrffb.de/studio and ukrffb.de/studio/* with an allow policy for the owner only. Verify unauthenticated access is denied before enabling; never use a public bypass. The intended entry is https://ukrffb.de/studio/admin. Drafts are stored in the browser, and export/import remains unchanged. Publishing data still requires a commit to main. Do not enter credentials or tokens into source files.
 
-1. Перед оновленням експортуйте локальні чернетки точок, територій, стрілок і зробіть ZIP-копію актуального GitHub. Цей пакет містить усі шість файлів data з v0.17 Clean без змін (25 точок, 3 території, 0 опублікованих стрілок). Якщо після цього ви додали дані, замініть відповідні файли в `data/` актуальними експортами.
-2. У GitHub Desktop відкрийте локальний клон `kreisffb`, замініть його вміст файлами цього пакета (не видаляйте `.git`). Збережіть структуру папок. Commit + Push. Не видаляйте сам репозиторій. У GitHub Pages збережіть `main` / `(root)`.
-3. Відкрийте Studio після успішного розгортання. Чернетки збережені за попередніми ключами браузера. Не очищайте дані браузера до експорту. Публічні URL залишилися незмінними.
-
-- Studio: https://justyron.github.io/kreisffb/admin.html
-- Карта: https://justyron.github.io/kreisffb/
-- Точки і стрілки: https://justyron.github.io/kreisffb/editor.html
-- Території: https://justyron.github.io/kreisffb/zones-editor.html
-- Іконки: https://justyron.github.io/kreisffb/presets-editor.html
-
-## Документація
-
-- [Архітектура](docs/ARCHITECTURE.md)
-- [Інструкція редактора](docs/EDITOR-GUIDE.md)
-- [Історія версій](docs/CHANGELOG.md)
-- [Підключення Telegram Mini App](docs/TELEGRAM.md)
-
-## Джерела, кеш і ліцензія
-
-- Leaflet 1.9.4 (BSD-2-Clause): https://leafletjs.com/
-- OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright ; tiles: https://operations.osmfoundation.org/policies/tiles/
-- Межі округів: Bayerische Vermessungsverwaltung, WMS ALKIS-Verwaltungsgrenzen, https://geodatenonline.bayern.de/geodatenonline/seiten/wms_verw ; CC BY 4.0. Межі всіх видимих округів, без затемнення, можна вимкнути.
-
-GPS лише після дозволу браузера або Telegram. Сторонні картографічні сервіси отримують звичайні мережеві запити. PWA використовує HTTPS і кеш оболонки; пріоритет мережі, офлайн-карта не гарантується. Зовнішні тайли та Leaflet залежать від мережі. Координати та актуальність описів потребують перевірки власником. Ліцензію власного коду ще не затверджено; публічний репозиторій не означає автоматичної open-source ліцензії. Атрибуція картографічних джерел збережена.
-
-
-## Технічне очищення v0.17
-
-Номер продукту не змінено. У Studio для кожної бази можна вибрати опубліковану копію або локальну чернетку. Стара чи невідома чернетка потребує явного вибору; якщо в іншій вкладці чернетка змінилася, запис блокується. Збережіть усі форми перед експортом. BroadcastChannel повідомляє Studio про незбережені зміни у відкритих вкладках, якщо браузер підтримує цей механізм; він не замінює ручну перевірку.
-
-## Telegram Mini App
-
-`map.html` використовується для прямого відкриття карти у браузері, PWA та Telegram. `core/platform.js` обробляє лише адаптацію середовища; SDK Telegram підключено до публічної карти. Вебверсія працює без SDK, якщо він недоступний. У Telegram приховано встановлення PWA, враховано viewport та безпечні відступи, працює кнопка «Назад», посилання статей та геолокація (одноразова через LocationManager, браузерний watch у резервному режимі). Не передаємо Telegram initData або GPS на власний сервер; обраний користувачем маршрут відкривається у зовнішньому сервісі. Авторизації чи серверної логіки бота немає. Не додавайте токен бота до репозиторію.
+## Verification
+Build validates JS syntax, JSON, local HTML links, cache manifest and the exact output allowlist. Each build fingerprints the output resources and embeds SHA-256 digests in the service worker. It serves a complete release snapshot and waits for existing controlled tabs to close before activating an update. The build runs smoke tests, shared data/content validators and a generated-release service-worker test before replacing dist/. GitHub Actions repeats the build on main pushes and pull requests. Browser/device testing must be performed separately.
+See docs/ for editor instructions, architecture and changelog.
+Leaflet 1.9.4 is bundled under BSD-2-Clause; see assets/vendor/leaflet/LICENSE. Map tiles remain external and are not precached.

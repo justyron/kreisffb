@@ -2,6 +2,7 @@
 // Keep original draft keys. A separate baseline prevents old drafts from silently replacing a newer publication.
 window.FFBStorage = (() => {
     const keys = FFBConfig.drafts;
+    const keyFor = name => name === 'content' ? FFBConfig.contentDraft : keys[name];
     const metaKey = key => key + ':published-base';
     const canonical = value => JSON.stringify(value, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(key => [key, v[key]])) : v);
     function fingerprint(value) {
@@ -14,7 +15,7 @@ window.FFBStorage = (() => {
         return `${s.length}:${a >>> 0}:${b >>> 0}`;
     }
     function inspect(name, published, validate) {
-        const key = keys[name], raw = localStorage.getItem(key);
+        const key = keyFor(name), raw = localStorage.getItem(key);
         if (raw === null)
             return { state: 'none', value: published };
         try {
@@ -29,7 +30,7 @@ window.FFBStorage = (() => {
         }
     }
     function editor(name, validate) {
-        const key = keys[name];
+        const key = keyFor(name);
         let expected, base, protect = false, initialized = false;
         function open(published) {
             base = published == null ? null : fingerprint(validate(published));

@@ -29,7 +29,7 @@ window.FFBData = (() => {
     }
     function parsePlaces(text) { return validatePlaces(JSON.parse(text.trim().replace(/^\uFEFF/, '').replace(/^(?:\s*\/\/[^\n]*\n)*/, '').replace(/^window\.PLACES\s*=\s*/, '').replace(/;\s*$/, ''))); }
     const placesFile = data => '// FFBMap places database\nwindow.PLACES = ' + JSON.stringify(validatePlaces(data), null, 2) + ';\n';
-    async function getJSON(path) { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok)
+    async function getJSON(path) { const target = location.pathname.startsWith('/studio/') && /^\.?\/?data\//.test(path) && !path.endsWith('/presets.json') ? '/' + path.replace(/^\.\//, '') : path; const r = await fetch(target, { cache: 'no-cache' }); if (!r.ok)
         throw Error(path + ' HTTP ' + r.status); return r.json(); }
     return { validateArrows, validatePlaces, parsePlaces, placesFile, getJSON, coordsOK, colorOK };
 })();

@@ -1,0 +1,22 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://geoservices.bayern.de; connect-src 'self' https://telegram.org https://geoservices.bayern.de; object-src 'none'; base-uri 'self'; form-action 'self'
+/sw.js
+  Cache-Control: no-cache
+/studio/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
+/assets/design/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+
+/core/*
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache
+/assets/css/*
+  Cache-Control: no-cache

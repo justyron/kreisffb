@@ -1,6 +1,7 @@
 'use strict';
 // Public map adapter. The editor and the data model do not depend on Telegram.
-window.FFBPlatform = (() => {
+(() => {
+function createPlatform() {
     const api = window.Telegram?.WebApp;
     // The SDK also exists on ordinary web pages. Its presence alone is not a launch signal.
     const telegram = Boolean(api && (api.initData || (api.platform && api.platform !== 'unknown')));
@@ -78,4 +79,27 @@ window.FFBPlatform = (() => {
         attempt(() => sdk.ready());
     }
     return Object.freeze({ telegram, nativeLocation, language, requestLocation, attach });
+}
+    // Only Mini App launches need the external SDK. Keep a session flag for internal navigation.
+    const launch = /(?:^|[#?&])tgWebApp(?:Data|Version|Platform|ThemeParams)=/.test(location.hash + '&' + location.search);
+    const stored = () => { try { return sessionStorage.getItem('ffb-telegram-session') === '1'; } catch { return false; } };
+    function finish() {
+        const platform = window.FFBPlatform = createPlatform();
+        if (platform.telegram) { try { sessionStorage.setItem('ffb-telegram-session', '1'); } catch {} }
+        return platform;
+    }
+    if (window.Telegram?.WebApp || !(launch || stored() || window.TelegramWebviewProxy)) {
+        window.FFBPlatformReady = Promise.resolve(finish());
+        return;
+    }
+    window.FFBPlatformReady = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'https://telegram.org/js/telegram-web-app.js';
+        let done = false;
+        const complete = () => { if (done) return; done = true; clearTimeout(timer); resolve(finish()); };
+        const timer = setTimeout(() => { script.remove(); complete(); }, 5000);
+        script.onload = complete;
+        script.onerror = complete;
+        document.head.append(script);
+    });
 })();

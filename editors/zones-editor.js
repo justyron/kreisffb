@@ -4,6 +4,7 @@ const { map, boundary } = F.makeMap(), savedLayer = L.layerGroup().addTo(map), e
 Z.openView(map);
 const refreshLabels = Z.declutter(map, savedLayer);
 let data = Z.empty(), published = null, active = null, vertices = [], drawing = false, dirty = false, storageFailed = false, shape = null, ready = false;
+const levelNames = {1:'Місто',2:'Район міста',3:'Зона району'};
 const status = s => $('#status').textContent = s;
 function store() {
     try {
@@ -32,7 +33,7 @@ function drawSaved() {
         const b = F.el('button', null, 'result' + (id === active ? ' active' : ''));
         const sw = F.el('span', null, 'zone-swatch');
         sw.style.background = f.properties.color;
-        b.append(sw, F.el('span', [Z.name(f), Z.subtitle(f)].filter(Boolean).join(' / ')));
+        b.append(sw, F.el('span', [levelNames[f.properties.level], Z.name(f), Z.subtitle(f)].filter(Boolean).join(' / ')));
         b.onclick = () => select(f);
         $('#list').append(b);
     }
@@ -50,6 +51,7 @@ function refreshShape() {
 }
 function drawEdit() { editLayer.clearLayers(); shape = null; refreshShape(); vertices.forEach((v, i) => { const m = L.marker(v, { icon: L.divIcon({ className: 'zone-vertex', iconSize: [12, 12], iconAnchor: [6, 6] }), draggable: true, bubblingMouseEvents: false }).addTo(editLayer); m.on('drag', () => { vertices[i] = m.getLatLng(); dirty = true; refreshShape(); }); m.on('dragend', () => { vertices[i] = m.getLatLng(); dirty = true; refreshShape(); }); }); controls(); }
 function resetFields() {
+    $('#level').value = '2';
     for (const l of Z.langs) {
         $('#' + l).value = '';
         $('#sub-' + l).value = '';
@@ -70,6 +72,7 @@ function select(f) {
         $('#' + l).value = f.properties.name[l];
         $('#sub-' + l).value = Z.subtitle(f, l);
     }
+    $('#level').value = String(f.properties.level);
     $('#color').value = f.properties.color;
     $('#opacity').value = Math.round(f.properties.opacity * 100);
     $('#opacityValue').textContent = $('#opacity').value + '%';
@@ -130,6 +133,7 @@ for (const l of Z.langs) {
     $('#' + l).oninput = () => dirty = true;
     $('#sub-' + l).oninput = () => dirty = true;
 }
+$('#level').onchange = () => dirty = true;
 $('#color').oninput = () => { dirty = true; refreshShape(); };
 $('#opacity').oninput = () => { dirty = true; $('#opacityValue').textContent = $('#opacity').value + '%'; refreshShape(); };
 $('#zoneFields').onsubmit = e => {
@@ -139,7 +143,7 @@ $('#zoneFields').onsubmit = e => {
         if (ring.length < 3)
             throw Error();
         ring.push([...ring[0]]);
-        const f = { type: 'Feature', properties: { id: active, name: Object.fromEntries(Z.langs.map(l => [l, $('#' + l).value.trim()])), subtitle: Object.fromEntries(Z.langs.map(l => [l, $('#sub-' + l).value.trim()])), color: $('#color').value, opacity: Number($('#opacity').value) / 100 }, geometry: { type: 'Polygon', coordinates: [ring] } };
+        const f = { type: 'Feature', properties: { id: active, level: Number($('#level').value), name: Object.fromEntries(Z.langs.map(l => [l, $('#' + l).value.trim()])), subtitle: Object.fromEntries(Z.langs.map(l => [l, $('#sub-' + l).value.trim()])), color: $('#color').value, opacity: Number($('#opacity').value) / 100 }, geometry: { type: 'Polygon', coordinates: [ring] } };
         data = Z.validate({ type: 'FeatureCollection', features: [...data.features.filter(x => x.properties.id !== active), f] });
         dirty = false;
         const ok = store();

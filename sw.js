@@ -1,38 +1,78 @@
 'use strict';
-importScripts('./core/config.js');
-const CACHE = 'ffbmap-shell-v' + FFBConfig.version.replace(/\./g, '') + '-portal2';
-const FILES = ["map.html", "guide.html", "install.html", "assets/css/portal.css", "core/communities.js", "documents.html", "camp.html", "integration.html", "about.html", "assets/css/site.css", "core/site.js", "admin.html", "assets/css/style.css", "assets/pwa/apple-touch-icon.png", "assets/pwa/icon-192.png", "assets/pwa/icon-512.png", "assets/pwa/icon-maskable-512.png", "core/app.js", "core/bootstrap.js", "core/common.js", "core/config.js", "core/storage.js", "core/navigation.js", "core/data-utils.js", "core/ffb-arrows.js", "core/install.js", "core/platform.js", "core/i18n.js", "core/marker-renderer.js", "core/zones-common.js", "data/arrows.geojson", "data/categories.json", "data/symbols.json", "data/places.js", "data/presets.json", "data/zones.geojson", "editor.html", "editors/editor.js", "editors/marker-controls.js", "editors/presets-editor.js", "editors/studio.js", "editors/zones-editor.js", "index.html", "manifest.webmanifest", "presets-editor.html", "zones-editor.html"].map(f => './' + f);
-FILES.unshift('./');
-self.addEventListener('install', event => event.waitUntil((async () => { const cache = await caches.open(CACHE); await cache.addAll(FILES.map(f => new Request(new URL(f, self.registration.scope), { cache: 'reload' }))); await self.skipWaiting(); })()));
-self.addEventListener('activate', event => event.waitUntil((async () => {
-    for (const key of await caches.keys())
-        if (key.startsWith('ffbmap-shell-') && key !== CACHE)
-            await caches.delete(key);
-    await self.clients.claim();
-})()));
-self.addEventListener('fetch', event => {
-    const url = new URL(event.request.url), scope = new URL(self.registration.scope);
-    if (event.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname))
-        return;
-    event.respondWith((async () => {
-        const cache = await caches.open(CACHE);
-        try {
-            const response = await fetch(event.request, { cache: 'no-cache' });
-            if (response.ok) {
-                try {
-                    await cache.put(event.request, response.clone());
+importScripts('./core/config.js', './core/public-files.js');
+// Production build embeds its own configuration, manifest and exact file digests.
+const BUILD = '__FFB_BUILD_HASH__';
+const EXPECTED = null; // replaced only in dist/sw.js
+const CACHE = 'ffbmap-shell-' + (BUILD.startsWith('__') ? 'local-' + FFBConfig.version : BUILD);
+const scope = new URL(self.registration.scope);
+const files = FFBPublicFiles.filter(path=>path !== 'sw.js');
+const allowed = new Map(files.map(path=>[new URL(path,scope).pathname,path]));
+const isDesign = path => path.startsWith('assets/design/');
+function keyFor(path) {
+    const url = new URL(path,scope);
+    if (isDesign(path)) url.searchParams.set('v',FFBConfig.artworkVersion || FFBConfig.version);
+    return url.href;
+}
+async function verified(response,path) {
+    if (!response?.ok) return false;
+    if (!EXPECTED) return true; // local source preview, not production
+    const bytes=await response.clone().arrayBuffer();
+    const digest=await self.crypto.subtle.digest('SHA-256',bytes);
+    const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    return hex===EXPECTED[path];
+}
+async function download(path) {
+    const response=await fetch(new Request(keyFor(path),{cache:isDesign(path)?'default':'reload'}));
+    if (!await verified(response,path)) throw Error('Release resource mismatch: '+path);
+    return response;
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    try {
+        const previous=(await caches.keys()).filter(name=>name.startsWith('ffbmap-shell-')&&name!==CACHE);
+        // Keep a bounded queue. Unchanged illustrations are reused only after verification.
+        for(let i=0;i<files.length;i+=6) {
+            await Promise.all(files.slice(i,i+6).map(async path=>{
+                const key=keyFor(path);
+                const existing=await cache.match(key);
+                if (await verified(existing,path)) return;
+                if(isDesign(path)) for(const name of previous) {
+                    const hit=await (await caches.open(name)).match(key);
+                    if(await verified(hit,path)) {await cache.put(key,hit);return;}
                 }
-                catch { }
-            }
-            if (response.status >= 500) {
-                const cached = await cache.match(event.request);
-                if (cached)
-                    return cached;
-            }
-            return response;
+                await cache.put(key,await download(path));
+            }));
         }
-        catch {
-            return (await cache.match(event.request)) || Response.error();
+    } catch(error) {
+        await caches.delete(CACHE);
+        throw error;
+    }
+    // Intentionally do not skipWaiting: an open page keeps its complete previous release.
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+    for(const name of await caches.keys()) if(name.startsWith('ffbmap-shell-')&&name!==CACHE) await caches.delete(name);
+    // Do not claim uncontrolled pages half-way through their first load.
+})()));
+self.addEventListener('fetch',event=>{
+    const request=event.request,url=new URL(request.url);
+    if(request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+    let pathname=url.pathname;
+    if(pathname===scope.pathname)pathname=new URL('index.html',scope).pathname;
+    if(!allowed.has(pathname)&&pathname.endsWith('/'))pathname=pathname.slice(0,-1);
+    if(!allowed.has(pathname)&&allowed.has(pathname+'.html'))pathname+='.html';
+    const path=allowed.get(pathname);
+    if(!path)return;
+    if(isDesign(path)&&url.searchParams.has('v')&&url.searchParams.get('v')!==(FFBConfig.artworkVersion||FFBConfig.version))return;
+    event.respondWith((async()=>{
+        const cache=await caches.open(CACHE);
+        let response=await cache.match(keyFor(path));
+        if(!response) {
+            // Recover an evicted entry only if it still belongs to this release.
+            try {response=await download(path);await cache.put(keyFor(path),response.clone());}
+            catch {return Response.error();}
         }
+        if(response.redirected&&request.mode==='navigate')
+            return new Response(response.body,{status:response.status,statusText:response.statusText,headers:response.headers});
+        return response;
     })());
 });

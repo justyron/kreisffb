@@ -1,6 +1,8 @@
 'use strict';
 window.FFBZones = (() => {
     const threshold = FFBConfig.localZoom, langs = window.FFB.langs, empty = () => ({ type: 'FeatureCollection', features: [] });
+    const zooms = FFBConfig.territoryZooms;
+    const levelAtZoom = zoom => zoom >= zooms[3] ? 4 : zoom >= zooms[2] ? 3 : zoom >= zooms[1] ? 2 : 1;
     const start = { center: FFBConfig.regionalCenter, zoom: FFBConfig.regionalZoom };
     function openView(map) { const size = map.getSize(); const zoom = (size.x < 650 || size.y < 440) ? FFBConfig.compactZoom : start.zoom; map.setView(start.center, zoom); }
     function splitName(value) { const [title, ...rest] = String(value || '').trim().split(/\s+\/\s+/); return [title.replace(/^FFB\s*[—–-]\s*/i, 'FFB ').trim(), rest.join(' / ').trim()]; }
@@ -13,6 +15,8 @@ window.FFBZones = (() => {
                 if (f?.type !== 'Feature' || f.geometry?.type !== 'Polygon' || f.geometry.coordinates.length !== 1 || !Array.isArray(r) || r.length < 4 || !p || typeof p.id !== 'string' || !p.id || ids.has(p.id))
                     throw Error('Invalid polygon');
                 ids.add(p.id);
+                const level = p.level === undefined ? 2 : p.level;
+                if (!Number.isInteger(level) || level < 1 || level > 3) throw Error('Invalid territory level');
                 if (!r.every(FFBData.coordsOK) || r[0][0] !== r.at(-1)[0] || r[0][1] !== r.at(-1)[1] || new Set(r.slice(0, -1).map(c => c.join(','))).size < 3)
                     throw Error('Invalid coordinates');
                 const area = r.slice(0, -1).reduce((s, c, i) => s + c[0] * r[i + 1][1] - r[i + 1][0] * c[1], 0);
@@ -28,8 +32,50 @@ window.FFBZones = (() => {
                 }
                 if (!name.uk && !name.de && !name.en)
                     throw Error('Missing name');
-                return { type: 'Feature', properties: { id: p.id, name, subtitle, color: FFBData.colorOK(p.color) ? p.color : '#315B91', opacity: Number.isFinite(p.opacity) ? Math.max(.05, Math.min(.6, p.opacity)) : .23 }, geometry: { type: 'Polygon', coordinates: [r.map(c => [...c])] } };
+                return { type: 'Feature', properties: { id: p.id, level, name, subtitle, color: FFBData.colorOK(p.color) ? p.color : '#315B91', opacity: Number.isFinite(p.opacity) ? Math.max(.05, Math.min(.6, p.opacity)) : .23 }, geometry: { type: 'Polygon', coordinates: [r.map(c => [...c])] } };
             }) };
+    }
+    // Geographic hierarchy: missing parents are allowed; never invent their boundaries.
+    function containsPoint(ring, lon, lat) {
+        let inside = false;
+        for (let i=0,j=ring.length-2;i<ring.length-1;j=i++) {
+            const [ax,ay]=ring[j], [bx,by]=ring[i];
+            const cross=(lon-ax)*(by-ay)-(lat-ay)*(bx-ax);
+            if (Math.abs(cross)<=1e-12 && lon>=Math.min(ax,bx)-1e-9 && lon<=Math.max(ax,bx)+1e-9 && lat>=Math.min(ay,by)-1e-9 && lat<=Math.max(ay,by)+1e-9) return true;
+            if ((ay>lat)!==(by>lat) && lon<(bx-ax)*(lat-ay)/(by-ay)+ax) inside=!inside;
+        }
+        return inside;
+    }
+    const cross = (a,b) => a[0]*b[1]-a[1]*b[0];
+    const sub = (a,b) => [a[0]-b[0],a[1]-b[1]];
+    function containsRing(outer, inner) {
+        if (!inner.every(p=>containsPoint(outer,p[0],p[1]))) return false;
+        for (let i=0;i<inner.length-1;i++) {
+            const a=inner[i], r=sub(inner[i+1],a), cuts=[0,1];
+            for (let j=0;j<outer.length-1;j++) {
+                const b=outer[j], s=sub(outer[j+1],b), delta=sub(b,a), den=cross(r,s);
+                if (Math.abs(den)<1e-15) continue;
+                const t=cross(delta,s)/den,u=cross(delta,r)/den;
+                if(t>0&&t<1&&u>=0&&u<=1) cuts.push(t);
+            }
+            cuts.sort((a,b)=>a-b);
+            for(let k=1;k<cuts.length;k++){
+                const t=(cuts[k-1]+cuts[k])/2;
+                if(!containsPoint(outer,a[0]+r[0]*t,a[1]+r[1]*t)) return false;
+            }
+        }
+        return true;
+    }
+    function hierarchy(data, places=[]) {
+        const features=data.features, ring=f=>f.geometry.coordinates[0];
+        const parents=new Map(features.map(f=>[f.properties.id,features.filter(p=>p.properties.level<f.properties.level&&containsRing(ring(p),ring(f))).map(p=>p.properties.level)]));
+        const pointParents=new Map(places.map(p=>[p.id,features.filter(f=>containsPoint(ring(f),p.lon,p.lat)).map(f=>f.properties.level)]));
+        const hiddenBy=(levels,level)=>levels.some(parent=>parent>=level);
+        const zoneVisible=(f,level)=>level<=f.properties.level&&!hiddenBy(parents.get(f.properties.id)||[],level);
+        const pointVisible=(p,level)=>!hiddenBy(pointParents.get(typeof p==='string'?p:p.id)||[],level);
+        const pointZoom=p=>{const levels=pointParents.get(typeof p==='string'?p:p.id)||[];return levels.length?zooms[Math.max(...levels)]:zooms[0];};
+        const coordinateVisible=(lon,lat,level)=>!features.some(f=>f.properties.level>=level&&containsPoint(ring(f),lon,lat));
+        return {zoneVisible,pointVisible,pointZoom,coordinateVisible};
     }
     async function load() { return validate(await FFBData.getJSON('./data/zones.geojson')); }
     function name(f, l = 'uk') { return f.properties.name[l] || f.properties.name.uk || f.properties.name.de || f.properties.name.en; }
@@ -91,5 +137,5 @@ window.FFBZones = (() => {
         refresh();
         return refresh;
     }
-    return { threshold, langs, empty, validate, load, name, subtitle, label, latlngs, style, openView, declutter };
+    return { threshold, zooms, levelAtZoom, hierarchy, containsPoint, containsRing, langs, empty, validate, load, name, subtitle, label, latlngs, style, openView, declutter };
 })();

@@ -1,0 +1,13 @@
+/* Private content editor only. No public design rules. */
+.content-studio .studio-card {margin-bottom:18px}
+.content-studio label {display:grid;gap:5px;margin:8px 0;min-width:0}
+.content-studio input:not([type=file]),.content-studio select,.content-studio textarea {width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:8px}
+.content-studio textarea {min-height:76px;resize:vertical}
+.content-studio fieldset {border:1px solid #b7c7d9;border-radius:10px;padding:12px;margin:12px 0;min-width:0}
+.content-studio legend {padding:0 6px;font-weight:700}
+.content-studio .locale-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.content-studio .locale-grid>div {min-width:0}
+.content-studio .toolbar {flex-wrap:wrap}
+.content-studio .translation-group {border-bottom:1px solid #d5dfe8;padding:8px 0}
+.content-studio .translation-group:last-child {border-bottom:0}
+@media(max-width:800px){.content-studio .locale-grid {grid-template-columns:minmax(0,1fr)}}

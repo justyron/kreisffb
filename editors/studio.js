@@ -143,7 +143,7 @@
         e.target.value = '';
     } };
     const settings = $('#settingsSummary');
-    for (const [k, v] of [['Версія', C.version], ['Мови', 'UA / DE / EN'], ['Регіональний масштаб', C.regionalZoom], ['Локальний рівень', C.localZoom + '+'], ['Маркер за замовчуванням', C.markerSize + ' px']])
+    for (const [k, v] of [['Версія', C.version], ['Мови', 'UA / DE / EN'], ['Регіональний масштаб', C.regionalZoom], ['Рівні територій', C.territoryZooms.join(' / ') + ' (місто / район / зона / точки)'], ['Маркер за замовчуванням', C.markerSize + ' px']])
         settings.append(F.el('p', k + ': ' + v));
     window.addEventListener('storage', () => { for (const k of Object.keys(keys))
         delete choice[k]; refresh(); });

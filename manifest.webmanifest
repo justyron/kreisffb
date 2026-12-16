@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "UKR FFB – FFBMap & FFBGuide",
-  "short_name": "UKR FFB",
+  "name": "Українці FFB – FFBMap & FFBGuide",
+  "short_name": "Українці FFB",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

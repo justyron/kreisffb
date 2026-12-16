@@ -16,7 +16,8 @@
           "en": ""
         },
         "color": "#315b91",
-        "opacity": 0.23
+        "opacity": 0.23,
+        "level": 2
       },
       "geometry": {
         "type": "Polygon",
@@ -85,7 +86,8 @@
           "en": ""
         },
         "color": "#315b91",
-        "opacity": 0.23
+        "opacity": 0.23,
+        "level": 2
       },
       "geometry": {
         "type": "Polygon",
@@ -162,7 +164,8 @@
           "en": "Fliegerhorst Refugee Camp"
         },
         "color": "#315b91",
-        "opacity": 0.23
+        "opacity": 0.23,
+        "level": 2
       },
       "geometry": {
         "type": "Polygon",

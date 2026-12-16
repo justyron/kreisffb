@@ -1,73 +1,64 @@
 'use strict';
 const F = window.FFB, $ = F.$, words = FFBI18n;
 const platform = window.FFBPlatform;
-let lang = platform?.language() || 'uk';
-try {
-    const l = localStorage.getItem('ffb-language');
-    if (words[l])
-        lang = l;
-}
-catch { }
+const runtime = window.FFBRuntime;
+let lang = runtime.language();
 const t = k => words[lang][k] || k;
 const stopLabel = () => browserTracking ? 'stop' : 'clearLocation';
 const places = FFBData.validatePlaces(window.PLACES);
+const searchIndex = new Map(FFBConfig.langs.map(l => [l, new Map(places.map(p => [p.id, [F.pointName(p), p.name, p.address, F.label(p.type, l), p.article[l]].join(' ').toLowerCase()]))]));
+const plaqueCache = new Map();
+function pointPlaque(p) { if (!plaqueCache.has(p.id)) plaqueCache.set(p.id, F.plaque(p.type, p.block, p.appearance)); return plaqueCache.get(p.id); }
 let lastDistanceSort = 0, filtersLang = null, filtersSelection = null, locationRequest = 0, browserTracking = false;
+let catalogSignature = null;
 let selected = null, filter = 'all', position = null, tracking = false, firstFix = false, dot, circle, status = '', accuracy = 0;
-const { map, boundary } = F.makeMap(), layer = L.layerGroup().addTo(map), markers = new Map();
-const Z = window.FFBZones, zoneLayer = L.layerGroup(), outsideLayer = L.layerGroup().addTo(map);
-let zones = Z.empty(), zoneError = false, zonedIds = new Set();
-// GeoJSON rings are [longitude, latitude]; points on an edge belong to the zone.
-function containsPoint(ring, lon, lat) {
-    let inside = false;
-    for (let i = 0, j = ring.length - 2; i < ring.length - 1; j = i++) {
-        const [ax, ay] = ring[j], [bx, by] = ring[i];
-        const cross = (lon - ax) * (by - ay) - (lat - ay) * (bx - ax);
-        if (Math.abs(cross) <= 1e-12 && lon >= Math.min(ax, bx) - 1e-9 && lon <= Math.max(ax, bx) + 1e-9 && lat >= Math.min(ay, by) - 1e-9 && lat <= Math.max(ay, by) + 1e-9)
-            return true;
-        if ((ay > lat) !== (by > lat) && lon < ax + (bx - ax) * (lat - ay) / (by - ay))
-            inside = !inside;
-    }
-    return inside;
-}
-function classifyPlaces() {
-    zonedIds = new Set(places.filter(p => zones.features.some(f => containsPoint(f.geometry.coordinates[0], p.lon, p.lat))).map(p => p.id));
-}
+const Z = window.FFBZones;
+// Establish the final regional viewport before either tile layer is attached.
+const { map } = F.makeMap({ compactAttribution: true, initialView: Z.openView }), layer = L.layerGroup().addTo(map), markers = new Map();
+// Leaflet's optional branding is omitted; all layer attribution remains visible.
+map.attributionControl?.setPrefix(false);
+const zoneLayer = L.layerGroup().addTo(map);
+let zones = Z.empty(), zoneError = false, hierarchy = Z.hierarchy(zones,places), filteredIds = new Set();
 const zonePolygons = new Map();
-// Public map: prevent zooming out beyond the regional overview.
-map.setMinZoom(FFBConfig.minZoom);
-Z.openView(map);
 const refreshLabels = Z.declutter(map, zoneLayer);
 function syncLevel() {
-    const local = map.getZoom() >= Z.threshold;
-    const add = local ? layer : zoneLayer, remove = local ? zoneLayer : layer;
-    if (map.hasLayer(remove))
-        map.removeLayer(remove);
-    if (!map.hasLayer(add))
-        add.addTo(map);
-    if (!local && selected && zonedIds.has(selected))
-        closeArticle();
-    $('#zoomLevel').textContent = words[lang].zoom[local ? 1 : 0] + (!local && (zoneError || !zones.features.length) ? ' · ' + words[lang].zoom[zoneError ? 3 : 2] : '');
+    const level = Z.levelAtZoom(map.getZoom());
+    for (const f of zones.features) {
+        const polygon=zonePolygons.get(f.properties.id);
+        if (!polygon) continue;
+        const show=hierarchy.zoneVisible(f,level);
+        if(show&&!zoneLayer.hasLayer(polygon)) zoneLayer.addLayer(polygon);
+        if(!show&&zoneLayer.hasLayer(polygon)) zoneLayer.removeLayer(polygon);
+    }
+    for (const [id,m] of markers) {
+        const show=filteredIds.has(id)&&hierarchy.pointVisible(id,level);
+        if(show&&!layer.hasLayer(m)) layer.addLayer(m);
+        if(!show&&layer.hasLayer(m)) layer.removeLayer(m);
+    }
+    if(selected&&!hierarchy.pointVisible(selected,level)) closeArticle();
+    $('#zoomLevel').textContent=words[lang].zoom[level-1]+(zoneError?' · '+words[lang].zoom[4]:'');
     refreshLabels();
 }
 function renderZones() {
-    for (const f of zones.features) {
-        const existing = zonePolygons.get(f.properties.id);
-        if (existing) {
-            if (existing.setTooltipContent)
-                existing.setTooltipContent(Z.label(f, lang));
-            else
-                existing.bindTooltip(Z.label(f, lang), { permanent: true, direction: 'center', className: 'zone-label', opacity: 1 });
-            continue;
-        }
-        const p = L.polygon(Z.latlngs(f), Z.style(f)).addTo(zoneLayer);
-        zonePolygons.set(f.properties.id, p);
-        p.bindTooltip(Z.label(f, lang), { permanent: true, direction: 'center', className: 'zone-label', opacity: 1 });
-        p.on('click', () => { closeArticle(); const bounds = p.getBounds(); map.flyTo(bounds.getCenter(), Math.max(Z.threshold, Math.min(FFBConfig.maxZoom, map.getBoundsZoom(bounds, false, L.point(40, 40))))); });
+    for(const f of zones.features) {
+        const id=f.properties.id;
+        let p=zonePolygons.get(id);
+        if(!p) {
+            p=L.polygon(Z.latlngs(f),Z.style(f));
+            zonePolygons.set(id,p);
+            p.bindTooltip(Z.label(f,lang),{permanent:true,direction:'center',className:'zone-label',opacity:1});
+            p.on('click',()=>{
+                closeArticle();
+                const bounds=p.getBounds(), target=Z.zooms[f.properties.level];
+                const fit=map.getBoundsZoom(bounds,false,L.point(40,40));
+                map.flyTo(bounds.getCenter(),Math.min(FFBConfig.maxZoom,Math.max(target,Math.min(fit,(Z.zooms[f.properties.level+1]||FFBConfig.maxZoom+1)-1))));
+            });
+        } else p.setTooltipContent(Z.label(f,lang));
     }
     syncLevel();
 }
-map.on('zoomend', syncLevel);
-Z.load().then(data => { zones = data; classifyPlaces(); render(true); }).catch(() => { zoneError = true; syncLevel(); });
+map.on('zoomend',syncLevel);
+Z.load().then(data=>{zones=data;hierarchy=Z.hierarchy(zones,places);render(true);map.fire('ffb:hierarchy');}).catch(()=>{zoneError=true;syncLevel();});
 function resize() { requestAnimationFrame(() => map.invalidateSize({ pan: false })); }
 function statusText(k) { status = k; $('#status').textContent = k ? (k === 'accuracy' ? `${t(k)}: ±${Math.round(accuracy)} m` : t(k)) : ''; }
 function closeArticle() {
@@ -144,16 +135,17 @@ function render(updateZones = false) {
         }
     }
     const q = $('#search').value.toLowerCase().trim();
-    const visible = places.filter(p => (filter === 'all' || p.type === filter) && [F.pointName(p), p.name, p.address, F.label(p.type, lang), p.article[lang]].join(' ').toLowerCase().includes(q));
+    const visible = places.filter(p => (filter === 'all' || p.type === filter) && searchIndex.get(lang).get(p.id).includes(q));
     if (position)
-        visible.sort((a, b) => map.distance(position, [a.lat, a.lon]) - map.distance(position, [b.lat, b.lon]));
-    const ids = new Set(visible.map(p => p.id));
-    for (const [id, m] of markers)
-        if (!ids.has(id)) {
-            layer.removeLayer(m);
-            outsideLayer.removeLayer(m);
-        }
-    $('#results').replaceChildren();
+        {
+        const distances = new Map(visible.map(p => [p.id, map.distance(position, [p.lat, p.lon])]));
+        visible.sort((a, b) => distances.get(a.id) - distances.get(b.id));
+    }
+    filteredIds = new Set(visible.map(p => p.id));
+    // Only rebuild the catalog when its language, contents or order changes.
+    const signature = JSON.stringify([lang,visible.map(p => p.id)]);
+    const rebuildCatalog = signature !== catalogSignature;
+    const results = rebuildCatalog ? document.createDocumentFragment() : null;
     for (const p of visible) {
         let m = markers.get(p.id);
         if (!m) {
@@ -162,20 +154,20 @@ function render(updateZones = false) {
             m.on('click', () => showArticle(p));
             markers.set(p.id, m);
         }
-        const target = zonedIds.has(p.id) ? layer : outsideLayer;
-        const other = target === layer ? outsideLayer : layer;
-        if (other.hasLayer(m))
-            other.removeLayer(m);
-        if (!target.hasLayer(m))
-            m.addTo(target);
-        const b = F.el('button', null, 'result');
-        b.innerHTML = F.plaque(p.type, p.block, p.appearance);
-        b.append(F.el('span', F.pointName(p)));
-        b.onclick = () => { map.setView([p.lat, p.lon], Math.max(16, map.getZoom())); showArticle(p); };
-        $('#results').append(b);
+
+        if (rebuildCatalog) {
+            const b = F.el('button', null, 'result');
+            b.innerHTML = pointPlaque(p);
+            b.append(F.el('span', F.pointName(p)));
+            b.onclick = () => { map.setView([p.lat, p.lon], Math.max(16, hierarchy.pointZoom(p), map.getZoom())); showArticle(p); };
+            results.append(b);
+        }
     }
-    if (!visible.length)
-        $('#results').append(F.el('p', t('empty'), 'muted'));
+    if (rebuildCatalog) {
+        if (!visible.length) results.append(F.el('p', t('empty'), 'muted'));
+        $('#results').replaceChildren(results);
+        catalogSignature = signature;
+    }
     if (selected) {
         const p = visible.find(p => p.id === selected);
         if (!p)
@@ -197,15 +189,20 @@ $('#toggleCatalog').onclick = () => {
 };
 $('#closeCatalog').onclick = () => { $('#catalog').hidden = true; resize(); };
 $('#closeArticle').onclick = closeArticle;
-$('#search').oninput = () => render();
-$('#reset').onclick = () => { closeArticle(); Z.openView(map); };
-F.bindBoundary(map, boundary);
-document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
-    lang = b.dataset.lang;
-    try {
-        localStorage.setItem('ffb-language', lang);
+// A desktop catalog and place panel may both be open before a rotation or resize.
+// Retain the selected place, but never let both panels consume the narrow map.
+window.addEventListener('resize', () => {
+    if (innerWidth <= 720 && !$('#articlePanel').hidden && !$('#catalog').hidden) {
+        $('#catalog').hidden = true;
+        resize();
     }
-    catch { }
+});
+let searchFrame = 0;
+$('#search').oninput = () => { if (!searchFrame) searchFrame = requestAnimationFrame(() => { searchFrame = 0; render(); }); };
+$('#reset').onclick = () => { closeArticle(); Z.openView(map); };
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+    if (lang === b.dataset.lang || !runtime.saveLanguage(b.dataset.lang)) return;
+    lang = b.dataset.lang;
     render(true);
 });
 function stop() {
@@ -261,7 +258,7 @@ function showLocation(e) {
         circle.setLatLng(position).setRadius(accuracy ?? 0);
     }
     if (firstFix) {
-        map.setView(position, Math.max(map.getZoom(), Z.threshold));
+        map.setView(position, Math.max(map.getZoom(), Z.zooms[2]));
         firstFix = false;
     }
     statusText(accuracy === null ? 'locationFound' : 'accuracy');
@@ -277,9 +274,8 @@ map.on('locationerror', () => {
         statusText('error');
     }
 });
-if (!platform?.telegram && 'serviceWorker' in navigator && location.protocol !== 'file:')
-    navigator.serviceWorker.register('./sw.js').catch(() => { });
+runtime.registerServiceWorker();
 render(true);
-window.FFBMapContext = { map, editor: false, getLang: () => lang };
+window.FFBMapContext = { map, editor: false, getLang: () => lang, coordinateVisible: (lon,lat) => hierarchy.coordinateVisible(lon,lat,Z.levelAtZoom(map.getZoom())) };
 
-platform?.attach({ map, canGoBack: () => !$('#articlePanel').hidden || !$('#catalog').hidden || map.getZoom() >= Z.threshold, goBack: () => { if (!$('#articlePanel').hidden) closeArticle(); else if (!$('#catalog').hidden) $('#closeCatalog').click(); else Z.openView(map); } });
+platform?.attach({ map, canGoBack: () => !$('#articlePanel').hidden || !$('#catalog').hidden || map.getZoom() >= Z.zooms[2], goBack: () => { if (!$('#articlePanel').hidden) closeArticle(); else if (!$('#catalog').hidden) $('#closeCatalog').click(); else Z.openView(map); } });
