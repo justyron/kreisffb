@@ -48,7 +48,7 @@ export async function verifyRelease(source, resources, config, fingerprint) {
     assert(!stores.has('ffbmap-shell-older')&&stores.has('unrelated'),'activation cleanup');
     corrupted=true;
     const count=requests.length;
-    for(const path of ['./','guide','guide.html','core/config.js',hero+'?v='+config.artworkVersion]){
+    for(const path of ['./','guide','guide.html','sprint','sprint/','sprint/index.html?theme=documents','sprint/game.js','core/config.js',hero+'?v='+config.artworkVersion]){
         const response=await active.get(path,path.startsWith('core/')||path.startsWith('assets/')?'cors':'navigate');
         assert(response?.ok,'snapshot response '+path);
     }

@@ -88,9 +88,17 @@ function products() {
     ).join('')}</div>`;
 }
 
+// Sprint is a self-contained learning module, not a fifth guide category.
+function sprintCard(theme='all') {
+    const title=['Словесний спринт','Word sprint','Wort-Sprint'][idx()];
+    const desc=['90 секунд німецької · A1–B2','90 seconds of German · Ukrainian–German','90 Sekunden Deutsch · Ukrainisch–Deutsch'][idx()];
+    const play=['Грати','Play','Spielen'][idx()];
+    return `<a class="paper sprint-card" href="sprint/index.html?theme=${theme}">${img('studik',t('names')[4])}<div class="sprint-copy"><h2>${title}</h2><p>${desc}</p></div><span class="cta">${play}</span></a>`;
+}
+
 function home() {
     return `<div class="home"><div class="leftcol"><div class="hero">${img('hero',t('brand')+' — '+t('heroes'))}</div>` +
-        `<div class="extras">${tip()}${installCard()}</div></div><div class="rightcol">${products()}${cats()}` +
+        `<div class="extras">${tip()}${installCard()}</div></div><div class="rightcol">${products()}${sprintCard()}${cats()}` +
         `<div class="quick"><a class="paper" href="./#communities">${icon('communities')}${t('communities')}</a>` +
         `<a class="paper" href="./#heroes">${icon('heroes')}${t('heroes')}</a></div></div></div>`;
 }
@@ -103,7 +111,7 @@ function heading(title,desc,back=false) {
 function wrap(s) { return `<div class="page">${s}</div>`; }
 
 function guide() {
-    return wrap(heading('FFBGuide',t('guideIntro'))+cats(true)+
+    return wrap(heading('FFBGuide',t('guideIntro'))+cats(true)+sprintCard()+
         `<div class="paper guide-tip">${img('tip',t('names')[6])}<div><h2>${t('daily')}</h2><p>${esc(tipText())}</p>` +
         `<button class="subtle" data-action="nexttip">${t('next')} ›</button></div></div>`);
 }
@@ -120,8 +128,9 @@ function section() {
         const isArticle = href.includes('telegra.ph');
         return card(esc(name[idx()]),esc(desc[idx()]),href,isArticle?t('read'):t('open'),isArticle?t('ukArticle'):'');
     });
+    const sprintTheme = {camp:'daily',district:'transport',documents:'documents',integration:'education'}[page];
     return wrap(heading(t('long')[n],t('desc')[n],true) +
-        (cards.length?`<div class="cards">${cards.join('')}</div>`:`<div class="paper linkcard"><p>${t('pending')}</p></div>`));
+        sprintCard(sprintTheme) + (cards.length?`<div class="cards">${cards.join('')}</div>`:`<div class="paper linkcard"><p>${t('pending')}</p></div>`));
 }
 
 function communities() {

@@ -1,4 +1,4 @@
-# Українці FFB — v0.23.9
+# Українці FFB — v0.24.0
 
 Private source repository. Production branch: main.
 Public website: https://ukrffb.de.
@@ -11,6 +11,8 @@ Public website: https://ukrffb.de.
 - Artwork loading: hero preload, versioned cache-first images, deferred service-worker registration and nonblocking runtime cache writes.
 
 - FFBMap uses the Design 03 header, responsive bottom navigation and illustrated catalog; Leaflet and map data remain unchanged.
+
+- Word sprint: the self-contained `sprint/` module uses the same artwork and root service worker. It is linked from the home and guide pages; `?theme=documents` opens a selected dictionary. Progress remains in browser storage.
 
 ## Code organization
 - `core/config.js`: product settings, version, artwork version and community URLs.

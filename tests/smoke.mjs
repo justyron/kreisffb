@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { testInfrastructure } from './infrastructure.mjs';
+import { testSprint } from './sprint.mjs';
 import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -22,6 +23,7 @@ function testPortal(config, runtime, data, app) {
     check(document.documentElement.dataset.ffbStandalone===String(standalone||ios),"standalone "+mode);
     check(!["home","more"].includes(page)||html.includes('data-action="install"')===(mode==="browser"),"installation "+[mode,language,page]);
     check(page!=="home"||html.includes("hero.webp?v="+config.artworkVersion)&&html.includes('href="map.html"'),"home");
+    if(["home","guide","camp","district","documents","integration"].includes(page))check(html.includes("sprint/index.html?theme="),"sprint entry "+page);
     if(page==="home") {
       const products=[...html.matchAll(/<article class="product (map|guide)">([\s\S]*?)<\/article>/g)];
       check(products.length===2,"two product cards");
@@ -87,7 +89,8 @@ async function testWorker(source,cfg,files,URL,Request,Response){
   offline=true;
   check((await request(page,"navigate")).ok,"offline navigation fallback");
   check((await request(origin+"guide","navigate")).ok,"offline clean URL fallback");
-  return 8;
+  for(const path of ["sprint","sprint/","sprint/index.html?theme=documents","sprint/game.js","sprint/words.js","sprint/style.css"])check((await request(origin+path,"navigate")).ok,"sprint offline "+path);
+  return 14;
 }
 
 function testLanguage(config,source){
@@ -302,4 +305,5 @@ const languageChecks = testLanguage(config,await read('core/runtime.js'));
 const initialViewChecks = testInitialView(config,await read('core/common.js'),await read('core/zones-common.js'));
 console.log('Runtime and initial viewport checks: '+(languageChecks+initialViewChecks));
 await testInfrastructure(root,config,files);
+await testSprint(root);
 console.log('Smoke tests OK: '+screens+' portal screens; '+workerChecks+' service worker checks.');

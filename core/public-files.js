@@ -2,6 +2,10 @@
 // Single explicit allowlist for deployment and offline caching. Never include private Studio sources.
 globalThis.FFBPublicFiles = Object.freeze([
   "index.html",
+  "sprint/index.html",
+  "sprint/style.css",
+  "sprint/game.js",
+  "sprint/words.js",
   "map.html",
   "guide.html",
   "install.html",

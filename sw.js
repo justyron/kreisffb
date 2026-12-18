@@ -59,6 +59,7 @@ self.addEventListener('fetch',event=>{
     let pathname=url.pathname;
     if(pathname===scope.pathname)pathname=new URL('index.html',scope).pathname;
     if(!allowed.has(pathname)&&pathname.endsWith('/'))pathname=pathname.slice(0,-1);
+    if(!allowed.has(pathname)&&allowed.has(pathname+'/index.html'))pathname+='/index.html';
     if(!allowed.has(pathname)&&allowed.has(pathname+'.html'))pathname+='.html';
     const path=allowed.get(pathname);
     if(!path)return;
